@@ -39,19 +39,19 @@ body {
    ========================================= */
 header {
     text-align: center;
-    padding: 40px 20px;
-    margin-bottom: 20px;
+    padding: 36px 20px 24px 20px;
+    margin-bottom: 16px;
     transition: all 0.4s ease-in-out;
 }
 
 .logo-container {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     animation: fadeInDown 1s ease-out;
     transition: all 0.4s ease-in-out;
 }
 
 .logo {
-    max-width: 300px;
+    max-width: 280px;
     height: auto;
     filter: drop-shadow(0 0 20px rgba(155, 89, 182, 0.5));
     transition: all 0.4s ease-in-out;
@@ -78,19 +78,69 @@ h1 {
 
 /* About Section default state */
 .about-section {
-    max-width: 700px;
-    margin: 2em auto 0 auto;
+    max-width: 740px;
+    margin: 1.6em auto 0 auto;
     text-align: center;
-    line-height: 1.5;
+    line-height: 1.6;
     opacity: 1;
-    max-height: 500px;
+    max-height: 600px;
     overflow: hidden;
     transition: all 0.4s ease-in-out;
 }
 
 .about-section h2 {
-    margin-bottom: 0.5em;
+    margin-bottom: 0.4em;
     color: var(--primary-purple);
+}
+
+.about-section p + p {
+    margin-top: 0.6em;
+}
+
+/* Hero CTA Row */
+.hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 2px solid var(--primary-purple);
+}
+
+.hero-cta.primary {
+    background: var(--primary-purple);
+    color: var(--white);
+}
+
+.hero-cta.primary:hover {
+    background: var(--dark-purple);
+    border-color: var(--light-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(155, 89, 182, 0.45);
+}
+
+.hero-cta.secondary {
+    background: var(--dark-gray);
+    color: var(--white);
+    border-color: var(--border-color);
+}
+
+.hero-cta.secondary:hover {
+    border-color: var(--primary-purple);
+    color: var(--light-purple);
+    transform: translateY(-2px);
 }
 
 /* COMPACT VIEW STATE (Triggered when category is selected) */
@@ -138,14 +188,14 @@ body.compact-view .about-section {
     padding: 30px;
     margin-bottom: 30px;
     box-shadow: 0 0 30px rgba(155, 89, 182, 0.3);
-    animation: fadeIn 1.5s ease-out;
+    animation: fadeIn 0.8s ease-out;
 }
 
 .links-section h2,
 .contact-section h2 {
     color: var(--primary-purple);
     font-size: 2rem;
-    margin-bottom: 25px;
+    margin-bottom: 12px;
     text-align: center;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -156,19 +206,114 @@ body.compact-view .about-section {
     margin-right: 10px;
 }
 
+.section-subtitle {
+    text-align: center;
+    color: var(--light-purple);
+    max-width: 720px;
+    margin: 0 auto 24px auto;
+    font-size: 1.02rem;
+}
+
+.section-subtitle a,
+.section-intro a {
+    color: var(--primary-purple);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.section-subtitle a:hover,
+.section-intro a:hover {
+    color: var(--light-purple);
+    text-decoration: underline;
+}
+
+.section-intro {
+    max-width: 720px;
+    margin: 0 auto 28px auto;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.subsection-heading {
+    color: var(--light-purple);
+    font-size: 1.25rem;
+    margin: 32px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.subsection-heading i {
+    color: var(--primary-purple);
+}
+
+/* Featured Hardware Cards */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.featured-card {
+    background: var(--dark-gray);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.featured-card:hover {
+    border-color: var(--primary-purple);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(155, 89, 182, 0.35);
+}
+
+.featured-thumb {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.featured-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+}
+
+.featured-card-body h4 {
+    font-size: 1.3rem;
+    color: var(--white);
+}
+
+.featured-card-body p {
+    font-size: 0.95rem;
+    color: var(--light-purple);
+    line-height: 1.5;
+    flex: 1;
+}
+
 /* Links Grid */
 .links-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
-    margin-top: 20px;
+    margin-top: 16px;
 }
 
 .link-card {
     background: var(--dark-gray);
     border: 2px solid var(--border-color);
     border-radius: 10px;
-    padding: 25px;
+    padding: 24px;
     text-align: center;
     text-decoration: none;
     color: var(--white);
@@ -176,7 +321,8 @@ body.compact-view .about-section {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
+    justify-content: space-between;
+    gap: 12px;
     position: relative;
     overflow: hidden;
 }
@@ -188,8 +334,9 @@ body.compact-view .about-section {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(155, 89, 182, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(155, 89, 182, 0.16), transparent);
     transition: left 0.5s ease;
+    pointer-events: none;
 }
 
 .link-card:hover::before {
@@ -202,22 +349,40 @@ body.compact-view .about-section {
     box-shadow: 0 10px 30px rgba(155, 89, 182, 0.4);
 }
 
+.card-main-link {
+    text-decoration: none;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    flex: 1;
+}
+
 .link-card i,
 .link-card .x-icon {
-    font-size: 3rem;
+    font-size: 2.8rem;
     color: var(--primary-purple);
     transition: all 0.3s ease;
 }
 
+.project-logo {
+    width: 80px;
+    height: 56px;
+    object-fit: contain;
+    margin-bottom: 2px;
+}
+
 .x-icon {
-    width: 3rem;
-    height: 3rem;
+    width: 2.8rem;
+    height: 2.8rem;
     fill: var(--primary-purple);
 }
 
 .link-card:hover i,
 .link-card:hover .x-icon {
-    transform: scale(1.2);
+    transform: scale(1.12);
     color: var(--light-purple);
 }
 
@@ -226,8 +391,76 @@ body.compact-view .about-section {
 }
 
 .link-card span {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
+}
+
+/* Card Action Buttons (Open Tool / GitHub / Printables) */
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 6px;
+    width: 100%;
+}
+
+.centered-actions {
+    margin-top: 14px;
+}
+
+.card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--medium-gray);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-btn i {
+    font-size: 0.9rem !important;
+    color: inherit !important;
+    transform: none !important;
+}
+
+.card-btn:hover {
+    border-color: var(--primary-purple);
+    background: var(--dark-purple);
+    color: var(--white);
+}
+
+.card-btn.primary-btn {
+    background: var(--primary-purple);
+    border-color: var(--primary-purple);
+    color: var(--white);
+}
+
+.card-btn.primary-btn:hover {
+    background: var(--dark-purple);
+    border-color: var(--light-purple);
+}
+
+.section-footer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color);
+}
+
+.section-footer-cta .card-btn {
+    padding: 11px 18px;
+    font-size: 0.95rem;
 }
 
 /* =========================================
@@ -242,8 +475,8 @@ body.compact-view .about-section {
 .twitter:hover { border-color: #1DA1F2; }
 .twitter:hover i,
 .twitter:hover .x-icon {
-    color: #000000;
-    fill: #000000;
+    color: #1DA1F2;
+    fill: #1DA1F2;
 }
 
 .printables:hover { border-color: #FF6B35; }
@@ -270,23 +503,42 @@ body.compact-view .about-section {
 .fiverr:hover { border-color: #1DBF73; }
 .fiverr:hover i { color: #1DBF73; }
 
-.github:hover { border-color: #333; }
-.github:hover i { color: #333; }
+.github:hover { border-color: #c9d1d9; }
+.github:hover .card-main-link > i { color: #f0f6fc; }
 
 .aliexpress:hover { border-color: #FF8C00; }
 .aliexpress:hover i { color: #FF8C00; }
 
 .portfolio:hover { border-color: #9b59b6; }
-.portfolio:hover i { color: #9b59b6; }
+.portfolio:hover .card-main-link > i { color: #bb8fce; }
 
 /* =========================================
    ARTICLES & THUMBNAILS
    ========================================= */
+.link-card.articles {
+    padding: 0;
+    overflow: hidden;
+    justify-content: flex-start;
+}
+
 .article-thumbnail {
     width: 100%;
-    height: auto;
+    height: 170px;
     display: block;
     object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.article-content {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.article-content i {
+    font-size: 1.6rem;
 }
 
 /* =========================================
@@ -296,7 +548,7 @@ body.compact-view .about-section {
     width: 100%;
     overflow-x: auto;
     white-space: nowrap;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
     padding-bottom: 5px;
     scrollbar-width: thin;
     scrollbar-color: var(--primary-purple) var(--dark-gray);
@@ -354,7 +606,7 @@ body.compact-view .about-section {
 
 .tab-content {
     display: none;
-    animation: fadeIn 0.5s ease-out;
+    animation: fadeIn 0.4s ease-out;
 }
 
 .tab-content.active {
@@ -368,8 +620,7 @@ body.compact-view .about-section {
     font-size: 0.9rem;
     color: var(--light-purple);
     font-weight: 400;
-    line-height: 1.4;
-    margin-top: -5px;
+    line-height: 1.45;
 }
 
 /* =========================================
@@ -550,7 +801,8 @@ footer {
         max-width: 200px;
     }
 
-    .links-grid {
+    .links-grid,
+    .featured-grid {
         grid-template-columns: 1fr;
     }
 
@@ -579,6 +831,6 @@ footer {
     }
 
     .link-card i {
-        font-size: 2.5rem;
+        font-size: 2.3rem;
     }
 }

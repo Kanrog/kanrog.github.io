@@ -11,17 +11,10 @@ document.getElementById('contactForm').addEventListener('submit', async function
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     
     try {
-        // Use EmailJS service for reliable email sending
         const formData = new FormData(form);
-        
-        // Create mailto link as fallback
         const name = formData.get('name');
         const email = formData.get('email');
         const message = formData.get('message');
-        
-        const subject = encodeURIComponent('Contact from Kanrog Creations Website');
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-        const mailtoLink = `mailto:kanrogcreations@gmail.com?subject=${subject}&body=${body}`;
         
         // Try FormSubmit.co first
         const response = await fetch('https://formsubmit.co/ajax/kanrogcreations@gmail.com', {
@@ -53,11 +46,15 @@ document.getElementById('contactForm').addEventListener('submit', async function
             throw new Error('Network error');
         }
     } catch (error) {
+        const formData = new FormData(form);
+        const subject = encodeURIComponent('Contact from Kanrog Creations Website');
+        const body = encodeURIComponent(`Name: ${formData.get('name') || ''}\nEmail: ${formData.get('email') || ''}\n\nMessage:\n${formData.get('message') || ''}`);
+        
         // Fallback to mailto
         formMessage.className = 'form-message error';
         formMessage.innerHTML = `
             ✗ Unable to send automatically. 
-            <a href="mailto:kanrogcreations@gmail.com?subject=Contact%20from%20Website&body=Hi%20Kanrog,%0A%0A" 
+            <a href="mailto:mail@kanrog.com?subject=${subject}&body=${body}" 
                style="color: #e74c3c; text-decoration: underline;">
                Click here to email directly
             </a>
@@ -74,24 +71,27 @@ document.getElementById('contactForm').addEventListener('submit', async function
     }
 });
 
-// Add smooth scroll behavior
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+// Add smooth scroll behavior for in-page anchor links (excluding logo reset)
+document.querySelectorAll('a[href^="#"]:not(#home-link)').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+        const href = this.getAttribute('href');
+        if (href && href.length > 1) {
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
         }
     });
 });
 
 // Add intersection observer for fade-in animations
 const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.05,
+    rootMargin: '0px 0px -30px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -103,15 +103,15 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Observe all sections
-document.querySelectorAll('.links-section, .contact-section').forEach(section => {
+// Observe contact section (tab sections handle their own display transitions)
+document.querySelectorAll('.contact-section').forEach(section => {
     section.style.opacity = '0';
     section.style.transform = 'translateY(20px)';
     section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(section);
 });
 
-// Add particle effect on logo hover
+// Logo hover glow
 const logo = document.querySelector('.logo');
 if (logo) {
     logo.addEventListener('mouseenter', function() {
@@ -122,12 +122,3 @@ if (logo) {
         this.style.filter = 'drop-shadow(0 0 20px rgba(155, 89, 182, 0.5))';
     });
 }
-
-// Add click tracking for analytics (optional)
-document.querySelectorAll('.link-card').forEach(card => {
-    card.addEventListener('click', function() {
-        const platform = this.querySelector('span').textContent;
-        console.log(`Clicked on ${platform} link`);
-        // You can add analytics tracking here if needed
-    });
-});

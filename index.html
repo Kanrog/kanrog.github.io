@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kanrog Creations — Functional 3D-printed hardware, open-source Klipper tools, CAD libraries, and maker guides by Marius Måle Stokken.">
     <title>Kanrog Creations - Tinkering in Three Dimensions</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="portfolio-styles.css">
@@ -12,7 +13,7 @@
     <div class="container">
         <header id="site-header">
             <div class="logo-container" id="logo-container">
-                <a href="#" id="home-link" title="Reset to Home">
+                <a href="#featured" id="home-link" title="Back to Featured Overview">
                     <img src="Kanrog LOGO wtext.png" alt="Kanrog Creations Logo" class="logo">
                 </a>
             </div>
@@ -22,34 +23,523 @@
                 <h2>About Me</h2>
                 <p>I’m a self-taught 3D designer, content creator, and tinkerer from northwest Norway. 
                 I create all my content in English, focusing on functional 3D-printed projects that solve real problems.</p>
-                <p>Check out my work on YouTube and Printables, 
-                  support me on Ko-fi, or book an Onshape lesson; either on Fiverr or Patreon.
-                  You can also get in touch through the contact form below.
-                </p>
+                <p>Watch my builds on YouTube, download free models on Printables, explore my open-source Klipper tools, or book a 1-on-1 Onshape CAD lesson.</p>
+                <div class="hero-cta-group">
+                    <a href="https://youtube.com/@kanrogcreations" target="_blank" class="hero-cta primary"><i class="fab fa-youtube"></i> Watch on YouTube</a>
+                    <a href="https://www.printables.com/@Kanrog" target="_blank" class="hero-cta secondary"><i class="fas fa-print"></i> Free 3D Models</a>
+                    <a href="https://www.fiverr.com/s/Zm14A2l" target="_blank" class="hero-cta secondary"><i class="fa-solid fa-draw-polygon"></i> Onshape Coaching</a>
+                    <a href="#contact" class="hero-cta secondary"><i class="fas fa-envelope"></i> Get in Touch</a>
+                </div>
             </section>
         </header>
 
         <main>
             <div class="tab-navigation-wrapper">
                 <div class="tab-navigation">
-                    <button class="tab-btn" data-tab="social"><i class="fas fa-share-nodes"></i> Social Media</button>
-                    <button class="tab-btn" data-tab="repos"><i class="fas fa-cube"></i> Repositories</button>
-                    <button class="tab-btn" data-tab="articles"><i class="fa-solid fa-newspaper"></i> Articles</button>
-                    <button class="tab-btn" data-tab="merch"><i class="fas fa-tshirt"></i> Merch</button>
-                    <button class="tab-btn" data-tab="support"><i class="fas fa-heart"></i> Support My Work</button>
-                    <button class="tab-btn" data-tab="services"><i class="fas fa-laptop-code"></i> Services</button>
-                    <button class="tab-btn" data-tab="portfolio"><i class="fas fa-folder-open"></i> Portfolio</button>
-                    <button class="tab-btn" data-tab="projects"><i class="fab fa-github"></i> Projects</button>
-                    <button class="tab-btn" data-tab="affiliate"><i class="fas fa-link"></i> Affiliate</button>
+                    <button class="tab-btn active" data-tab="featured"><i class="fas fa-star"></i> Featured</button>
+                    <button class="tab-btn" data-tab="hardware"><i class="fas fa-cube"></i> 3D Hardware &amp; CAD</button>
+                    <button class="tab-btn" data-tab="software"><i class="fas fa-terminal"></i> Software &amp; Klipper</button>
+                    <button class="tab-btn" data-tab="articles"><i class="fa-solid fa-newspaper"></i> Guides &amp; Articles</button>
+                    <button class="tab-btn" data-tab="connect"><i class="fas fa-heart"></i> Connect &amp; Support</button>
                 </div>
             </div>
 
-            <section id="social" class="links-section tab-content">
-                <h2><i class="fas fa-share-nodes"></i> Social Media</h2>
+            <!-- TAB 1: FEATURED OVERVIEW (DEFAULT LANDING VIEW) -->
+            <section id="featured" class="links-section tab-content active">
+                <h2><i class="fas fa-star"></i> Featured Highlights</h2>
+                <p class="section-subtitle">Start here for my flagship 3D printer designs, open-source Klipper utilities, and latest guides.</p>
+
+                <h3 class="subsection-heading"><i class="fas fa-cube"></i> Flagship 3D Hardware</h3>
+                <div class="featured-grid">
+                    <div class="featured-card">
+                        <img src="image/Delta_Flyer_Refit_Full_Assembly_11.png?w=800" alt="Rolohaun Delta Flyer 3D Printer" class="featured-thumb">
+                        <div class="featured-card-body">
+                            <h4>Rolohaun Delta Flyer</h4>
+                            <p>Full CAD cleanup, LDO kit adaptation, hardware BOM verification, renders, and official documentation.</p>
+                            <div class="card-actions">
+                                <a href="https://youtu.be/1Zi_YIisRXk" target="_blank" class="card-btn"><i class="fab fa-youtube"></i> Video</a>
+                                <a href="https://www.printables.com/model/1327596-delta-flyer-refit-3d-printer" target="_blank" class="card-btn"><i class="fas fa-print"></i> Printables</a>
+                                <a href="https://kanrog.com/Delta-Flyer/" target="_blank" class="card-btn"><i class="fas fa-book"></i> Docs</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="featured-card">
+                        <img src="image/rook-2020-mk2.png?w=800" alt="Rook 2020 MK2 3D Printer" class="featured-thumb">
+                        <div class="featured-card-body">
+                            <h4>Rook 2020 MK2</h4>
+                            <p>My 2020 aluminum extrusion evolution of the Rook 3D printer, spanning Legacy, MK1, MK2, and Scalable variants.</p>
+                            <div class="card-actions">
+                                <a href="https://www.youtube.com/@kanrogcreations/search?query=Rook%202020%20MK2" target="_blank" class="card-btn"><i class="fab fa-youtube"></i> Playlist</a>
+                                <a href="https://www.printables.com/model/798733-rook-2020-mk2" target="_blank" class="card-btn"><i class="fas fa-print"></i> Printables</a>
+                                <a href="https://www.printables.com/@Kanrog/collections/652555" target="_blank" class="card-btn"><i class="fas fa-sliders"></i> Mods</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-heading"><i class="fas fa-terminal"></i> Popular Klipper &amp; Maker Tools</h3>
+                <div class="links-grid">
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/Moonitor" target="_blank" class="card-main-link">
+                            <img src="image/moonitor-logo.png" alt="Moonitor Logo" class="project-logo">
+                            <span>Moonitor</span>
+                            <p class="project-desc">Lightweight, zero-latency multi-printer fleet dashboard and kiosk for Klipper &amp; Moonraker.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/Moonitor" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/MacroBase" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-code"></i>
+                            <span>MacroBase</span>
+                            <p class="project-desc">Interactive Klipper macro library and static configurator that compiles custom macro bundles.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/MacroBase" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                            <a href="https://github.com/Kanrog/MacroBase" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/BedMapper" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-border-all"></i>
+                            <span>BedMapper</span>
+                            <p class="project-desc">Client-side interactive 3D bed mesh visualizer for Klipper console probe outputs.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/BedMapper" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                            <a href="https://github.com/Kanrog/BedMapper" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/3dpcr" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-cube"></i>
+                            <span>3DPCR Master CAD Library</span>
+                            <p class="project-desc">Configurable Onshape library of simplified common components for designing 3D printers.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/3dpcr" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Library</a>
+                            <a href="https://github.com/Kanrog/3DPCR" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-footer-cta">
+                    <button type="button" class="card-btn primary-btn" onclick="switchTab('hardware')"><i class="fas fa-cube"></i> View All 3D Hardware</button>
+                    <button type="button" class="card-btn primary-btn" onclick="switchTab('software')"><i class="fas fa-terminal"></i> Explore All 20+ Tools</button>
+                    <button type="button" class="card-btn primary-btn" onclick="switchTab('articles')"><i class="fa-solid fa-newspaper"></i> Read Maker Guides</button>
+                </div>
+            </section>
+
+            <!-- TAB 2: 3D HARDWARE & CAD (FORMERLY PORTFOLIO + REPOSITORIES) -->
+            <section id="hardware" class="links-section tab-content">
+                <h2><i class="fas fa-cube"></i> 3D Hardware &amp; CAD</h2>
+                
+                <div class="section-intro">
+                    <p>Most of my printable models are published for free on <a href="https://www.printables.com/@Kanrog/models" target="_blank">Printables</a> and <a href="https://makerworld.com/en/@kanrog87" target="_blank">MakerWorld</a>.</p>
+                    <div class="card-actions centered-actions">
+                        <a href="https://www.printables.com/@Kanrog" target="_blank" class="card-btn"><i class="fas fa-print"></i> Printables Profile</a>
+                        <a href="https://makerworld.com/en/@kanrog87" target="_blank" class="card-btn"><i class="fas fa-globe"></i> MakerWorld Profile</a>
+                        <a href="https://kanrog.com/3dpcr" target="_blank" class="card-btn"><i class="fa-solid fa-cubes"></i> 3DPCR CAD Library</a>
+                    </div>
+                </div>
+
+                <section class="portfolio-item">
+                    <h2 class="portfolio-title">Rolohaun Delta Flyer</h2>
+                    <div class="portfolio-content">
+                        <div class="portfolio-image">
+                            <img src="image/Delta_Flyer_Refit_Full_Assembly_11.png?w=800" alt="Rolohaun Delta Flyer 3D Printer">
+                        </div>
+                        <div class="portfolio-details">
+                            <div class="portfolio-links">
+                                <a href="https://youtu.be/1Zi_YIisRXk" target="_blank" class="portfolio-link"><i class="fab fa-youtube"></i> Watch Video</a>
+                                <a href="https://www.printables.com/model/1327596-delta-flyer-refit-3d-printer" target="_blank" class="portfolio-link"><i class="fas fa-print"></i> View on Printables</a>
+                                <a href="https://kanrog.com/Delta-Flyer/" target="_blank" class="portfolio-link"><i class="fas fa-rocket"></i> Docs &amp; Config</a>
+                            </div>
+                            <div class="portfolio-description">
+                                <h3>Most in depth yet</h3>
+                                <p>I worked with Rolohaun on this project. My main focus was general polish of all the files, cleaning up the CAD, and adapting it for the specific needs of creating a printer kit with LDO. I made all the renders and ensured the CAD assembly was clean and easy to use as a reference—complete with accurate screws, components, reference models, and documentation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="portfolio-item">
+                    <h2 class="portfolio-title">Rook 2020 MK2</h2>
+                    <div class="portfolio-content">
+                        <div class="portfolio-image">
+                            <img src="image/rook-2020-mk2.png?w=800" alt="Rook 2020 MK2 3D Printer">
+                        </div>
+                        <div class="portfolio-details">
+                            <div class="portfolio-links">
+                                <a href="https://www.youtube.com/@kanrogcreations/search?query=Rook%202020%20MK2" target="_blank" class="portfolio-link"><i class="fab fa-youtube"></i> Watch Video Playlist</a>
+                                <a href="https://www.printables.com/model/798733-rook-2020-mk2" target="_blank" class="portfolio-link"><i class="fas fa-download"></i> View on Printables</a>
+                                <a href="https://www.printables.com/@Kanrog/collections/652555" target="_blank" class="portfolio-link"><i class="fas fa-sliders"></i> All My Modifications</a>
+                            </div>
+                            <div class="portfolio-description">
+                                <h3>Getting started</h3>
+                                <p>My first "big" project: a 2020 extrusion adaptation of the popular <a href="https://www.printables.com/model/387431-rook-mk1-3d-printer" target="_blank">Rook 3D printer by Rolohaun</a>. Developed from the original Legacy version through <a href="https://www.printables.com/model/447255-rook-2020-mk1" target="_blank">MK1</a> and finally <a href="https://www.printables.com/model/798733-rook-2020-mk2" target="_blank">MK2</a>. This project has a special place in my heart, and I run multiple versions in my studio, including the larger <a href="https://www.printables.com/model/818501-rook-2020-scalable-mk2" target="_blank">Scalable</a> edition.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="portfolio-item">
+                    <h2 class="portfolio-title">WRAP - Wondrous, Replaceable, and Adaptable Pieces</h2>
+                    <div class="portfolio-content">
+                        <div class="portfolio-image">
+                            <img src="image/wrap.png?w=800" alt="WRAP Modular Headband System">
+                        </div>
+                        <div class="portfolio-details">
+                            <div class="portfolio-links">
+                                <a href="https://www.printables.com/model/1259287-wrap-wondrous-replaceable-and-adaptable-pieces" target="_blank" class="portfolio-link"><i class="fas fa-print"></i> View on Printables</a>
+                            </div>
+                            <div class="portfolio-description">
+                                <h3>A bit of fun</h3>
+                                <p>A fun weekend project for an event where I wanted custom 3D-printed headbands. Everything available online needed heavy modification to fit properly, so I designed an interchangeable modular system to quickly swap, adapt, and print new pieces.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="portfolio-item">
+                    <h2 class="portfolio-title">Mini Rotary Display Table</h2>
+                    <div class="portfolio-content">
+                        <div class="portfolio-image">
+                            <img src="image/rotary.png?w=800" alt="Mini Rotary Display Table">
+                        </div>
+                        <div class="portfolio-details">
+                            <div class="portfolio-links">
+                                <a href="https://www.printables.com/model/1452429-mini-rotary-display-table" target="_blank" class="portfolio-link"><i class="fas fa-download"></i> View on Printables</a>
+                            </div>
+                            <div class="portfolio-description">
+                                <h3>All in a day</h3>
+                                <p>A one-day functional build. An earlier rotary table I printed kept breaking due to flimsy printed joints, so I redesigned it from the ground up with a sleeker, more robust mechanical structure for showcasing builds on camera.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- TAB 3: SOFTWARE & KLIPPER TOOLS (FORMERLY PROJECTS) -->
+            <section id="software" class="links-section tab-content">
+                <h2><i class="fas fa-terminal"></i> Software &amp; Klipper Tools</h2>
+                <p class="section-subtitle">Open-source web apps, Klipper automation scripts, and CAD utilities. Browse all repositories on <a href="https://github.com/Kanrog" target="_blank">GitHub</a>.</p>
+
+                <h3 class="subsection-heading"><i class="fas fa-fire"></i> Flagship Klipper &amp; Maker Apps</h3>
+                <div class="links-grid">
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/Moonitor" target="_blank" class="card-main-link">
+                            <img src="image/moonitor-logo.png" alt="Moonitor Logo" class="project-logo">
+                            <span>Moonitor</span>
+                            <p class="project-desc">Lightweight, zero-latency fleet dashboard and multi-page kiosk for Klipper and Moonraker.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/Moonitor" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/MacroBase" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-code"></i>
+                            <span>MacroBase</span>
+                            <p class="project-desc">Open-source Klipper macro library and static web configurator that packages custom macro bundles.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/MacroBase" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                            <a href="https://github.com/Kanrog/MacroBase" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/BedMapper" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-border-all"></i>
+                            <span>BedMapper</span>
+                            <p class="project-desc">Client-side interactive 3D bed mesh visualizer for Klipper console probe outputs.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/BedMapper" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                            <a href="https://github.com/Kanrog/BedMapper" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/FilaFinder" target="_blank" class="card-main-link">
+                            <img src="image/filafinder-logo.svg" alt="FilaFinder Logo" class="project-logo">
+                            <span>FilaFinder</span>
+                            <p class="project-desc">Interactive decision tool to help makers choose the right 3D printer filament and support interface.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/FilaFinder" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                            <a href="https://github.com/Kanrog/FilaFinder" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/3dpcr" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-cube"></i>
+                            <span>3DPCR Master CAD Library</span>
+                            <p class="project-desc">Configurable Onshape collection of common parts and fasteners for designing 3D printers.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/3dpcr" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Library</a>
+                            <a href="https://github.com/Kanrog/3DPCR" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/klipper-config-generator/" target="_blank" class="card-main-link">
+                            <img src="image/fairline_logo.png" alt="Fairline Logo" class="project-logo">
+                            <span>Fairline Klipper Config Generator</span>
+                            <p class="project-desc">Web-based generator that creates a clean base configuration file for your Klipper printer.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/klipper-config-generator/" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                            <a href="https://github.com/Kanrog/klipper-config-generator" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/moonscout" target="_blank" class="card-main-link">
+                            <img src="image/moonscout.svg" alt="MoonScout Logo" class="project-logo">
+                            <span>MoonScout Klipper IP Locator</span>
+                            <p class="project-desc">Browser-based local network scanner for discovering Moonraker (Klipper) printer instances.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/moonscout" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                            <a href="https://github.com/Kanrog/moonscout" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/TermWorm" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-worm"></i>
+                            <span>TermWorm</span>
+                            <p class="project-desc">One-click embedded Linux terminal integrated directly into your Mainsail or Fluidd sidebar.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/TermWorm" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-heading"><i class="fas fa-wrench"></i> Calibration, Host Scripts &amp; Configs</h3>
+                <div class="links-grid">
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/ExtruTune" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <span>ExtruTune</span>
+                            <p class="project-desc">Single-command Klipper macro and backend script package for automated extruder rotation_distance calibration.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/ExtruTune" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/klipper-shaper-snap" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-wave-square"></i>
+                            <span>Klipper Shaper One-Click</span>
+                            <p class="project-desc">One-click input shaper tool that generates calibration graphs and moves them to your config tab.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/klipper-shaper-snap" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/klipper-usb-copy" target="_blank" class="card-main-link">
+                            <i class="fa-brands fa-usb"></i>
+                            <span>Klipper USB Transfer</span>
+                            <p class="project-desc">Linux udev/systemd utility that automatically copies G-code files from USB drives to your printer.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/klipper-usb-copy" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/3D-print-Price-calculator" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-money-bill-1"></i>
+                            <span>3D Print Cost Calculator</span>
+                            <p class="project-desc">Estimate filament, electricity, and batch-amortized pricing for 3D-printed parts.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/3D-print-Price-calculator" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/macro-generator/" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>Klipper Macro Generator</span>
+                            <p class="project-desc">Web generator that produces custom start, end, and utility macros for Klipper.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/macro-generator/" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Tool</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/Delta-Flyer" target="_blank" class="card-main-link">
+                            <i class="fas fa-rocket"></i>
+                            <span>Delta Flyer Docs &amp; Configs</span>
+                            <p class="project-desc">Official build manual, troubleshooting guide, and Klipper configs for the Delta Flyer.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/Delta-Flyer" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open Docs</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/Rook-Config-Repo" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-chess-rook"></i>
+                            <span>Rook Configs</span>
+                            <p class="project-desc">Collection of Klipper configuration files and macros for the Rook 2020 3D printer.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/Rook-Config-Repo" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/Kobra-S1-config-and-macros" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>Kobra S1 Macros</span>
+                            <p class="project-desc">Archive of custom macros and configuration tweaks for the Anycubic Kobra S1.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/Kobra-S1-config-and-macros" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-heading"><i class="fas fa-gamepad"></i> Web Utilities &amp; Fun Experiments</h3>
+                <div class="links-grid">
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/ScriptScreen" target="_blank" class="card-main-link">
+                            <img src="image/ss-icon.png" alt="ScriptScreen Logo" class="project-logo">
+                            <span>ScriptScreen</span>
+                            <p class="project-desc">Minimalist, high-contrast offline PWA communication board with 180-degree screen flip.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/ScriptScreen" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open App</a>
+                            <a href="https://github.com/Kanrog/ScriptScreen" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card github project-card">
+                        <a href="https://github.com/Kanrog/website_maker/" target="_blank" class="card-main-link">
+                            <i class="fas fa-globe"></i>
+                            <span>Website-Maker</span>
+                            <p class="project-desc">A quick starter guide and template for publishing a simple personal website in minutes.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://github.com/Kanrog/website_maker/" target="_blank" class="card-btn"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/F1-107-calc" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-percent"></i>
+                            <span>F1 107% Calculator</span>
+                            <p class="project-desc">Quick mobile-friendly qualifying cut-off calculator for Formula 1 fans.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/F1-107-calc" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Open App</a>
+                        </div>
+                    </div>
+
+                    <div class="link-card portfolio project-card">
+                        <a href="https://kanrog.com/shop-roulette" target="_blank" class="card-main-link">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>Mystery Shop Roulette</span>
+                            <p class="project-desc">For when you're bored and have nothing else to do—warning: possibly the dumbest thing I've made.</p>
+                        </a>
+                        <div class="card-actions">
+                            <a href="https://kanrog.com/shop-roulette" target="_blank" class="card-btn primary-btn"><i class="fas fa-arrow-up-right-from-square"></i> Spin</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: GUIDES & ARTICLES -->
+            <section id="articles" class="links-section tab-content">
+                <h2><i class="fa-solid fa-newspaper"></i> Guides &amp; Articles</h2>
+                <div class="links-grid">
+                    <a href="https://kanrog.com/laptop-for-makers" target="_blank" class="link-card articles">
+                        <img src="image/laptopsformakers.jpg" alt="Laptops for Makers" class="article-thumbnail">
+                        <div class="article-content">
+                            <i class="fa-solid fa-laptop"></i>
+                            <span>Laptops for Makers</span>
+                        </div>
+                    </a>
+                    <a href="https://kanrog.com/klipper-laptop-install" target="_blank" class="link-card articles">
+                        <img src="image/klipper-laptop-install.png" alt="Laptop Klipper Install Guide" class="article-thumbnail">
+                        <div class="article-content">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>Laptop Klipper Install Guide</span>
+                        </div>
+                    </a>
+                    <a href="https://kanrog.com/klipper-soc-list" target="_blank" class="link-card articles">
+                        <img src="image/klipper-soc.png" alt="Klipper Host List" class="article-thumbnail">
+                        <div class="article-content">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>Klipper Host List</span>
+                        </div>
+                    </a>
+                    <a href="https://kanrog.com/printing_guide.html" target="_blank" class="link-card articles">
+                        <img src="image/printing_guide_image.png" alt="Understanding Material Requirements" class="article-thumbnail">
+                        <div class="article-content">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Understanding Material Requirements</span>
+                        </div>
+                    </a>
+                    <a href="https://kanrog.com/morethanpla.html" target="_blank" class="link-card articles">
+                        <img src="image/morethanpla_image.png" alt="Beyond the Basics: Why PLA is Just the Beginning" class="article-thumbnail">
+                        <div class="article-content">
+                            <i class="fa-solid fa-flask"></i>
+                            <span>Beyond the Basics: Why PLA is Just the Beginning</span>
+                        </div>
+                    </a>
+                    <a href="https://kanrog.com/printed_frame_material.html" target="_blank" class="link-card articles">
+                        <img src="image/printed_frame_material.png" alt="Why PETG Isn't Good for 3D Printed Printer Frames" class="article-thumbnail">
+                        <div class="article-content">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Why PETG Isn't Good for 3D Printed Printer Frames</span>
+                        </div>
+                    </a>
+                    <a href="https://kanrog.com/3d_printing_food_safe_research.html" target="_blank" class="link-card articles">
+                        <img src="image/3d_printing_food_safe_research.png" alt="Making 3D Printed Objects Food Safe and Sterile" class="article-thumbnail">
+                        <div class="article-content">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Making 3D Printed Objects Food Safe and Sterile</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- TAB 5: CONNECT, SERVICES & SUPPORT (CONSOLIDATED) -->
+            <section id="connect" class="links-section tab-content">
+                <h2><i class="fas fa-heart"></i> Connect, Coaching &amp; Support</h2>
+
+                <h3 class="subsection-heading"><i class="fas fa-share-nodes"></i> Socials &amp; 3D Model Profiles</h3>
                 <div class="links-grid">
                     <a href="https://youtube.com/@kanrogcreations" target="_blank" class="link-card youtube">
                         <i class="fab fa-youtube"></i>
                         <span>YouTube</span>
+                    </a>
+                    <a href="https://www.printables.com/@Kanrog" target="_blank" class="link-card printables">
+                        <i class="fas fa-print"></i>
+                        <span>Printables</span>
+                    </a>
+                    <a href="https://makerworld.com/en/@kanrog87" target="_blank" class="link-card makerworld">
+                        <i class="fas fa-globe"></i>
+                        <span>MakerWorld</span>
                     </a>
                     <a href="https://www.instagram.com/kanrogcreations/" target="_blank" class="link-card instagram">
                         <i class="fab fa-instagram"></i>
@@ -69,313 +559,51 @@
                         <i class="fas fa-atlas"></i>
                         <span>TinkerAtlas</span>
                     </a>
-                </div>
-            </section>
-
-            <section id="repos" class="links-section tab-content">
-                <h2><i class="fas fa-cube"></i> 3D Printing Repositories</h2>
-                <div class="links-grid">
-                    <a href="https://www.printables.com/@Kanrog" target="_blank" class="link-card printables">
-                        <i class="fas fa-print"></i>
-                        <span>Printables</span>
-                    </a>
-                    <a href="https://makerworld.com/en/@kanrog87" target="_blank" class="link-card makerworld">
-                        <i class="fas fa-globe"></i>
-                        <span>Makerworld</span>
+                    <a href="https://github.com/Kanrog" target="_blank" class="link-card github">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
                     </a>
                 </div>
-            </section>
 
-            <section id="articles" class="links-section tab-content">
-                <h2><i class="fa-solid fa-newspaper"></i> Articles</h2>
+                <h3 class="subsection-heading"><i class="fas fa-laptop-code"></i> 1-on-1 Coaching, Support &amp; Merch</h3>
                 <div class="links-grid">
-                    <a href="https://kanrog.github.io/printing_guide.html" target="_blank" class="link-card articles">
-                        <img src="image/printing_guide_image.png" alt="Understanding Material Requirements" class="article-thumbnail">
-                        <div class="article-content">
-                            <i class="fa-solid fa-pencil"></i>
-                            <span>Understanding Material Requirements</span>
-                        </div>
+                    <a href="https://www.fiverr.com/s/Zm14A2l" target="_blank" class="link-card fiverr">
+                        <i class="fas fa-briefcase"></i>
+                        <span>1-on-1 Onshape Coaching</span>
+                        <p class="project-desc">Book personalized CAD &amp; Design for 3D Printing lessons on Fiverr.</p>
                     </a>
-                    <a href="https://kanrog.github.io/morethanpla.html" target="_blank" class="link-card articles">
-                        <img src="image/morethanpla_image.png" alt="Beyond the Basics: Why PLA is Just the Beginning" class="article-thumbnail">
-                        <div class="article-content">
-                            <i class="fa-solid fa-pencil"></i>
-                            <span>Beyond the Basics: Why PLA is Just the Beginning</span>
-                        </div>
-                    </a>
-                    <a href="https://kanrog.github.io/printed_frame_material.html" target="_blank" class="link-card articles">
-                        <img src="image/printed_frame_material.png" alt="Why PETG Isn't Good for 3D Printed Printer Frames" class="article-thumbnail">
-                        <div class="article-content">
-                            <i class="fa-solid fa-pencil"></i>
-                            <span>Why PETG Isn't Good for 3D Printed Printer Frames</span>
-                        </div>
-                    </a>
-                    <a href="https://kanrog.github.io/3d_printing_food_safe_research.html" target="_blank" class="link-card articles">
-                        <img src="image/3d_printing_food_safe_research.png" alt="Making 3D Printed Objects Food Safe and Sterile" class="article-thumbnail">
-                        <div class="article-content">
-                            <i class="fa-solid fa-pencil"></i>
-                            <span>Making 3D Printed Objects Food Safe and Sterile</span>
-                        </div>
-                    </a>
-                    <a href="https://kanrog.com/klipper-soc-list" target="_blank" class="link-card articles">
-                        <img src="image/klipper-soc.png" alt="Klipper Host List" class="article-thumbnail">
-                        <div class="article-content">
-                            <i class="fa-solid fa-pencil"></i>
-                            <span>Klipper Host List</span>
-                        </div>
-                    </a>
-                    <a href="https://kanrog.com/klipper-laptop-install" target="_blank" class="link-card articles">
-                        <img src="image/klipper-laptop-install.png" alt="Laptop Klipper Install Guide" class="article-thumbnail">
-                        <div class="article-content">
-                            <i class="fa-solid fa-pencil"></i>
-                            <span>Laptop Klipper Install Guide</span>
-                        </div>
-                    </a>
-                    <a href="https://kanrog.com/laptop-for-makers" target="_blank" class="link-card articles">
-                        <img src="image/laptopsformakers.jpg" alt="Laptops for makers" class="article-thumbnail">
-                        <div class="article-content">
-                            <i class="fa-solid fa-pencil"></i>
-                            <span>Laptops for makers</span>
-                        </div>
-                    </a>
-
-                </div>
-            </section>
-              
-            <section id="merch" class="links-section tab-content">
-                <h2><i class="fas fa-tshirt"></i> Merch</h2>
-                <div class="links-grid">
-                    <a href="https://kanrogcreations.creator-spring.com/" target="_blank" class="link-card merch">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span>Creator Spring</span>
-                    </a>
-                </div>
-            </section>
-
-            <section id="support" class="links-section tab-content">
-                <h2><i class="fas fa-heart"></i> Support My Work</h2>
-                <div class="links-grid">
                     <a href="https://ko-fi.com/kanrog" target="_blank" class="link-card kofi">
                         <i class="fas fa-coffee"></i>
                         <span>Ko-fi</span>
+                        <p class="project-desc">Buy me a coffee to support free open-source tools and videos.</p>
                     </a>
                     <a href="https://www.patreon.com/c/KanrogCreations" target="_blank" class="link-card patreon">
                         <i class="fab fa-patreon"></i>
                         <span>Patreon</span>
+                        <p class="project-desc">Monthly support, behind-the-scenes updates, and CAD perks.</p>
                     </a>
-                    <a href="https://onshape.pro/KanrogCreations" class="link-card fiverr">
-                       <i class="fa-solid fa-draw-polygon"></i>
-                       <span>Try Onshape</span>
+                    <a href="https://kanrogcreations.creator-spring.com/" target="_blank" class="link-card merch">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Merch Store</span>
+                        <p class="project-desc">Official Kanrog Creations shirts, hoodies, and studio gear.</p>
                     </a>
-                </div>
-            </section>
-
-            <section id="services" class="links-section tab-content">
-                <h2><i class="fas fa-laptop-code"></i> Services</h2>
-                <div class="links-grid">
-                    <a href="https://www.fiverr.com/s/Zm14A2l" target="_blank" class="link-card fiverr">
-                        <i class="fas fa-briefcase"></i>
-                        <span>Fiverr</span>
+                    <a href="https://onshape.pro/KanrogCreations" target="_blank" class="link-card fiverr">
+                        <i class="fa-solid fa-draw-polygon"></i>
+                        <span>Try Onshape</span>
+                        <p class="project-desc">Get started with the browser-based parametric CAD I use for all my designs.</p>
                     </a>
-                </div>
-            </section>
-
-            <section id="portfolio" class="links-section tab-content">
-                <h2><i class="fas fa-folder-open"></i> Portfolio</h2>
-                
-                <div style="max-width: 700px; margin: 0 auto 2em auto; text-align: center; line-height: 1.5;">
-                    <p>Most of my printable models are available on <a href="https://www.printables.com/@Kanrog/models" target="_blank" style="color: var(--primary-purple); text-decoration: none; font-weight: 600;">Printables</a>, where you can download them for free and support my work.</p>
-                </div>
-
-                <section class="portfolio-item">
-                    <h2 class="portfolio-title">Rolohaun Delta Flyer</h2>
-                    <div class="portfolio-content">
-                        <div class="portfolio-image">
-                            <img src="image/Delta_Flyer_Refit_Full_Assembly_11.png?w=800" alt="Project Image">
-                        </div>
-                        <div class="portfolio-details">
-                            <div class="portfolio-links">
-                                <a href="https://youtu.be/1Zi_YIisRXk" target="_blank" class="portfolio-link"><i class="fab fa-youtube"></i> Watch Video</a>
-                                <a href="https://www.printables.com/model/1327596-delta-flyer-refit-3d-printer" target="_blank" class="portfolio-link"><i class="fas fa-print"></i> View on Printables</a>
-                                <a href="https://kanrog.github.io/Delta-Flyer/" target="_blank" class="portfolio-link"><i class="fas fa-rocket"></i> Config-repo</a>
-                            </div>
-                            <div class="portfolio-description">
-                                <h3>Most in depth yet</h3>
-                                <p>I worked with Rolohaun on this project. My main focus was general polish of all the files, clean up the CAD and adapt it for some of the spesific needs when creating a printer kit with LDO. I made all the Renders and made sure the CAD was nice and easy for people to view and use as reference, including all the correct screws, components and reference models and the documentation.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="portfolio-item">
-                    <h2 class="portfolio-title">WRAP - Wondrous, Replaceable, and Adaptable Pieces</h2>
-                    <div class="portfolio-content">
-                        <div class="portfolio-image">
-                            <img src="image/wrap.png?w=800" alt="Project Image">
-                        </div>
-                        <div class="portfolio-details">
-                            <div class="portfolio-links">
-                                <a href="https://youtube.com/@kanrogcreations" target="_blank" class="portfolio-link"><i class="fab fa-youtube"></i> Watch Video</a>
-                                <a href="https://www.printables.com/model/1259287-wrap-wondrous-replaceable-and-adaptable-pieces" target="_blank" class="portfolio-link"><i class="fas fa-print"></i> View on Printables</a>
-                            </div>
-                            <div class="portfolio-description">
-                                <h3>A bit of fun</h3>
-                                <p>This was somewhat of a fun weekend project. I was going to an event and wanted some fun headbands I could print and wear, but everything I could find online would need adapting to fit my need, so I made my own interchangeable system to easily adapt and print new pieces.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="portfolio-item">
-                    <h2 class="portfolio-title">Rook 2020 MK2</h2>
-                    <div class="portfolio-content">
-                        <div class="portfolio-image">
-                            <img src="image/rook-2020-mk2.png?w=800" alt="Project Image">
-                        </div>
-                        <div class="portfolio-details">
-                            <div class="portfolio-links">
-                                <a href="https://www.youtube.com/@kanrogcreations/search?query=Rook%202020%20MK2" target="_blank" class="portfolio-link"><i class="fab fa-youtube"></i> Watch Video Playlist</a>
-                                <a href="https://www.printables.com/model/798733-rook-2020-mk2" target="_blank" class="portfolio-link"><i class="fas fa-download"></i> View on Printables</a>
-                                <a href="https://www.printables.com/@Kanrog/collections/652555" target="_blank" class="portfolio-link"><i class="fas fa-download"></i> All my modifications</a>
-                            </div>
-                            <div class="portfolio-description">
-                                <h3>Getting started</h3>
-                                <p>My first "big" project, a 2020 extrusion adaptation of the popular <a href="https://www.printables.com/model/387431-rook-mk1-3d-printer" target="_blank" style="color: #9b59b6; text-decoration: none; font-weight: 600;">"Rook 3D printer by Rolohaun"</a>. This was all done by myself, from the original Legacy version, <a href="https://www.printables.com/model/447255-rook-2020-mk1" target="_blank" style="color: #9b59b6; text-decoration: none; font-weight: 600;">"MK1"</a> and finally the <a href="https://www.printables.com/model/798733-rook-2020-mk2" style="color: #9b59b6; text-decoration: none; font-weight: 600;">"MK2"</a>. This project has a special place in my heart, and I have at least 4 of these printers in my studio, including the larger <a href="https://www.printables.com/model/818501-rook-2020-scalable-mk2" target="_blank" style="color: #9b59b6; text-decoration: none; font-weight: 600;">"Scalable"</a> version.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="portfolio-item">
-                    <h2 class="portfolio-title">Mini Rotary Display Table</h2>
-                    <div class="portfolio-content">
-                        <div class="portfolio-image">
-                            <img src="image/rotary.png?w=800" alt="Project Image">
-                        </div>
-                        <div class="portfolio-details">
-                            <div class="portfolio-links">
-                                <a href="https://www.printables.com/model/1452429-mini-rotary-display-table" target="_blank" class="portfolio-link"><i class="fas fa-download"></i> View on Printables</a>
-                            </div>
-                            <div class="portfolio-description">
-                                <h3>All in a day</h3>
-                                <p>A one-day project. A long time ago I printed a rotary table and assembled it using some simple components, but I never used it because it kept getting broken because of some flimsy printed parts. I had an idea one day of making a more sleek design that was more robust that I can use when showcasing projects and items in the future.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </section>
-
-            <section id="projects" class="links-section tab-content">
-                <h2><i class="fab fa-github"></i> Projects</h2>
-                <div class="links-grid">
-                    <a href="https://github.com/Kanrog" target="_blank" class="link-card github">
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-                        <p class="project-desc">Link to my main Github Repository.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/Moonitor" target="_blank" class="link-card github">
-                        <img src="image/moonitor-logo.png" alt="Moonitor Logo" style="width: 80px; height: 60px; margin-bottom: 10px; object-fit: contain;">
-                        <span>Moonitor</span>
-                        <p class="project-desc">A lightweight, zero-latency fleet dashboard for Klipper and Moonraker.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/FilaFinder" target="_blank" class="link-card github">
-                         <img src="image/filafinder-logo.svg" alt="Filafinder Logo" style="width: 80px; height: 60px; margin-bottom: 10px; object-fit: contain;">
-                         <span>Filafinder</span>
-                         <p class="project-desc">An interactive web tool to help beginners choose the right 3D printer filament based on project needs and hardware.</p>
-                     </a>
-                    <a href="https://kanrog.com/Delta-Flyer" target="_blank" class="link-card portfolio">
-                        <i class="fas fa-rocket"></i>
-                        <span>Delta Flyer</span>
-                        <p class="project-desc">Official website for the Delta Flyer 3D Printer project.</p>
-                    </a>
-                    <a href="https://kanrog.com/3dpcr" target="_blank" class="link-card portfolio">
-                        <i class="fa-solid fa-cube"></i>
-                        <span>3DPCR Master CAD Library</span>
-                        <p class="project-desc">A configurable collection of common parts for designing your 3d printer related projects.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/TermWorm" target="_blank" class="link-card portfolio">
-                         <i class="fa-solid fa-worm"></i>
-                         <span>TermWorm</span>
-                         <p class="project-desc">A one-click, embedded Linux terminal integrated directly into your Mainsail sidebar for Klipper hosts.</p>
-                     </a>
-                    <a href="https://kanrog.com/moonscout" target="_blank" class="link-card github">
-                        <img src="image/moonscout.svg" alt="MoonScoot Logo" style="width: 80px; height: 60px; margin-bottom: 10px; object-fit: contain;">
-                        <span>MoonScoot klipper IP locator</span>
-                        <p class="project-desc">A web-tool that searches your local network for Moonraker (Klipper) printers.</p>
-                    </a>
-                    <a href="https://github.com/kanrog/ScriptScreen" target="_blank" class="link-card github">
-                         <img src="image/ss-icon.png" alt="ScriptScreen Logo" style="width: 80px; height: 60px; margin-bottom: 10px; object-fit: contain;">
-                         <span>ScriptScreen</span>
-                         <p class="project-desc">A minimalist, high-contrast digital communication board designed for zero-latency, distraction-free text display.</p>
-                     </a>
-                    <a href="https://kanrog.com/3D-print-Price-calculator" target="_blank" class="link-card portfolio">
-                        <i class="fa-solid fa-money-bill-1"></i>
-                        <span>3D Print cost calculator</span>
-                        <p class="project-desc">Simple tool to estimate prices for printing items.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/Kobra-S1-config-and-macros" target="_blank" class="link-card github">
-                        <i class="fa-solid fa-cubes"></i>
-                        <span>Kobra S1 Macros</span>
-                        <p class="project-desc">My collection of macros for the Anycubic Kobra S1</p>
-                    </a>
-                    <a href="https://kanrog.com/macro-generator/" target="_blank" class="link-card github">
-                        <i class="fa-solid fa-cubes"></i>
-                        <span>Klipper Macro Generator</span>
-                        <p class="project-desc">Web-generator that produces macros for your klipper printer.</p>
-                    </a>
-                    <a href="https://kanrog.com/klipper-config-generator/" target="_blank" class="link-card github">
-                        <img src="image/fairline_logo.png" alt="Fairline Logo" style="width: 80px; height: 60px; margin-bottom: 10px; object-fit: contain;">
-                        <span>Fairline Klipper Config Generator</span>
-                        <p class="project-desc">Lets you easily create a base config file for your klipper printer.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/Rook-Config-Repo" target="_blank" class="link-card github">
-                        <i class="fa-solid fa-chess-rook"></i>
-                        <span>Rook Configs</span>
-                        <p class="project-desc">Collection of macros for the Rook 3D printer.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/website_maker/" target="_blank" class="link-card portfolio">
-                        <i class="fas fa-globe"></i>
-                        <span>Website-maker</span>
-                        <p class="project-desc">A fun little guide to make a simple website in just a few minutes.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/klipper-usb-copy" target="_blank" class="link-card github">
-                        <i class="fa-brands fa-usb"></i>
-                        <span>Klipper USB Transfer</span>
-                        <p class="project-desc">A tool to put on your klipper host to automatically transfer gcode files from any USB drive to the printers gcode folder.</p>
-                    </a>
-                    <a href="https://github.com/Kanrog/klipper-shaper-snap" target="_blank" class="link-card github">
-                        <i class="fa-solid fa-cube"></i>
-                        <span>Klipper Shaper one-click tool</span>
-                        <p class="project-desc">One-click input shaper tool that automatically calibrates graphs and moves them to the printers config tab for easy access.</p>
-                    </a>
-                    <a href="https://kanrog.github.io/F1-107-calc" target="_blank" class="link-card github">
-                        <i class="fa-solid fa-percent"></i>
-                        <span>F1 107% calculator</span>
-                        <p class="project-desc">Simple calculator for the F1 Fans!</p>
-                    </a>
-                    <a href="https://kanrog.github.io/shop-roulette" target="_blank" class="link-card github">
-                        <i class="fa-solid fa-shuffle"></i>
-                        <span>Mystery Shop Roulette</span>
-                        <p class="project-desc">For when you are bored and have nothing else to do, WARNING, this might be the dumbest thing I have made.</p>
-                    </a>
-                </div>
-            </section>
-
-            <section id="affiliate" class="links-section tab-content">
-                <h2><i class="fas fa-link"></i> Affiliate</h2>
-                <div class="links-grid">
                     <a href="https://best.aliexpress.com/?aff_fcid=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&tt=CPS_NORMAL&aff_fsk=_DdX9LHz&aff_platform=portals-tool&sk=_DdX9LHz&aff_trace_key=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&terminal_id=d5904ca0458b4ea0b11f79c90c2d4d5d&gatewayAdapt=vnm2glo&browser_redirect=true" target="_blank" class="link-card aliexpress">
                         <i class="fas fa-shopping-cart"></i>
-                        <span>Aliexpress</span>
+                        <span>AliExpress Affiliate</span>
+                        <p class="project-desc">Support the channel at no extra cost when ordering parts and hardware.</p>
                     </a>
                 </div>
             </section>
 
-            <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
-
-            <section class="contact-section">
+            <section id="contact" class="contact-section">
                 <h2><i class="fas fa-envelope"></i> Get in Touch</h2>
-                <form id="contactForm" class="contact-form" netlify>
+                <p class="section-subtitle">Questions about a project, Onshape coaching, or sponsorship inquiries? Send a message below.</p>
+                <form id="contactForm" class="contact-form">
                     <div class="form-group">
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" required>
@@ -400,12 +628,15 @@
         </main>
 
         <footer>
-            <p>&copy; 2025 Kanrog Creations. All rights reserved.</p>
+            <p>&copy; 2026 Kanrog Creations. All rights reserved.</p>
         </footer>
     </div>
 
     <script>
         function switchTab(tabName, updateHash = true) {
+            const targetContent = document.getElementById(tabName);
+            if (!targetContent) return;
+
             const tabcontents = document.getElementsByClassName("tab-content");
             for (let i = 0; i < tabcontents.length; i++) {
                 tabcontents[i].classList.remove("active");
@@ -416,38 +647,35 @@
                 tablinks[i].classList.remove("active");
             }
             
-            const targetContent = document.getElementById(tabName);
-            if (targetContent) {
-                targetContent.classList.add("active");
-                document.body.classList.add("compact-view");
-                
-                const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
-                if (activeBtn) {
-                    activeBtn.classList.add("active");
-                    activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-                }
+            targetContent.classList.add("active");
 
-                if (updateHash) {
+            if (tabName === "featured") {
+                document.body.classList.remove("compact-view");
+            } else {
+                document.body.classList.add("compact-view");
+            }
+            
+            const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add("active");
+                activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+            }
+
+            if (updateHash) {
+                if (tabName === "featured") {
+                    history.pushState("", document.title, window.location.pathname + window.location.search);
+                } else {
                     history.pushState(null, null, `#${tabName}`);
                 }
             }
         }
 
         function resetToHome() {
-            document.body.classList.remove("compact-view");
-            const tabcontents = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < tabcontents.length; i++) {
-                tabcontents[i].classList.remove("active");
-            }
-            const tablinks = document.getElementsByClassName("tab-btn");
-            for (let i = 0; i < tablinks.length; i++) {
-                tablinks[i].classList.remove("active");
-            }
-            history.pushState("", document.title, window.location.pathname + window.location.search);
+            switchTab("featured", true);
         }
 
         document.querySelectorAll('.tab-btn').forEach(button => {
-            button.addEventListener('click', (e) => {
+            button.addEventListener('click', () => {
                 const tabName = button.getAttribute('data-tab');
                 switchTab(tabName);
             });
@@ -460,17 +688,19 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.substring(1);
-            if (hash) {
+            if (hash && document.getElementById(hash) && document.getElementById(hash).classList.contains('tab-content')) {
                 switchTab(hash, false);
+            } else {
+                switchTab("featured", false);
             }
         });
 
         window.addEventListener('popstate', () => {
             const hash = window.location.hash.substring(1);
-            if (hash) {
+            if (hash && document.getElementById(hash) && document.getElementById(hash).classList.contains('tab-content')) {
                 switchTab(hash, false);
             } else {
-                resetToHome();
+                switchTab("featured", false);
             }
         });
     </script>
