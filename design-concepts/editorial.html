@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanrog Creations — Concept B: Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f1ea;--ink:#1b1820;--mute:#6b6470;--rule:#d9d2c6;--accent:#7a3fa8;--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:2px solid var(--ink)}
+.top .mark{font-family:var(--serif);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none}
+.top .mark span{color:var(--accent)}
+.top nav a{margin-left:26px;font-size:.88rem;text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--accent)}
+.hero{padding:90px 0 80px;display:grid;grid-template-columns:1fr 320px;gap:60px;border-bottom:1px solid var(--rule)}
+.kicker{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(3rem,7vw,6.2rem);line-height:.98;letter-spacing:-.035em;margin:18px 0 28px}
+.hero h1 i{font-weight:400;color:var(--accent)}
+.hero .lede{font-size:1.2rem;max-width:620px;color:#3a3540}
+.hero aside{border-left:1px solid var(--rule);padding-left:30px;align-self:end;font-size:.92rem;color:var(--mute)}
+.hero aside a{display:block;padding:10px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
+.hero aside a:hover{color:var(--accent)}
+.hero aside a::after{content:" →";color:var(--accent)}
+h2.sec{font-family:var(--serif);font-weight:600;font-size:2.6rem;letter-spacing:-.02em;margin-bottom:8px}
+.sechead{display:flex;justify-content:space-between;align-items:end;padding:80px 0 34px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.sechead p{color:var(--mute);max-width:420px;text-align:right;font-size:.95rem}
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding:50px 0;border-bottom:1px solid var(--rule);align-items:center}
+.story:nth-of-type(even) .img{order:2}
+.story .img{aspect-ratio:4/3;overflow:hidden;background:#fff}
+.story .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.story:hover .img img{transform:scale(1.03)}
+.story h3{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px}
+.story p{color:#3a3540}
+.story .links{margin-top:22px;display:flex;gap:22px;font-size:.88rem;font-weight:600}
+.story .links a{text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.index{columns:2;column-gap:56px;padding-top:20px}
+.item{break-inside:avoid;padding:18px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:36px 1fr;gap:6px}
+.item .n{font-family:var(--serif);color:var(--accent);font-size:1.05rem}
+.item h4{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.item p{color:var(--mute);font-size:.9rem}
+.item .l{font-size:.82rem;margin-top:6px;font-weight:600}
+.item .l a{margin-right:14px;text-decoration:none;color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding-top:30px}
+.read{text-decoration:none}
+.read .ph{aspect-ratio:16/9;overflow:hidden;margin-bottom:14px;background:#e9e3d8}
+.read .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.read h4{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.2}
+.read:hover h4{color:var(--accent)}
+.read p{color:var(--mute);font-size:.88rem;margin-top:6px}
+.cta{margin:100px 0 0;background:var(--ink);color:var(--paper);padding:70px 60px;display:grid;grid-template-columns:1.2fr 1fr;gap:50px}
+.cta h2{font-family:var(--serif);font-size:3rem;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.cta h2 i{color:#c79bea;font-weight:400}
+.cta p{color:#bdb6c2;margin-top:16px}
+.cta .col a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #3a3540;text-decoration:none}
+.cta .col a:hover{color:#c79bea}
+footer{padding:40px 0;font-size:.82rem;color:var(--mute);display:flex;justify-content:space-between}
+@media(max-width:860px){.hero,.story,.cta{grid-template-columns:1fr}.story:nth-of-type(even) .img{order:0}.index{columns:1}.reads{grid-template-columns:1fr}.hero aside{border:0;padding:0}.top nav{display:none}.sechead{display:block}.sechead p{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="mark" href="#">Kanrog <span>Creations</span></a>
+<nav><a href="#work">Work</a><a href="#tools">Tools</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></div>
+
+<header class="hero">
+ <div>
+  <span class="kicker">3D design · Klipper · CAD</span>
+  <h1>Tinkering in <i>three</i> dimensions.</h1>
+  <p class="lede">I'm a self-taught 3D designer and content creator from northwest Norway, making functional 3D-printed projects that solve real problems — and sharing all of it in the open.</p>
+ </div>
+ <aside>
+  <p style="margin-bottom:10px">Start here</p>
+  <a href="https://youtube.com/@kanrogcreations">Watch the builds on YouTube</a>
+  <a href="https://www.printables.com/@Kanrog">Download free models</a>
+  <a href="https://github.com/Kanrog">Browse open-source tools</a>
+  <a href="https://www.fiverr.com/s/Zm14A2l">Book an Onshape lesson</a>
+ </aside>
+</header>
+
+<div id="work" class="sechead"><h2 class="sec">Selected work</h2><p>Printers, mechanisms and the occasional weekend experiment. Everything is free on Printables and MakerWorld.</p></div>
+
+<article class="story"><div class="img"><img src="../image/Delta_Flyer_Refit_Full_Assembly_11.png" alt="Delta Flyer Refit"></div>
+ <div><span class="kicker">Collaboration · 2025</span><h3>Rolohaun Delta Flyer</h3>
+ <p>Working with Rolohaun, I polished every file, cleaned up the CAD and adapted it for an LDO printer kit — complete with accurate hardware, renders and documentation.</p>
+ <div class="links"><a href="https://youtu.be/1Zi_YIisRXk">Watch</a><a href="https://www.printables.com/model/1327596-delta-flyer-refit-3d-printer">Printables</a><a href="https://kanrog.com/Delta-Flyer/">Docs</a></div></div></article>
+
+<article class="story"><div class="img"><img src="../image/rook-2020-mk2.png" alt="Rook 2020 MK2"></div>
+ <div><span class="kicker">Printer design</span><h3>Rook 2020 MK2</h3>
+ <p>My first big project: a 2020-extrusion take on Rolohaun's Rook, evolved from Legacy through MK1 to MK2 and a larger Scalable edition. Several still run in my studio.</p>
+ <div class="links"><a href="https://www.youtube.com/@kanrogcreations/search?query=Rook%202020%20MK2">Playlist</a><a href="https://www.printables.com/model/798733-rook-2020-mk2">Printables</a><a href="https://www.printables.com/@Kanrog/collections/652555">Mods</a></div></div></article>
+
+<article class="story"><div class="img"><img src="../image/rotary.png" alt="Mini Rotary Display Table"></div>
+ <div><span class="kicker">A one-day build</span><h3>Mini Rotary Display Table</h3>
+ <p>An earlier rotary table kept breaking at its printed joints, so I redesigned it from scratch with a sleeker, sturdier mechanism for filming builds.</p>
+ <div class="links"><a href="https://www.printables.com/model/1452429-mini-rotary-display-table">Printables</a></div></div></article>
+
+<div id="tools" class="sechead"><h2 class="sec">Tools I've built</h2><p>Open-source web apps and Klipper utilities. Source on GitHub.</p></div>
+<div class="index">
+ <div class="item"><span class="n">01</span><div><h4>Moonitor</h4><p>Multi-printer fleet dashboard and kiosk for Klipper &amp; Moonraker.</p><div class="l"><a href="https://github.com/Kanrog/Moonitor">GitHub</a></div></div></div>
+ <div class="item"><span class="n">02</span><div><h4>MacroBase</h4><p>Klipper macro library with a configurator that builds custom bundles.</p><div class="l"><a href="https://kanrog.com/MacroBase">Open</a><a href="https://github.com/Kanrog/MacroBase">GitHub</a></div></div></div>
+ <div class="item"><span class="n">03</span><div><h4>BedMapper</h4><p>Interactive 3D bed mesh visualizer for Klipper probe output.</p><div class="l"><a href="https://kanrog.com/BedMapper">Open</a><a href="https://github.com/Kanrog/BedMapper">GitHub</a></div></div></div>
+ <div class="item"><span class="n">04</span><div><h4>FilaFinder</h4><p>Pick the right filament and support interface.</p><div class="l"><a href="https://kanrog.com/FilaFinder">Open</a><a href="https://github.com/Kanrog/FilaFinder">GitHub</a></div></div></div>
+ <div class="item"><span class="n">05</span><div><h4>3DPCR CAD Library</h4><p>Configurable Onshape parts for designing 3D printers.</p><div class="l"><a href="https://kanrog.com/3dpcr">Open</a><a href="https://github.com/Kanrog/3DPCR">GitHub</a></div></div></div>
+ <div class="item"><span class="n">06</span><div><h4>Fairline Config Generator</h4><p>Generate a clean base Klipper config in the browser.</p><div class="l"><a href="https://kanrog.com/klipper-config-generator/">Open</a><a href="https://github.com/Kanrog/klipper-config-generator">GitHub</a></div></div></div>
+ <div class="item"><span class="n">07</span><div><h4>MoonScout</h4><p>Find Moonraker printers on your local network.</p><div class="l"><a href="https://kanrog.com/moonscout">Open</a><a href="https://github.com/Kanrog/moonscout">GitHub</a></div></div></div>
+ <div class="item"><span class="n">08</span><div><h4>TermWorm</h4><p>A Linux terminal inside your Mainsail or Fluidd sidebar.</p><div class="l"><a href="https://github.com/Kanrog/TermWorm">GitHub</a></div></div></div>
+</div>
+
+<div id="writing" class="sechead"><h2 class="sec">Writing</h2><p>Long-form guides on materials, Klipper hosts and maker hardware.</p></div>
+<div class="reads">
+ <a class="read" href="https://kanrog.com/laptop-for-makers"><div class="ph"><img src="../image/laptopsformakers.jpg" alt=""></div><span class="kicker">Hardware</span><h4>Laptops for Makers</h4><p>What matters for CAD, slicing and everything in between.</p></a>
+ <a class="read" href="https://kanrog.com/klipper-laptop-install"><div class="ph"><img src="../image/klipper-laptop-install.png" alt=""></div><span class="kicker">Klipper</span><h4>Installing Klipper on a Laptop</h4><p>Give an old laptop a second life as a printer host.</p></a>
+ <a class="read" href="https://kanrog.com/morethanpla.html"><div class="ph"><img src="../image/morethanpla_image.png" alt=""></div><span class="kicker">Materials</span><h4>Why PLA is Just the Beginning</h4><p>A practical tour of filaments beyond the basics.</p></a>
+ <a class="read" href="https://kanrog.com/printed_frame_material.html"><div class="ph"><img src="../image/printed_frame_material.png" alt=""></div><span class="kicker">Materials</span><h4>PETG and Printed Frames</h4><p>Why it isn't the right choice for printer frames.</p></a>
+ <a class="read" href="https://kanrog.com/3d_printing_food_safe_research.html"><div class="ph"><img src="../image/3d_printing_food_safe_research.png" alt=""></div><span class="kicker">Research</span><h4>Food-Safe 3D Prints</h4><p>Making printed objects food safe and sterile.</p></a>
+ <a class="read" href="https://kanrog.com/klipper-soc-list"><div class="ph"><img src="../image/klipper-soc.png" alt=""></div><span class="kicker">Klipper</span><h4>The Klipper Host List</h4><p>Single-board computers compared.</p></a>
+</div>
+
+<section id="contact" class="cta">
+ <div><h2>Let's make <i>something</i>.</h2><p>Questions, collaborations, or a 1-on-1 Onshape lesson — write to <a href="mailto:mail@kanrog.com">mail@kanrog.com</a>.</p></div>
+ <div class="col">
+  <a href="https://youtube.com/@kanrogcreations">YouTube <span>→</span></a>
+  <a href="https://www.printables.com/@Kanrog">Printables <span>→</span></a>
+  <a href="https://www.fiverr.com/s/Zm14A2l">Onshape coaching <span>→</span></a>
+  <a href="https://ko-fi.com/kanrog">Ko-fi <span>→</span></a>
+  <a href="https://www.patreon.com/c/KanrogCreations">Patreon <span>→</span></a>
+ </div>
+</section>
+<footer><span>© 2026 Kanrog Creations</span><span>Made in northwest Norway</span></footer>
+</div>
+</body>
+</html>
