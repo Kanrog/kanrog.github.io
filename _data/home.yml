@@ -61,6 +61,26 @@ software:
         url: https://kanrog.com/ScriptScreen
       - label: GitHub
         url: https://github.com/Kanrog/ScriptScreen
+  - name: WeightWatch
+    icon: fa-solid fa-weight-hanging
+    description: STL filament weight & length estimator
+    links:
+      - label: Open
+        url: https://kanrog.com/weightwatch
+  - name: TermWorm
+    logo: /image/termworm-logo.png
+    description: A Linux terminal inside your Mainsail or Fluidd sidebar.
+    links:
+      - label: GitHub
+        url: https://github.com/Kanrog/TermWorm
+  - name: Fairline Config Generator
+    logo: /image/fairline_logo.png
+    description: Generate a clean base Klipper config in the browser.
+    links:
+      - label: Open
+        url: https://kanrog.com/klipper-config-generator/
+      - label: GitHub
+        url: https://github.com/Kanrog/klipper-config-generator
   - name: 3DPCR CAD Library
     icon: fa-solid fa-cube
     icon_color: "#45d9a0"
@@ -70,14 +90,6 @@ software:
         url: https://kanrog.com/3dpcr
       - label: GitHub
         url: https://github.com/Kanrog/3DPCR
-  - name: Fairline Config Generator
-    logo: /image/fairline_logo.png
-    description: Generate a clean base Klipper config in the browser.
-    links:
-      - label: Open
-        url: https://kanrog.com/klipper-config-generator/
-      - label: GitHub
-        url: https://github.com/Kanrog/klipper-config-generator
   - name: MoonScout
     logo: /image/moonscout.svg
     description: Find Moonraker printers on your local network.
@@ -86,12 +98,6 @@ software:
         url: https://kanrog.com/moonscout
       - label: GitHub
         url: https://github.com/Kanrog/moonscout
-  - name: TermWorm
-    logo: /image/termworm-logo.png
-    description: A Linux terminal inside your Mainsail or Fluidd sidebar.
-    links:
-      - label: GitHub
-        url: https://github.com/Kanrog/TermWorm
   - name: ExtruTune
     icon: fa-solid fa-gauge-high
     description: Extruder rotation_distance calibration
@@ -125,12 +131,6 @@ software:
     links:
       - label: Open
         url: https://kanrog.com/3D-print-Price-calculator
-  - name: WeightWatch
-    icon: fa-solid fa-weight-hanging
-    description: STL filament weight & length estimator
-    links:
-      - label: Open
-        url: https://kanrog.com/weightwatch
   - name: Delta Flyer Docs & Configs
     icon: fas fa-rocket
     description: Build manual and Klipper configs
