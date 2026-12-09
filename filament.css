@@ -109,13 +109,19 @@ section{margin-bottom:90px}
 @media(max-width:520px){.more{grid-template-columns:1fr}}
 
 /* article thumbnails */
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.thumb{--c:20px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.thumb{--c:24px;z-index:1;transition:transform .25s ease,filter .15s}
 .thumb>.s{aspect-ratio:1.9/1;overflow:hidden;background:var(--tint)}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .3s}
-.thumb:hover img{transform:scale(1.04)}
-@media(max-width:900px){.thumbs{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.thumbs{grid-template-columns:1fr}}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+/* hover: lift the whole thumbnail above its neighbours and enlarge it so the title is easy to read */
+a.thumb:hover,a.thumb:focus-visible{transform:scale(1.18);z-index:5;--sx:-10px;--sy:10px}
+.thumbs>.thumb:nth-child(3n+1):hover,.thumbs>.thumb:nth-child(3n+1):focus-visible{transform-origin:left center}
+.thumbs>.thumb:nth-child(3n):hover,.thumbs>.thumb:nth-child(3n):focus-visible{transform-origin:right center}
+@media(max-width:900px){.thumbs{grid-template-columns:repeat(2,1fr);gap:28px}
+ .thumbs>.thumb:hover,.thumbs>.thumb:focus-visible{transform-origin:center}
+ .thumbs>.thumb:nth-child(2n+1):hover{transform-origin:left center}.thumbs>.thumb:nth-child(2n):hover{transform-origin:right center}}
+@media(max-width:520px){.thumbs{grid-template-columns:1fr}a.thumb:hover,a.thumb:focus-visible{transform:none}}
+@media(prefers-reduced-motion:reduce){.thumb{transition:none}}
 footer{border-top:var(--o) solid var(--ink);padding:26px 0;font-weight:700;display:flex;justify-content:space-between}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hw,.sw,.connect{grid-template-columns:repeat(2,1fr)}nav .links{display:none}.guides a{grid-template-columns:1fr;gap:6px}.hcard>.s{padding:40px 30px 50px 30px}}
 @media(max-width:520px){.hw,.sw,.connect{grid-template-columns:1fr}}

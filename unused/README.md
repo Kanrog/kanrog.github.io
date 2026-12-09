@@ -24,3 +24,4 @@ original location.
 | `image/moonscout.png`, `image/ss-icon.svg`, `image/rook-2020-mk2.webp`, `image/wrap.webp` | `image/` | Unused duplicates of images the site uses |
 | `image/tmp` | `image/` | Empty placeholder |
 | `design-concepts/` | (new) | Homepage design mock-ups from the redesign |
+| `article-style-dark.css` | `/article-style.css` | Old dark article stylesheet, replaced by the Filament-style one |

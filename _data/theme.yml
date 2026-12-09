@@ -1,5 +1,5 @@
 # Theme colours for the homepage. Edited in Pages CMS under "Theme colours".
-# Each value overrides the matching colour in filament.css.
+# Each value overrides the matching colour on the homepage and in every article (via theme.css).
 background: '#615c8d'
 box: '#f1f1f3'
 image_tint: '#e6e6ea'

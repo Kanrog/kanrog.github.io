@@ -1,0 +1,12 @@
+---
+# Built by Jekyll from _data/theme.yml (Pages CMS → Theme colours).
+# Loaded after filament.css / article-style.css so these colours win everywhere.
+---
+{%- assign t = site.data.theme -%}
+/* Theme colours from _data/theme.yml. Edit them in Pages CMS → Theme colours. */
+:root{
+{%- assign pairs = "background:bg,box:card,image_tint:tint,ink:ink,purple:purple,yellow:yel,green:grn,pink:pink" | split: "," -%}
+{%- for p in pairs -%}{%- assign kv = p | split: ":" -%}{%- assign key = kv[0] -%}{%- assign v = t[key] | strip -%}
+{%- if v.size == 7 and v contains "#" %}--{{ kv[1] }}:{{ v }};{% endif -%}
+{%- endfor -%}
+}
