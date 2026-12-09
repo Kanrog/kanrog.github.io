@@ -1,0 +1,4 @@
+# GitHub Pages build settings.
+# Keep the archived files in the repo, but don't publish them on kanrog.com.
+exclude:
+  - unused
