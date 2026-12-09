@@ -1,0 +1,3 @@
+{%- if include.links and include.links.size > 0 -%}
+<div class="chips" style="padding-top:14px">{%- for l in include.links -%}<a class="lt sm" href="{{ l.url }}" target="_blank" rel="noopener"><span class="s">{{ l.label }}</span></a>{%- endfor -%}</div>
+{%- endif -%}
