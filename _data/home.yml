@@ -197,15 +197,25 @@ links:
     url: https://www.printables.com/@Kanrog
     icon: fas fa-print
     highlight: false
-  - name: MakerWorld
-    subtitle: More models
-    url: https://makerworld.com/en/@kanrog87
-    icon: fas fa-globe
+  - name: Ko-fi
+    subtitle: Buy me a coffee
+    url: https://ko-fi.com/kanrog
+    icon: fas fa-coffee
+    highlight: false
+  - name: AliExpress
+    subtitle: Affiliate link
+    url: https://best.aliexpress.com/?aff_fcid=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&tt=CPS_NORMAL&aff_fsk=_DdX9LHz&aff_platform=portals-tool&sk=_DdX9LHz&aff_trace_key=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&terminal_id=d5904ca0458b4ea0b11f79c90c2d4d5d&gatewayAdapt=vnm2glo&browser_redirect=true
+    icon: fas fa-shopping-cart
     highlight: false
   - name: GitHub
     subtitle: Source code
     url: https://github.com/Kanrog
     icon: fab fa-github
+    highlight: false
+  - name: MakerWorld
+    subtitle: More models
+    url: https://makerworld.com/en/@kanrog87
+    icon: fas fa-globe
     highlight: false
   - name: Instagram
     subtitle: Behind the scenes
@@ -237,11 +247,6 @@ links:
     url: https://onshape.pro/KanrogCreations
     icon: fa-solid fa-draw-polygon
     highlight: false
-  - name: Ko-fi
-    subtitle: Buy me a coffee
-    url: https://ko-fi.com/kanrog
-    icon: fas fa-coffee
-    highlight: false
   - name: Patreon
     subtitle: Support monthly
     url: https://www.patreon.com/c/KanrogCreations
@@ -251,9 +256,4 @@ links:
     subtitle: Shirts & hoodies
     url: https://kanrogcreations.creator-spring.com/
     icon: fas fa-shopping-bag
-    highlight: false
-  - name: AliExpress
-    subtitle: Affiliate link
-    url: https://best.aliexpress.com/?aff_fcid=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&tt=CPS_NORMAL&aff_fsk=_DdX9LHz&aff_platform=portals-tool&sk=_DdX9LHz&aff_trace_key=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&terminal_id=d5904ca0458b4ea0b11f79c90c2d4d5d&gatewayAdapt=vnm2glo&browser_redirect=true
-    icon: fas fa-shopping-cart
     highlight: false
