@@ -116,6 +116,15 @@ section{margin-bottom:90px}
 .more .go{font-weight:700;font-size:.8rem;white-space:nowrap}
 @media(max-width:900px){.more{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.more{grid-template-columns:1fr}}
+
+/* article thumbnails */
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.thumb{--c:20px}
+.thumb>.s{aspect-ratio:1.9/1;overflow:hidden;background:var(--tint)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .3s}
+.thumb:hover img{transform:scale(1.04)}
+@media(max-width:900px){.thumbs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.thumbs{grid-template-columns:1fr}}
 footer{border-top:var(--o) solid var(--ink);padding:26px 0;font-weight:700;display:flex;justify-content:space-between}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hw,.sw,.connect{grid-template-columns:repeat(2,1fr)}nav .links{display:none}.guides a{grid-template-columns:1fr;gap:6px}.hcard>.s{padding:40px 30px 50px 30px}}
 @media(max-width:520px){.hw,.sw,.connect{grid-template-columns:1fr}}
@@ -182,14 +191,16 @@ footer{border-top:var(--o) solid var(--ink);padding:26px 0;font-weight:700;displ
 </div></section>
 
 <section id="guides"><div class="lt inline head"><div class="s"><h2>Guides</h2></div></div>
-<div class="lt guides"><div class="s">
- <a href="https://kanrog.com/laptop-for-makers"><span class="k c3">HARDWARE</span>Laptops for Makers<span>→</span></a>
- <a href="https://kanrog.com/klipper-laptop-install"><span class="k c1">KLIPPER</span>Laptop Klipper Install Guide<span>→</span></a>
- <a href="https://kanrog.com/klipper-soc-list"><span class="k c1">KLIPPER</span>Klipper Host List<span>→</span></a>
- <a href="https://kanrog.com/morethanpla.html"><span class="k c2">MATERIALS</span>Why PLA is Just the Beginning<span>→</span></a>
- <a href="https://kanrog.com/printed_frame_material.html"><span class="k c2">MATERIALS</span>Why PETG Isn't Good for Printer Frames<span>→</span></a>
- <a href="https://kanrog.com/3d_printing_food_safe_research.html"><span class="k c4">RESEARCH</span>Making 3D Prints Food Safe<span>→</span></a>
-</div></div></section>
+<div class="thumbs">
+ <a class="lt thumb" href="https://kanrog.com/laptop-for-makers" title="Laptops for Makers"><span class="s"><img src="../image/laptopsformakers.jpg" alt="Laptops for Makers" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/klipper-laptop-install" title="Laptop Klipper Install Guide"><span class="s"><img src="../image/klipper-laptop-install.png" alt="Laptop Klipper Install Guide" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/klipper-soc-list" title="Klipper Host List"><span class="s"><img src="../image/klipper-soc.png" alt="Klipper Host List" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/printing_guide.html" title="Understanding Material Requirements"><span class="s"><img src="../image/printing_guide_image.png" alt="Understanding Material Requirements" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/morethanpla.html" title="Beyond the Basics: Why PLA is Just the Beginning"><span class="s"><img src="../image/morethanpla_image.png" alt="Beyond the Basics: Why PLA is Just the Beginning" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/printed_frame_material.html" title="Why PETG Isn't Good for 3D Printed Printer Frames"><span class="s"><img src="../image/printed_frame_material.png" alt="Why PETG Isn't Good for 3D Printed Printer Frames" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/3d_printing_food_safe_research.html" title="Making 3D Printed Objects Food Safe and Sterile"><span class="s"><img src="../image/3d_printing_food_safe_research.png" alt="Making 3D Printed Objects Food Safe and Sterile" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/learncad" title="Why Learning CAD Skills Will Transform Your 3D Printing"><span class="s"><img src="../image/learncad_image.png" alt="Why Learning CAD Skills Will Transform Your 3D Printing" loading="lazy"></span></a>
+</div></section>
 
 <section id="connect"><div class="lt inline head"><div class="s"><h2>Connect &amp; Support</h2></div></div>
 <div class="connect">
