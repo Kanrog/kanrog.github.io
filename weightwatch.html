@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeightWatch · STL Filament Estimator · Kanrog Creations</title>
+  <meta name="description" content="Drop STL files to estimate filament weight and spool length. Runs entirely in your browser.">
+  <link rel="icon" href="image/weightwatch-logo.png">
+  <link rel="stylesheet" href="kit.css?v=20261209">
+  <link rel="stylesheet" href="theme.css?v=20261209">
+  <style>
+    /* WeightWatch: shared Kanrog kit + site theme, accents taken from the WeightWatch logo. */
+    body{--accent:#9b59b6;--accent2:#c39bd3;--accent3:#ebe7f0;--on-accent:#fff;--on-accent2:var(--ink)}
+    .mono{font-family:ui-monospace,'JetBrains Mono',Consolas,monospace}
+    .ww{display:flex;flex-direction:column;gap:34px;padding-bottom:10px}
+    .ww-hero{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+    .ww-logo{--fill:#fff;--c:20px;padding:10px;width:170px}
+    .ww-logo img{display:block;width:100%;height:auto}
+    .ww-hero .kicker{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:700;opacity:.85;margin-bottom:6px}
+    .ww-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .ww-chips span{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);padding:2px 10px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    .ww-chips .ok::before{content:"";display:inline-block;width:8px;height:8px;background:var(--grn);margin-right:7px;vertical-align:1px}
+
+    .ww-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:start}
+    .ww-side,.ww-main{display:flex;flex-direction:column;gap:30px;min-width:0}
+    .box-title{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1.15rem;font-weight:700;margin:0 0 16px;padding-bottom:10px;border-bottom:var(--o) solid var(--ink)}
+    .box-title .num{font-size:.8rem;font-weight:700;background:var(--ink);color:var(--card);padding:1px 8px}
+    .param-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .param-field label{display:flex;justify-content:space-between;gap:8px}
+    .param-field .unit{font-weight:500;opacity:.6;font-size:.85rem}
+    body.k .param-field input,body.k .param-field select{width:100%}
+    .adv-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:6px;padding:10px 0 0;border:0;border-top:2px dashed color-mix(in srgb,var(--ink) 40%,transparent);background:none;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+    .adv-toggle #toggleIndicator{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--accent2);border:2px solid var(--ink);font-size:1.1rem;line-height:1}
+    .adv-toggle:hover #toggleIndicator{background:var(--accent);color:#fff}
+    .advanced-rail-group{display:none;padding-top:16px}
+    .advanced-rail-group.open{display:block}
+    .note{background:var(--tint);border-left:6px solid var(--accent);padding:12px 14px;font-size:.88rem;line-height:1.5}
+    .note strong{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;margin-bottom:4px}
+
+    .dropzone{--fill:color-mix(in srgb,var(--accent2) 35%,var(--card));text-align:center;cursor:pointer;padding:38px 24px 40px;transition:transform .15s}
+    .dropzone::after{content:"";position:absolute;inset:12px 14px;border:2px dashed color-mix(in srgb,var(--accent) 70%,transparent);pointer-events:none;
+      clip-path:polygon(0 0,calc(100% - 14px) 0,100% 20px,100% 100%,18px 100%,0 calc(100% - 20px))}
+    .dropzone:hover,.dropzone.dragover,.dropzone:focus-visible{--fill:color-mix(in srgb,var(--accent2) 65%,var(--card));outline:none}
+    .dropzone.dragover{transform:scale(1.01)}
+    .dropzone svg{display:block;margin:0 auto 10px;color:var(--accent)}
+    .dropzone-title{font-size:1.25rem;font-weight:700}
+    .dropzone-sub{opacity:.75;margin-top:2px}
+    .dropzone .k-btn{margin-top:16px;pointer-events:none}
+    #fileInput{display:none}
+
+    .readout-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+    .readout-cell{padding:14px 16px 16px}
+    .readout-cell.primary-metric{--fill:var(--accent);color:var(--on-accent)}
+    .readout-label{text-transform:uppercase;letter-spacing:.07em;font-size:.72rem;font-weight:700;opacity:.8}
+    .readout-value{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+
+    .bom{padding-bottom:22px}
+    .btn-purge{padding:6px 14px 6px 12px;font-size:.85rem}
+    .table-viewport{overflow-x:auto;border:2px solid var(--ink);background:#fff}
+    table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left}
+    th{background:var(--ink);color:var(--card);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;white-space:nowrap}
+    td{padding:9px 12px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);white-space:nowrap}
+    tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accent2) 12%,#fff)}
+    tbody tr:hover td{background:color-mix(in srgb,var(--accent2) 30%,#fff)}
+    td.file-name{font-weight:700;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+    body.k .qty-input{width:64px;padding:3px 6px;text-align:center;border-width:2px}
+    .btn-remove{background:none;border:2px solid transparent;color:var(--ink);cursor:pointer;font:inherit;font-weight:700;padding:1px 7px}
+    .btn-remove:hover{border-color:#c0392b;color:#c0392b}
+    td.empty-state{text-align:center;padding:36px 16px;opacity:.6;white-space:normal}
+
+    @media(max-width:900px){.ww-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){
+      .ww-hero{grid-template-columns:1fr;gap:20px}
+      .ww-logo{width:120px}
+      .readout-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+      .readout-value{font-size:1.2rem}
+    }
+  </style>
+</head>
+<body class="k">
+
+<header class="k-wrap k-bar">
+  <a class="k-brand" href="./"><img src="Kanrog%20LOGO%20wtext.png" height="42" alt="Kanrog Creations logo"><span>KANROG CREATIONS</span></a>
+  <nav class="k-links"><a class="k-home" href="./#software">← All projects</a></nav>
+</header>
+
+<main class="k-wrap ww">
+
+  <section class="k-hero ww-hero">
+    <div class="k-box ww-logo"><img src="image/weightwatch-logo.png" width="360" height="360" alt="WeightWatch logo"></div>
+    <div>
+      <div class="kicker">STL filament estimator</div>
+      <h1>WeightWatch</h1>
+      <p>Drop in one or more STL files and get an estimate of filament weight and spool length for the whole batch, based on your slicer settings.</p>
+      <div class="ww-chips"><span class="ok">Runs in your browser</span><span>Multi-STL</span><span>mm / g / m</span></div>
+    </div>
+  </section>
+
+  <div class="ww-grid">
+    <aside class="ww-side">
+      <div class="k-box">
+        <h2 class="box-title">Slicer settings</h2>
+
+        <div class="param-field">
+          <label for="layerHeight">Layer height <span class="unit">mm</span></label>
+          <input type="number" id="layerHeight" value="0.20" min="0.04" max="1.20" step="0.02">
+        </div>
+        <div class="param-field">
+          <label for="wallCount">Wall count <span class="unit">perimeters</span></label>
+          <input type="number" id="wallCount" value="3" min="1" max="20" step="1">
+        </div>
+        <div class="param-field">
+          <label for="infillPercent">Infill density <span class="unit">%</span></label>
+          <input type="number" id="infillPercent" value="15" min="0" max="100" step="1">
+        </div>
+        <div class="param-field">
+          <label for="materialSelect">Material <span class="unit">g/cm³</span></label>
+          <select id="materialSelect">
+            <option value="1.24" selected>PLA · 1.24</option>
+            <option value="1.27">PETG · 1.27</option>
+            <option value="1.04">ABS · 1.04</option>
+            <option value="1.07">ASA · 1.07</option>
+            <option value="1.21">TPU 95A · 1.21</option>
+            <option value="1.15">PA6-CF · 1.15</option>
+            <option value="custom">Custom density</option>
+          </select>
+        </div>
+
+        <button type="button" class="adv-toggle" id="advancedToggle" aria-expanded="false" aria-controls="advancedPanel">
+          <span>Extrusion settings</span>
+          <span id="toggleIndicator" aria-hidden="true">+</span>
+        </button>
+
+        <div class="advanced-rail-group" id="advancedPanel">
+          <div class="param-field">
+            <label for="lineWidth">Line width <span class="unit">mm</span></label>
+            <input type="number" id="lineWidth" value="0.40" min="0.15" max="1.50" step="0.05">
+          </div>
+          <div class="param-field">
+            <label for="topBottomLayers">Top/bottom layers <span class="unit">layers</span></label>
+            <input type="number" id="topBottomLayers" value="4" min="0" max="20" step="1">
+          </div>
+          <div class="param-field">
+            <label for="filamentDiameter">Filament diameter <span class="unit">mm</span></label>
+            <select id="filamentDiameter">
+              <option value="1.75" selected>1.75 mm</option>
+              <option value="2.85">2.85 mm</option>
+            </select>
+          </div>
+          <div class="param-field">
+            <label for="customDensity">Material density <span class="unit">g/cm³</span></label>
+            <input type="number" id="customDensity" value="1.24" min="0.50" max="3.00" step="0.01">
+          </div>
+          <div class="param-field">
+            <label for="wasteBuffer">Support / purge buffer <span class="unit">%</span></label>
+            <input type="number" id="wasteBuffer" value="0" min="0" max="100" step="1">
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>How it works</strong>
+        Calculates the mesh volume from signed tetrahedra and splits wall area from top/bottom area using the triangle normals. Expect roughly 5–15% difference from a full slice.
+      </div>
+    </aside>
+
+    <div class="ww-main">
+      <div class="k-box dropzone" id="dropzone" role="button" tabindex="0" aria-label="Load STL files">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>
+        <div class="dropzone-title">Drop .STL files here</div>
+        <div class="dropzone-sub">or click to choose. Binary and ASCII STL, several at once.</div>
+        <span class="k-btn main">+ Load STL files</span>
+        <input type="file" id="fileInput" accept=".stl" multiple>
+      </div>
+
+      <div class="readout-strip">
+        <div class="k-box sm readout-cell primary-metric">
+          <div class="readout-label">Total weight</div>
+          <div class="readout-value" id="totalWeight">0.0 g</div>
+        </div>
+        <div class="k-box sm readout-cell">
+          <div class="readout-label">Spool length</div>
+          <div class="readout-value" id="totalLength">0.00 m</div>
+        </div>
+        <div class="k-box sm readout-cell">
+          <div class="readout-label">Plastic volume</div>
+          <div class="readout-value" id="totalPlasticVol">0.0 cm³</div>
+        </div>
+        <div class="k-box sm readout-cell">
+          <div class="readout-label">Parts</div>
+          <div class="readout-value" id="totalParts">0</div>
+        </div>
+      </div>
+
+      <div class="k-box bom">
+        <h2 class="box-title">Parts list <button type="button" class="k-btn alt btn-purge" id="clearAllBtn" style="display:none">Clear all</button></h2>
+        <div class="table-viewport">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Size (X×Y×Z mm)</th>
+                <th>Solid vol.</th>
+                <th>Qty</th>
+                <th>Est. weight</th>
+                <th>Est. length</th>
+                <th aria-label="Remove"></th>
+              </tr>
+            </thead>
+            <tbody id="fileTableBody" class="mono">
+              <tr>
+                <td colspan="7" class="empty-state">No models loaded yet. Drop some .stl files above.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="k-foot">Nothing is uploaded: your files never leave your computer. · <a href="./">Kanrog Creations</a></footer>
+
+<script>
+  (function () {
+    const models = [];
+
+    // DOM Elements
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const fileTableBody = document.getElementById("fileTableBody");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    const layerHeightEl = document.getElementById("layerHeight");
+    const wallCountEl = document.getElementById("wallCount");
+    const infillPercentEl = document.getElementById("infillPercent");
+    const materialSelectEl = document.getElementById("materialSelect");
+    const customDensityEl = document.getElementById("customDensity");
+    const lineWidthEl = document.getElementById("lineWidth");
+    const topBottomLayersEl = document.getElementById("topBottomLayers");
+    const filamentDiameterEl = document.getElementById("filamentDiameter");
+    const wasteBufferEl = document.getElementById("wasteBuffer");
+
+    const advancedToggle = document.getElementById("advancedToggle");
+    const advancedPanel = document.getElementById("advancedPanel");
+    const toggleIndicator = document.getElementById("toggleIndicator");
+
+    const totalWeightEl = document.getElementById("totalWeight");
+    const totalLengthEl = document.getElementById("totalLength");
+    const totalPlasticVolEl = document.getElementById("totalPlasticVol");
+    const totalPartsEl = document.getElementById("totalParts");
+
+    // Toggle advanced settings
+    advancedToggle.addEventListener("click", () => {
+      const isOpen = advancedPanel.classList.toggle("open");
+      toggleIndicator.textContent = isOpen ? "−" : "+";
+      advancedToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    // Sync material dropdown with density input
+    materialSelectEl.addEventListener("change", () => {
+      if (materialSelectEl.value !== "custom") {
+        customDensityEl.value = materialSelectEl.value;
+      }
+      recalculateAll();
+    });
+
+    customDensityEl.addEventListener("input", () => {
+      materialSelectEl.value = "custom";
+      recalculateAll();
+    });
+
+    // Recalculate when any parameter changes
+    [
+      layerHeightEl,
+      wallCountEl,
+      infillPercentEl,
+      lineWidthEl,
+      topBottomLayersEl,
+      filamentDiameterEl,
+      wasteBufferEl
+    ].forEach((el) => {
+      el.addEventListener("input", recalculateAll);
+      el.addEventListener("change", recalculateAll);
+    });
+
+    // Drag & Drop Handlers
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("dragover");
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        handleFiles(e.target.files);
+        fileInput.value = "";
+      }
+    });
+
+    clearAllBtn.addEventListener("click", () => {
+      models.length = 0;
+      recalculateAll();
+    });
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList).filter((f) =>
+        f.name.toLowerCase().endsWith(".stl")
+      );
+
+      for (const file of files) {
+        try {
+          const buffer = await file.arrayBuffer();
+          const metrics = parseSTL(buffer);
+          models.push({
+            id: crypto.randomUUID ? crypto.randomUUID() : Date.now() + Math.random(),
+            name: file.name,
+            qty: 1,
+            ...metrics
+          });
+        } catch (err) {
+          console.error("Failed to parse STL:", file.name, err);
+          alert(`Could not read "${file.name}". Check that it is a valid binary or ASCII STL file.`);
+        }
+      }
+
+      recalculateAll();
+    }
+
+    function parseSTL(buffer) {
+      const isBinary = checkIsBinarySTL(buffer);
+      if (isBinary) {
+        return parseBinarySTL(buffer);
+      } else {
+        return parseASCIISTL(buffer);
+      }
+    }
+
+    function checkIsBinarySTL(buffer) {
+      if (buffer.byteLength < 84) return false;
+      const view = new DataView(buffer);
+      const triCount = view.getUint32(80, true);
+      const expectedBytes = 84 + triCount * 50;
+      if (expectedBytes === buffer.byteLength) return true;
+
+      const headerBytes = new Uint8Array(buffer, 0, Math.min(80, buffer.byteLength));
+      const headerText = new TextDecoder().decode(headerBytes).trim().toLowerCase();
+      if (!headerText.startsWith("solid")) return true;
+
+      const sampleText = new TextDecoder().decode(
+        new Uint8Array(buffer, 0, Math.min(1024, buffer.byteLength))
+      );
+      return !/facet\s+normal/i.test(sampleText);
+    }
+
+    function parseBinarySTL(buffer) {
+      const view = new DataView(buffer);
+      const triCount = view.getUint32(80, true);
+
+      let signedVol6 = 0;
+      let wallArea = 0;
+      let horizArea = 0;
+
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+
+      let offset = 84;
+      for (let i = 0; i < triCount; i++) {
+        const v1x = view.getFloat32(offset + 12, true);
+        const v1y = view.getFloat32(offset + 16, true);
+        const v1z = view.getFloat32(offset + 20, true);
+
+        const v2x = view.getFloat32(offset + 24, true);
+        const v2y = view.getFloat32(offset + 28, true);
+        const v2z = view.getFloat32(offset + 32, true);
+
+        const v3x = view.getFloat32(offset + 36, true);
+        const v3y = view.getFloat32(offset + 40, true);
+        const v3z = view.getFloat32(offset + 44, true);
+
+        offset += 50;
+
+        if (v1x < minX) minX = v1x; if (v1x > maxX) maxX = v1x;
+        if (v2x < minX) minX = v2x; if (v2x > maxX) maxX = v2x;
+        if (v3x < minX) minX = v3x; if (v3x > maxX) maxX = v3x;
+
+        if (v1y < minY) minY = v1y; if (v1y > maxY) maxY = v1y;
+        if (v2y < minY) minY = v2y; if (v2y > maxY) maxY = v2y;
+        if (v3y < minY) minY = v3y; if (v3y > maxY) maxY = v3y;
+
+        if (v1z < minZ) minZ = v1z; if (v1z > maxZ) maxZ = v1z;
+        if (v2z < minZ) minZ = v2z; if (v2z > maxZ) maxZ = v2z;
+        if (v3z < minZ) minZ = v3z; if (v3z > maxZ) maxZ = v3z;
+
+        signedVol6 +=
+          v1x * (v2y * v3z - v3y * v2z) -
+          v1y * (v2x * v3z - v3x * v2z) +
+          v1z * (v2x * v3y - v3x * v2y);
+
+        const ux = v2x - v1x, uy = v2y - v1y, uz = v2z - v1z;
+        const vx = v3x - v1x, vy = v3y - v1y, vz = v3z - v1z;
+
+        const cx = uy * vz - uz * vy;
+        const cy = uz * vx - ux * vz;
+        const cz = ux * vy - uy * vx;
+
+        const crossLen = Math.hypot(cx, cy, cz);
+        if (crossLen > 0) {
+          const area = 0.5 * crossLen;
+          const nz = Math.abs(cz / crossLen);
+          const nxy = Math.hypot(cx, cy) / crossLen;
+          horizArea += area * nz;
+          wallArea += area * nxy;
+        }
+      }
+
+      return {
+        volumeMm3: Math.abs(signedVol6) / 6.0,
+        wallAreaMm2: wallArea,
+        horizAreaMm2: horizArea,
+        bbox: {
+          x: triCount > 0 ? maxX - minX : 0,
+          y: triCount > 0 ? maxY - minY : 0,
+          z: triCount > 0 ? maxZ - minZ : 0
+        }
+      };
+    }
+
+    function parseASCIISTL(buffer) {
+      const text = new TextDecoder().decode(buffer);
+      const vertexRegex = /vertex\s+([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)\s+([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)\s+([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)/g;
+
+      let signedVol6 = 0;
+      let wallArea = 0;
+      let horizArea = 0;
+
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+
+      const verts = [];
+      let match;
+      let triCount = 0;
+
+      while ((match = vertexRegex.exec(text)) !== null) {
+        verts.push(parseFloat(match[1]), parseFloat(match[2]), parseFloat(match[3]));
+        if (verts.length === 9) {
+          triCount++;
+          const [v1x, v1y, v1z, v2x, v2y, v2z, v3x, v3y, v3z] = verts;
+          verts.length = 0;
+
+          if (v1x < minX) minX = v1x; if (v1x > maxX) maxX = v1x;
+          if (v2x < minX) minX = v2x; if (v2x > maxX) maxX = v2x;
+          if (v3x < minX) minX = v3x; if (v3x > maxX) maxX = v3x;
+
+          if (v1y < minY) minY = v1y; if (v1y > maxY) maxY = v1y;
+          if (v2y < minY) minY = v2y; if (v2y > maxY) maxY = v2y;
+          if (v3y < minY) minY = v3y; if (v3y > maxY) maxY = v3y;
+
+          if (v1z < minZ) minZ = v1z; if (v1z > maxZ) maxZ = v1z;
+          if (v2z < minZ) minZ = v2z; if (v2z > maxZ) maxZ = v2z;
+          if (v3z < minZ) minZ = v3z; if (v3z > maxZ) maxZ = v3z;
+
+          signedVol6 +=
+            v1x * (v2y * v3z - v3y * v2z) -
+            v1y * (v2x * v3z - v3x * v2z) +
+            v1z * (v2x * v3y - v3x * v2y);
+
+          const ux = v2x - v1x, uy = v2y - v1y, uz = v2z - v1z;
+          const vx = v3x - v1x, vy = v3y - v1y, vz = v3z - v1z;
+
+          const cx = uy * vz - uz * vy;
+          const cy = uz * vx - ux * vz;
+          const cz = ux * vy - uy * vx;
+
+          const crossLen = Math.hypot(cx, cy, cz);
+          if (crossLen > 0) {
+            const area = 0.5 * crossLen;
+            const nz = Math.abs(cz / crossLen);
+            const nxy = Math.hypot(cx, cy) / crossLen;
+            horizArea += area * nz;
+            wallArea += area * nxy;
+          }
+        }
+      }
+
+      return {
+        volumeMm3: Math.abs(signedVol6) / 6.0,
+        wallAreaMm2: wallArea,
+        horizAreaMm2: horizArea,
+        bbox: {
+          x: triCount > 0 ? maxX - minX : 0,
+          y: triCount > 0 ? maxY - minY : 0,
+          z: triCount > 0 ? maxZ - minZ : 0
+        }
+      };
+    }
+
+    function estimateSingleModel(model, params) {
+      const {
+        layerHeight,
+        wallCount,
+        infillRatio,
+        lineWidth,
+        topBottomLayers,
+        density,
+        filamentAreaMm2,
+        bufferMultiplier
+      } = params;
+
+      const totalVol = model.volumeMm3;
+      if (totalVol <= 0) {
+        return { plasticVolCm3: 0, weightG: 0, lengthM: 0 };
+      }
+
+      const wallThickness = wallCount * lineWidth;
+      const skinThickness = topBottomLayers * layerHeight;
+
+      const rawWallVol = model.wallAreaMm2 * wallThickness;
+      const rawSkinVol = model.horizAreaMm2 * skinThickness;
+      const rawShellVol = rawWallVol + rawSkinVol;
+
+      const effectiveShellVol = Math.min(totalVol, rawShellVol);
+      const internalCoreVol = Math.max(0, totalVol - effectiveShellVol);
+      const infillVol = internalCoreVol * infillRatio;
+
+      const printedVolMm3 = (effectiveShellVol + infillVol) * bufferMultiplier;
+      const plasticVolCm3 = printedVolMm3 / 1000.0;
+      const weightG = plasticVolCm3 * density;
+      const lengthMm = printedVolMm3 / filamentAreaMm2;
+      const lengthM = lengthMm / 1000.0;
+
+      return { plasticVolCm3, weightG, lengthM };
+    }
+
+    function recalculateAll() {
+      const layerHeight = Math.max(0.01, parseFloat(layerHeightEl.value) || 0.2);
+      const wallCount = Math.max(0, parseInt(wallCountEl.value, 10) || 0);
+      const infillPercent = Math.min(100, Math.max(0, parseFloat(infillPercentEl.value) || 0));
+      const lineWidth = Math.max(0.05, parseFloat(lineWidthEl.value) || 0.4);
+      const topBottomLayers = Math.max(0, parseInt(topBottomLayersEl.value, 10) || 0);
+      const density = Math.max(0.1, parseFloat(customDensityEl.value) || 1.24);
+      const diameter = parseFloat(filamentDiameterEl.value) || 1.75;
+      const wasteBuffer = Math.max(0, parseFloat(wasteBufferEl.value) || 0);
+
+      const filamentRadius = diameter / 2.0;
+      const filamentAreaMm2 = Math.PI * filamentRadius * filamentRadius;
+
+      const params = {
+        layerHeight,
+        wallCount,
+        infillRatio: infillPercent / 100.0,
+        lineWidth,
+        topBottomLayers,
+        density,
+        filamentAreaMm2,
+        bufferMultiplier: 1 + wasteBuffer / 100.0
+      };
+
+      clearAllBtn.style.display = models.length > 0 ? "inline-flex" : "none";
+
+      if (models.length === 0) {
+        fileTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">No models loaded yet. Drop some .stl files above.</td>
+          </tr>
+        `;
+        totalWeightEl.textContent = "0.0 g";
+        totalLengthEl.textContent = "0.00 m";
+        totalPlasticVolEl.textContent = "0.0 cm³";
+        totalPartsEl.textContent = "0";
+        return;
+      }
+
+      let grandWeightG = 0;
+      let grandLengthM = 0;
+      let grandPlasticVolCm3 = 0;
+      let grandParts = 0;
+
+      fileTableBody.innerHTML = "";
+
+      models.forEach((model, index) => {
+        const est = estimateSingleModel(model, params);
+        const rowWeight = est.weightG * model.qty;
+        const rowLength = est.lengthM * model.qty;
+        const rowPlasticVol = est.plasticVolCm3 * model.qty;
+        const solidVolCm3 = (model.volumeMm3 / 1000.0) * model.qty;
+
+        grandWeightG += rowWeight;
+        grandLengthM += rowLength;
+        grandPlasticVolCm3 += rowPlasticVol;
+        grandParts += model.qty;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="file-name" title="${escapeHtml(model.name)}">${escapeHtml(model.name)}</td>
+          <td>${model.bbox.x.toFixed(1)} × ${model.bbox.y.toFixed(1)} × ${model.bbox.z.toFixed(1)}</td>
+          <td>${solidVolCm3.toFixed(1)} cm³</td>
+          <td><input type="number" class="qty-input" aria-label="Quantity" min="1" max="999" value="${model.qty}" data-index="${index}" /></td>
+          <td><strong>${rowWeight.toFixed(1)} g</strong></td>
+          <td>${rowLength.toFixed(2)} m</td>
+          <td><button type="button" class="btn-remove" title="Remove file" aria-label="Remove ${escapeHtml(model.name)}" data-remove="${index}">✕</button></td>
+        `;
+        fileTableBody.appendChild(tr);
+      });
+
+      fileTableBody.querySelectorAll(".qty-input").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const idx = parseInt(e.target.dataset.index, 10);
+          models[idx].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+          recalculateAll();
+        });
+      });
+
+      fileTableBody.querySelectorAll(".btn-remove").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const idx = parseInt(e.target.dataset.remove, 10);
+          models.splice(idx, 1);
+          recalculateAll();
+        });
+      });
+
+      totalWeightEl.textContent = `${grandWeightG.toFixed(1)} g`;
+      totalLengthEl.textContent = `${grandLengthM.toFixed(2)} m`;
+      totalPlasticVolEl.textContent = `${grandPlasticVolCm3.toFixed(1)} cm³`;
+      totalPartsEl.textContent = `${grandParts}`;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -125,6 +125,12 @@ software:
     links:
       - label: Open
         url: https://kanrog.com/3D-print-Price-calculator
+  - name: WeightWatch
+    icon: fa-solid fa-weight-hanging
+    description: STL filament weight & length estimator
+    links:
+      - label: Open
+        url: https://kanrog.com/weightwatch
   - name: Delta Flyer Docs & Configs
     icon: fas fa-rocket
     description: Build manual and Klipper configs
