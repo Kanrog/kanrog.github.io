@@ -1,0 +1,76 @@
+/* Kanrog kit — shared look for every Kanrog Creations project site.
+   Load order in a project:
+     <link rel="stylesheet" href="https://kanrog.com/kit.css">
+     <link rel="stylesheet" href="https://kanrog.com/theme.css">   (Pages CMS → Theme colours)
+     then the project's own CSS, which may set --accent / --accent2 / --accent3 from its logo.
+   With no project accents, the main-site purple and yellow are used. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root{
+ --bg:#615c8d;--card:#f1f1f3;--tint:#e6e6ea;--ink:#1d1726;--purple:#9734ff;
+ --yel:#ffd04d;--grn:#45d9a0;--org:#ff7a45;--blu:#5cc8ec;--pink:#ff9cb6;
+ --o:2.5px;--sx:-7px;--sy:7px;
+}
+/* project accents: main accent (cards, highlights), second accent (buttons, tags), third accent */
+body{--accent:var(--purple);--accent2:var(--yel);--accent3:var(--grn);--on-accent:#fff;--on-accent2:var(--ink)}
+
+*{box-sizing:border-box}
+body.k{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.55;min-height:100vh}
+.k-wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+
+/* ---------- Lower-third shape: outline + offset shadow (filter) around a clipped fill (::before) ---------- */
+.k-box,.k-hero,.k-btn,.k-tag,.k-home{--c:28px;--fill:var(--card);position:relative;isolation:isolate;
+ filter:drop-shadow(var(--o) 0 0 var(--ink)) drop-shadow(calc(-1*var(--o)) 0 0 var(--ink)) drop-shadow(0 var(--o) 0 var(--ink)) drop-shadow(0 calc(-1*var(--o)) 0 var(--ink)) drop-shadow(var(--sx) var(--sy) 0 var(--ink))}
+.k-box::before,.k-hero::before,.k-btn::before,.k-tag::before,.k-home::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);
+ clip-path:polygon(0 0,calc(100% - var(--c)*.72) 0,100% var(--c),100% 100%,calc(var(--c)*.95) 100%,0 calc(100% - var(--c)))}
+.k-box{padding:26px 30px 30px}
+.k-box.sm{--c:18px;--sx:-5px;--sy:5px;padding:16px 20px 18px}
+.k-hero{--fill:var(--accent);--c:40px;color:var(--on-accent);padding:40px 48px 44px}
+.k-hero h1{margin:0 0 10px;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.05;letter-spacing:-.03em}
+.k-hero p{margin:0;font-size:1.1rem;opacity:.92;max-width:48em}
+.k-hero a:not(.k-btn){color:inherit}
+.k-tag{--fill:var(--accent2);--c:14px;--sx:-5px;--sy:5px;display:inline-block;color:var(--on-accent2);padding:3px 24px 3px 14px;margin:0 0 22px 3px;font-size:1.45rem;font-weight:700;letter-spacing:-.02em}
+
+/* ---------- Buttons ---------- */
+.k-btn,.k-home{--c:12px;--o:2px;--sx:-4px;--sy:4px;--fill:var(--accent2);display:inline-flex;align-items:center;gap:8px;justify-content:center;
+ padding:10px 22px 10px 18px;border:0;background:none;font:inherit;font-weight:700;color:var(--on-accent2);text-decoration:none;cursor:pointer;transition:transform .15s}
+.k-btn:hover,.k-home:hover{transform:translate(3px,-3px);--sx:-6px;--sy:6px}
+.k-btn:active{transform:translate(-1px,1px);--sx:-2px;--sy:2px}
+.k-btn.alt{--fill:var(--card);color:var(--ink)}
+.k-btn.main{--fill:var(--accent);color:var(--on-accent)}
+.k-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.k-btn svg{flex:none}
+
+/* ---------- Kanrog top bar (same as kanrog.com) ---------- */
+.k-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 24px;flex-wrap:wrap}
+.k-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none}
+.k-brand img{height:42px}
+.k-brand .k-proj{display:flex;align-items:center;gap:10px}
+.k-brand .k-proj img{height:38px}
+.k-brand .k-sep{opacity:.45;font-weight:400}
+.k-links{display:flex;gap:12px;flex-wrap:wrap}
+.k-home{--fill:var(--yel);color:var(--ink);padding:7px 16px 7px 14px;font-size:.95rem}  /* always the main-site yellow */
+.k-home.alt{--fill:var(--card);color:var(--ink)}
+
+/* ---------- Form controls inside a Kanrog page ---------- */
+body.k input[type=text],body.k input[type=number],body.k input[type=search],body.k input[type=email],body.k input[type=url],body.k input:not([type]),body.k select,body.k textarea{
+ font:inherit;color:var(--ink);background:#fff;border:var(--o) solid var(--ink);border-radius:0;padding:9px 12px;max-width:100%}
+body.k textarea{font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+body.k input:focus,body.k select:focus,body.k textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
+body.k input[type=range],body.k input[type=checkbox],body.k input[type=radio]{accent-color:var(--accent)}
+body.k label{font-weight:600}
+body.k code{background:var(--tint);padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+body.k pre{background:var(--ink);color:var(--card);padding:14px 16px;overflow-x:auto}
+body.k pre code{background:none;padding:0;color:inherit;font-size:inherit}
+:where(body.k a:not(.k-btn,.k-home,.k-brand)){color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* ---------- Footer ---------- */
+.k-foot{text-align:center;padding:36px 20px 44px;font-size:.9rem;color:var(--ink)}
+.k-foot a{font-weight:700}
+
+@media(max-width:700px){
+ .k-wrap{padding-left:16px;padding-right:16px}
+ .k-hero{--c:26px;padding:30px 24px 32px}
+ .k-box{--c:20px;padding:20px 18px 22px}
+ .k-brand>span:first-of-type{display:none}
+}

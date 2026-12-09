@@ -25,3 +25,5 @@ original location.
 | `image/tmp` | `image/` | Empty placeholder |
 | `design-concepts/` | (new) | Homepage design mock-ups from the redesign |
 | `article-style-dark.css` | `/article-style.css` | Old dark article stylesheet, replaced by the Filament-style one |
+| `macro-generator/` | `/macro-generator/` | Old Klipper Macro Generator, replaced by MacroBase |
+| `style.css` | `/style.css` | Old site stylesheet, only used by the macro generator |

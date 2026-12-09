@@ -4,419 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3D Print Price Calculator</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="kit.css">
+    <link rel="stylesheet" href="theme.css">
     <style>
-        :root {
-            --bg-color: #121214;
-            --card-bg: #1a1a1e;
-            --primary-color: #a855f7;
-            --primary-hover: #c084fc;
-            --text-color: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-color: #2e2e33;
-            --accent-bg: #2e1065; 
-            --accent-text: #e9d5ff; 
-            --sub-calc-bg: #252529;
-            --info-bg: #1e1b4b;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.5;
-            padding: 20px;
-            margin: 0;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .header-container {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .logo {
-            max-width: 150px;
-            height: auto;
-            margin-bottom: 12px;
-        }
-
-        h1 {
-            color: var(--text-color);
-            margin: 0 0 4px 0;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .by-line {
-            color: var(--primary-hover);
-            font-size: 1.1rem;
-            font-weight: 500;
-            margin: 0;
-            letter-spacing: 0.5px;
-        }
-
-        .currency-selector-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-            background: var(--card-bg);
-            padding: 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .currency-selector-container label {
-            margin-bottom: 0;
-            font-weight: 600;
-            color: var(--text-color);
-        }
-
-        select {
-            padding: 8px 16px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: border-color 0.2s;
-        }
-
-        select:focus {
-            outline: none;
-            border-color: var(--primary-color);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @media (min-width: 768px) {
-            .grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 24px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
-
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-top: 0;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 8px;
-            color: var(--text-color);
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        /* Toggle Switch Styling */
-        .toggle-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--sub-calc-bg);
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 10px;
-        }
-
-        .toggle-label {
-            font-weight: 600;
-            color: var(--text-color);
-            margin-bottom: 0;
-        }
-
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 48px;
-            height: 24px;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: var(--bg-color);
-            transition: .3s;
-            border-radius: 24px;
-            border: 1px solid var(--border-color);
-        }
-
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 16px;
-            width: 16px;
-            left: 3px;
-            bottom: 3px;
-            background-color: var(--text-muted);
-            transition: .3s;
-            border-radius: 50%;
-        }
-
-        input:checked + .slider {
-            background-color: var(--accent-bg);
-            border-color: var(--primary-color);
-        }
-
-        input:checked + .slider:before {
-            transform: translateX(24px);
-            background-color: var(--primary-color);
-        }
-
-        /* Collapsible Volume Container */
-        .volume-container {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
-
-        .volume-container.show {
-            max-height: 140px;
-        }
-
-        .power-calc-box {
-            background: var(--sub-calc-bg);
-            border: 1px solid var(--border-color);
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 8px;
-        }
-
-        .power-calc-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            font-weight: bold;
-            color: var(--primary-color);
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-        }
-
-        label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 6px;
-            color: var(--text-muted);
-        }
-
-        input[type="number"] {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 1rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        input[type="number"]:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-        }
-
-        .live-calc-badge {
-            display: inline-block;
-            margin-top: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--primary-hover);
-            background: rgba(168, 85, 247, 0.1);
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: 1px solid rgba(168, 85, 247, 0.2);
-        }
-
-        .result-box {
-            background: var(--accent-bg);
-            border: 2px solid var(--primary-color);
-            border-radius: 12px;
-            padding: 24px;
-            text-align: center;
-            margin-top: 24px;
-        }
-
-        .total-price {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--accent-text);
-            margin: 10px 0 0 0;
-        }
-
-        .breakdown {
-            margin-top: 18px;
-            font-size: 0.9rem;
-            text-align: left;
-            color: var(--text-color);
-            border-top: 1px dashed rgba(168, 85, 247, 0.3);
-            padding-top: 12px;
-            margin-bottom: 20px;
-        }
-
-        .breakdown-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 6px;
-        }
-        
-        .breakdown-item span:last-child {
-            color: var(--accent-text);
-            font-weight: 600;
-        }
-
-        .save-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--primary-color);
-            color: #000000;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .save-btn:hover {
-            background-color: var(--primary-hover);
-            box-shadow: 0 0 12px rgba(192, 132, 252, 0.5);
-            transform: translateY(-1px);
-        }
-
-        .info-box {
-            background: var(--info-bg);
-            border: 1px solid rgba(168, 85, 247, 0.3);
-            border-radius: 12px;
-            padding: 24px;
-            margin-top: 24px;
-        }
-
-        .info-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--accent-text);
-            margin-top: 0;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .info-list {
-            margin: 0;
-            padding-left: 20px;
-            color: #d1d5db;
-            font-size: 0.9rem;
-        }
-
-        .info-list li {
-            margin-bottom: 12px;
-        }
-
-        .info-list li strong {
-            color: var(--text-color);
-        }
-
-        .math-concept {
-            font-family: monospace;
-            background: rgba(0, 0, 0, 0.3);
-            padding: 2px 6px;
-            border-radius: 4px;
-            color: var(--primary-hover);
-        }
-        
-        small {
-            display: block;
-            margin-top: 4px;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
-
-        .feature-desc {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            line-height: 1.4;
-            margin-top: -4px;
-            margin-bottom: 14px;
-            padding: 0 4px;
-        }
-        
-        .feature-desc strong {
-            color: var(--primary-hover);
-        }
-
-        .footer-container {
-            text-align: center;
-            margin-top: 32px;
-            margin-bottom: 16px;
-        }
-
-        .back-btn {
-            display: inline-block;
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .back-btn:hover {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            color: #000000;
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
-        }
+        /* 3D Print Price Calculator — shared Kanrog kit + site theme colours (no project logo, so main-site accents). */
+        .container{max-width:900px;display:flex;flex-direction:column;gap:30px;padding-bottom:10px}
+        .k-hero p{margin-top:6px}
+        .currency-selector-container{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+        .currency-selector-container label{font-weight:700}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+        .card-title{font-size:1.25rem;font-weight:700;margin:0 0 16px;padding-bottom:10px;border-bottom:var(--o) solid var(--ink)}
+        .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+        body.k .form-group input[type=number]{width:100%}
+        .toggle-container{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:2px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
+        .toggle-label{font-weight:700}
+        .switch{position:relative;display:inline-block;width:54px;height:30px;flex:none}
+        .switch input{opacity:0;width:0;height:0}
+        .slider{position:absolute;cursor:pointer;inset:0;background:#fff;border:var(--o) solid var(--ink);transition:.2s}
+        .slider:before{content:"";position:absolute;height:18px;width:18px;left:4px;top:4px;background:var(--ink);transition:.2s}
+        input:checked + .slider{background:var(--accent)}
+        input:checked + .slider:before{transform:translateX(23px);background:#fff}
+        input:focus-visible + .slider{outline:3px solid var(--accent2);outline-offset:2px}
+        .feature-desc{font-size:.85rem;opacity:.8;margin-top:8px}
+        .volume-container{display:none;margin-top:14px;padding:12px 14px;background:color-mix(in srgb,var(--accent) 12%,var(--card));border:2px solid var(--ink)}
+        .volume-container.show{display:block}
+        .power-calc-box{background:var(--tint);border:2px solid var(--ink);padding:12px 14px}
+        .power-calc-title{font-weight:700;margin-bottom:10px;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+        .live-calc-badge{display:inline-block;margin-top:8px;background:var(--ink);color:var(--card);font-weight:700;font-size:.85rem;padding:3px 12px;
+            clip-path:polygon(0 0,calc(100% - 7px) 0,100% 10px,100% 100%,9px 100%,0 calc(100% - 10px))}
+        .live-calc-badge span{color:var(--yel)}
+        .result-box{text-align:center}
+        #priceLabelDisplay{font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+        .total-price{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;letter-spacing:-.03em;margin:6px 0 16px}
+        .breakdown{max-width:520px;margin:0 auto 22px;background:var(--card);color:var(--ink);border:var(--o) solid var(--ink);text-align:left}
+        .breakdown-item{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+        .breakdown-item:last-child{border-bottom:0}
+        .breakdown-item span:last-child{font-weight:700}
+        .save-btn{font-size:1.05rem;padding:12px 26px 12px 22px}
+        .info-title{display:flex;gap:8px;align-items:center;font-size:1.2rem;font-weight:700;margin-bottom:12px}
+        .info-list{margin:0;padding-left:1.2rem}
+        .info-list li{margin-bottom:12px;line-height:1.6}
+        .info-list li:last-child{margin-bottom:0}
+        .math-concept{font-family:ui-monospace,Consolas,monospace;background:var(--tint);padding:1px 6px;font-size:.9em}
+        small{display:block}
+        @media(max-width:760px){.grid{grid-template-columns:1fr}}
     </style>
 </head>
-<body>
+<body class="k">
 
-<div class="container">
-    
-    <!-- Header with Branding & Logo -->
-    <div class="header-container">
-        <img src="Kanrog LOGO wtext.png" alt="Kanrog Creations Logo" class="logo">
+<header class="k-wrap k-bar">
+    <a class="k-brand" href="./"><img src="Kanrog%20LOGO%20wtext.png" alt="Kanrog Creations logo"><span>KANROG CREATIONS</span></a>
+    <nav class="k-links"><a class="k-home" href="./#software">← All projects</a></nav>
+</header>
+
+<main class="k-wrap container">
+
+    <section class="k-hero">
         <h1>3D Print Price Calculator</h1>
-        <p class="by-line">by Kanrog Creations</p>
-    </div>
-    
+        <p>Work out a fair price for a print: filament, shipping, power, design time and labour, with optional batch pricing for selling in volume.</p>
+    </section>
+
     <!-- Currency Selector Dropdown -->
     <div class="currency-selector-container">
         <label for="currencySelect">Select Currency:</label>
@@ -427,10 +75,10 @@
             <option value="GBP">GBP (£)</option>
         </select>
     </div>
-    
+
     <div class="grid">
         <!-- Project Specific Inputs -->
-        <div class="card">
+        <div class="k-box card">
             <div class="card-title">Project Details</div>
             
             <div class="form-group">
@@ -474,7 +122,7 @@
                 <div class="form-group">
                     <label for="batchVolume">Expected Sales Volume (Units)</label>
                     <input type="number" id="batchVolume" value="50" min="1" step="1" oninput="calculatePrice()">
-                    <small style="color: var(--primary-hover); font-size: 0.75rem; margin-top: 6px;">
+                    <small style="font-size: 0.8rem; margin-top: 6px;">
                         💡 Design and prep fees will be divided by this number.
                     </small>
                 </div>
@@ -482,7 +130,7 @@
         </div>
 
         <!-- Hidden/Default Cost Settings -->
-        <div class="card">
+        <div class="k-box card">
             <div class="card-title">Rates & Settings (Defaults)</div>
             
             <div class="form-group">
@@ -525,8 +173,8 @@
     </div>
 
     <!-- Final Output Summary Box -->
-    <div class="result-box">
-        <span id="priceLabelDisplay" style="font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">Estimated Total Price</span>
+    <div class="k-hero result-box">
+        <span id="priceLabelDisplay">Estimated Total Price</span>
         <div class="total-price" id="totalDisplay">0.00 NOK</div>
         
         <div class="breakdown">
@@ -536,34 +184,32 @@
             <div class="breakdown-item"><span>Labor Fee (Allocated):</span> <span id="breakdownLabor">0.00 NOK</span></div>
         </div>
 
-        <button class="save-btn" onclick="saveAsTxtFile()">
+        <button class="k-btn save-btn" onclick="saveAsTxtFile()">
             <span>💾</span> Save Quote as Text File
         </button>
     </div>
 
     <!-- Explanatory Description Box -->
-    <div class="info-box">
+    <div class="k-box info-box">
         <div class="info-title">
             <span>ℹ️</span> How It Works & Cost Explanations
         </div>
         <ul class="info-list">
             <li>
-                <strong>Filament Amount & Cost:</strong> Measures how much raw physical plastic your model uses. The engine calculates the material component via <span class="math-concept">(Grams × Cost per kg / 1000)</span> and incorporates your custom flat <strong>Shipping Cost</strong> directly into the final material line item[cite: 1].
+                <strong>Filament Amount & Cost:</strong> Measures how much raw physical plastic your model uses. The engine calculates the material component via <span class="math-concept">(Grams × Cost per kg / 1000)</span> and incorporates your custom flat <strong>Shipping Cost</strong> directly into the final material line item.
             </li>
             <li>
                 <strong>Print Time & Power Allocation:</strong> Accounts for machine usage and electrical grid consumption. The sub-calculator determines your baseline machine burn rate via <span class="math-concept">(Printer Watts / 1000) × Electricity Cost per kWh</span> to determine a clean hourly factor, which is multiplied instantly by total runtime hours.
             </li>
             <li>
-                <strong>Design & Labor Amortization:</strong> If <em>Batch Production Mode</em> is disabled, upfront engineering and physical prep labor costs are applied entirely to a single invoice[cite: 1]. When enabled, upfront engineering fees and machine setup hours are split evenly across your <strong>Expected Sales Volume</strong>. This ensures your recurring physical overheads (material and power) are accurately coupled with distributed development costs to give a balanced per-unit production cost profile.
+                <strong>Design & Labor Amortization:</strong> If <em>Batch Production Mode</em> is disabled, upfront engineering and physical prep labor costs are applied entirely to a single invoice. When enabled, upfront engineering fees and machine setup hours are split evenly across your <strong>Expected Sales Volume</strong>. This ensures your recurring physical overheads (material and power) are accurately coupled with distributed development costs to give a balanced per-unit production cost profile.
             </li>
         </ul>
     </div>
 
-    <!-- Footer Back Button -->
-    <div class="footer-container">
-        <a href="https://kanrog.com" class="back-btn">← Back to Main Site</a>
-    </div>
-</div>
+</main>
+
+<footer class="k-foot">A <a href="./">Kanrog Creations</a> project.</footer>
 
 <script>
 let currentCurrency = "NOK";

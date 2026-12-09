@@ -125,12 +125,6 @@ software:
     links:
       - label: Open
         url: https://kanrog.com/3D-print-Price-calculator
-  - name: Klipper Macro Generator
-    icon: fa-solid fa-cubes
-    description: Start, end & utility macros
-    links:
-      - label: Open
-        url: https://kanrog.com/macro-generator/
   - name: Delta Flyer Docs & Configs
     icon: fas fa-rocket
     description: Build manual and Klipper configs
