@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanrog Creations — Concept D3: Filament (grey, logos)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#d8d9dd;        /* soft neutral grey page */
+ --card:#f1f1f3;      /* light grey boxes instead of white */
+ --tint:#e6e6ea;      /* behind renders; white image backgrounds blend into this */
+ --ink:#1d1726;
+ --purple:#9734ff;    /* from the video lower-third */
+ --yel:#ffd04d;--grn:#45d9a0;--org:#ff7a45;--blu:#5cc8ec;--pink:#ff9cb6;
+ --o:2.5px;           /* outline thickness */
+ --sx:-7px;--sy:7px;  /* lower-third shadow: down and to the LEFT */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- Lower-third shape system ----------
+   .lt  = wrapper that draws outline + offset shadow (drop-shadow follows the clipped shape)
+   .s   = the clipped shape itself
+   --c  = size of the corner cuts                                                    */
+.lt{--c:28px;--shadow:var(--ink);position:relative;display:block;transition:transform .15s,filter .15s;
+ filter:drop-shadow(var(--o) 0 0 var(--ink)) drop-shadow(calc(-1*var(--o)) 0 0 var(--ink)) drop-shadow(0 var(--o) 0 var(--ink)) drop-shadow(0 calc(-1*var(--o)) 0 var(--ink)) drop-shadow(var(--sx) var(--sy) 0 var(--shadow))}
+.lt>.s{display:block;background:var(--card);height:100%;
+ clip-path:polygon(0 0,calc(100% - var(--c)*.72) 0,100% var(--c),100% 100%,calc(var(--c)*.95) 100%,0 calc(100% - var(--c)))}
+a.lt:hover,.lt.hov:hover{transform:translate(3px,-3px);--sx:-10px;--sy:10px}
+.lt.sm{--c:12px;--o:2px;--sx:-4px;--sy:4px}
+.lt.sm:hover{--sx:-6px;--sy:6px}
+.lt.inline{display:inline-block}
+
+.ticker{background:var(--ink);color:var(--yel);font-weight:700;font-size:.85rem;white-space:nowrap;overflow:hidden;padding:8px 0}
+.ticker div{display:inline-block;animation:tk 32s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem}
+nav .logo img{height:44px}
+nav .links{display:flex;gap:14px}
+nav .links .lt>.s{padding:7px 18px 7px 16px;font-weight:700}
+
+.btn>.s{padding:12px 22px 12px 20px;font-weight:700;color:var(--ink)}
+.btn.y>.s{background:var(--yel)}
+.btnrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;margin:30px 0 80px}
+.hero>.lt{--c:70px;--sx:-12px;--sy:12px}
+.hero>.lt:hover{transform:none;--sx:-12px;--sy:12px}
+.hcard>.s{background:var(--purple);color:#fff;padding:48px 60px 52px 52px}
+.hcard h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:.92;letter-spacing:-.04em;font-weight:700}
+.hcard h1 mark{background:var(--yel);color:var(--ink);padding:0 .12em}
+.hcard p{font-size:1.15rem;margin-top:22px;max-width:520px;opacity:.95}
+.hcard .btn{--shadow:#fff}
+.himg>.s{background:var(--tint);display:grid;place-items:center}
+.himg img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:22px}
+.badge{position:absolute;top:18px;right:34px;z-index:2;transform:rotate(-4deg)}
+.badge>.s{background:var(--grn);padding:8px 20px 8px 16px;font-weight:700;font-size:.9rem;line-height:1.1}
+
+.head{margin-bottom:30px}
+.head>.s{background:var(--yel);padding:4px 30px 4px 18px}
+.head h2{font-size:2.5rem;letter-spacing:-.03em}
+section{margin-bottom:90px}
+
+.hw{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.card>.s{display:flex;flex-direction:column}
+.card .im{aspect-ratio:1;overflow:hidden;background:var(--tint);border-bottom:var(--o) solid var(--ink)}
+.card .im img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.card .bd{padding:16px 18px 24px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.25rem;line-height:1.1}
+.card p{font-size:.9rem;margin:8px 0 14px}
+.chips{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.chips .lt>.s{padding:3px 12px 3px 10px;font-size:.78rem;font-weight:700;background:var(--bg)}
+.chips a:hover .s{background:var(--yel)}
+
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.sw>.lt>.s{padding:22px 24px 26px 24px;display:flex;flex-direction:column}
+.sp{width:52px;height:52px;border-radius:50%;border:var(--o) solid var(--ink);margin-bottom:14px;position:relative}
+.sp:after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+.c1{background:var(--grn)}.c2{background:var(--org)}.c3{background:var(--blu)}.c4{background:var(--pink)}.c5{background:var(--yel)}.c6{background:var(--purple)}
+
+.guides>.s{padding:6px 0}
+.guides a{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:15px 44px 15px 34px;border-bottom:2px solid rgba(29,23,38,.15);font-weight:700;font-size:1.08rem}
+.guides a:last-child{border:0}
+.guides a:hover{background:var(--yel)}
+.guides .k{font-size:.72rem;border:2px solid var(--ink);padding:2px 8px;text-align:center}
+
+.connect{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.connect>.lt>.s{padding:20px 22px 22px 24px;font-weight:700;font-size:1.12rem}
+.connect small{display:block;font-weight:400;font-size:.82rem;margin-top:4px}
+.connect>.p>.s{background:var(--purple);color:#fff}
+
+
+/* logo tiles */
+.logo-t{--c:12px;--o:2px;--sx:-4px;--sy:4px;display:inline-block;margin-bottom:16px;align-self:flex-start}
+.logo-t>.s{background:var(--ink);height:68px;min-width:68px;padding:6px;display:flex!important;align-items:center;justify-content:center}
+.logo-t img{height:56px;width:auto;max-width:150px;display:block;object-fit:contain}
+.logo-t i{font-size:1.9rem;padding:0 12px}
+.wordmark{font-weight:700;font-size:1.25rem;color:#fff;padding:0 12px;letter-spacing:.5px}
+.sw h3{font-size:1.2rem}
+.sw p{font-size:.92rem;margin-top:4px}
+.more-h{font-size:1.35rem;margin:44px 0 18px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px}
+.more .lt{--c:14px}
+.more .lt>.s{display:grid!important;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 18px 10px 12px}
+.more .ic{width:44px;height:44px;background:var(--ink);display:grid;place-items:center;color:#fff;font-size:1.1rem;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 10px,100% 100%,9px 100%,0 calc(100% - 10px))}
+.more .ic img{width:34px;height:34px;object-fit:contain}
+.more b{font-size:.98rem;line-height:1.2}
+.more small{display:block;font-weight:400;font-size:.78rem;opacity:.75}
+.more .go{font-weight:700;font-size:.8rem;white-space:nowrap}
+@media(max-width:900px){.more{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.more{grid-template-columns:1fr}}
+
+/* article thumbnails */
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.thumb{--c:20px}
+.thumb>.s{aspect-ratio:1.9/1;overflow:hidden;background:var(--tint)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .3s}
+.thumb:hover img{transform:scale(1.04)}
+@media(max-width:900px){.thumbs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.thumbs{grid-template-columns:1fr}}
+footer{border-top:var(--o) solid var(--ink);padding:26px 0;font-weight:700;display:flex;justify-content:space-between}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hw,.sw,.connect{grid-template-columns:repeat(2,1fr)}nav .links{display:none}.guides a{grid-template-columns:1fr;gap:6px}.hcard>.s{padding:40px 30px 50px 30px}}
+@media(max-width:520px){.hw,.sw,.connect{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ticker"><div>★ NEW: MOONITOR FLEET DASHBOARD ★ FREE MODELS ON PRINTABLES ★ 1-ON-1 ONSHAPE COACHING ★ 20+ OPEN-SOURCE KLIPPER TOOLS ★ NEW: MOONITOR FLEET DASHBOARD ★ FREE MODELS ON PRINTABLES ★ 1-ON-1 ONSHAPE COACHING ★ 20+ OPEN-SOURCE KLIPPER TOOLS ★&nbsp;</div></div>
+<div class="wrap">
+<nav><a class="logo" href="#"><img src="../Kanrog LOGO wtext.png" alt="">KANROG CREATIONS</a>
+<div class="links">
+ <a class="lt sm" href="#hardware"><span class="s">Hardware</span></a>
+ <a class="lt sm" href="#software"><span class="s">Software</span></a>
+ <a class="lt sm" href="#guides"><span class="s">Guides</span></a>
+ <a class="lt sm" href="#connect"><span class="s" style="background:var(--yel)">Say hi</span></a>
+</div></nav>
+
+<div class="hero">
+ <div class="lt hcard"><div class="s">
+  <h1>Tinkering in <mark>three</mark> dimensions.</h1>
+  <p>Self-taught 3D designer from northwest Norway. I build functional 3D-printed stuff, open-source Klipper tools and CAD libraries — and give it all away.</p>
+  <div class="btnrow">
+   <a class="lt sm btn y" href="https://youtube.com/@kanrogcreations"><span class="s">▶ YouTube</span></a>
+   <a class="lt sm btn" href="https://www.printables.com/@Kanrog"><span class="s">Free models</span></a>
+   <a class="lt sm btn" href="https://www.fiverr.com/s/Zm14A2l"><span class="s">Onshape coaching</span></a>
+  </div>
+ </div></div>
+ <div class="lt himg"><div class="s"><img src="../image/rook-2020-mk2.png" alt="Rook 2020 MK2"></div>
+  <span class="lt sm badge"><span class="s">ROOK 2020 MK2</span></span></div>
+</div>
+
+<section id="hardware"><div class="lt inline head"><div class="s"><h2>Hardware</h2></div></div>
+<div class="hw">
+ <div class="lt card"><div class="s"><div class="im"><img src="../image/Delta_Flyer_Refit_Full_Assembly_11.png" alt=""></div><div class="bd"><h3>Delta Flyer Refit</h3><p>CAD cleanup, LDO kit adaptation, renders &amp; docs.</p><div class="chips"><a class="lt sm" href="https://youtu.be/1Zi_YIisRXk"><span class="s">Video</span></a><a class="lt sm" href="https://www.printables.com/model/1327596-delta-flyer-refit-3d-printer"><span class="s">Printables</span></a><a class="lt sm" href="https://kanrog.com/Delta-Flyer/"><span class="s">Docs</span></a></div></div></div></div>
+ <div class="lt card"><div class="s"><div class="im"><img src="../image/rook-2020-mk2.png" alt=""></div><div class="bd"><h3>Rook 2020 MK2</h3><p>2020-extrusion Rook, Legacy → MK2 → Scalable.</p><div class="chips"><a class="lt sm" href="https://www.printables.com/model/798733-rook-2020-mk2"><span class="s">Printables</span></a><a class="lt sm" href="https://www.printables.com/@Kanrog/collections/652555"><span class="s">Mods</span></a></div></div></div></div>
+ <div class="lt card"><div class="s"><div class="im"><img src="../image/wrap.png" alt=""></div><div class="bd"><h3>WRAP</h3><p>Modular, swappable headband pieces.</p><div class="chips"><a class="lt sm" href="https://www.printables.com/model/1259287-wrap-wondrous-replaceable-and-adaptable-pieces"><span class="s">Printables</span></a></div></div></div></div>
+ <div class="lt card"><div class="s"><div class="im"><img src="../image/rotary.png" alt=""></div><div class="bd"><h3>Rotary Table</h3><p>Sturdy mini display turntable, built in a day.</p><div class="chips"><a class="lt sm" href="https://www.printables.com/model/1452429-mini-rotary-display-table"><span class="s">Printables</span></a></div></div></div></div>
+</div></section>
+
+<section id="software"><div class="lt inline head"><div class="s"><h2>Software &amp; Klipper</h2></div></div>
+<div class="sw">
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="../image/moonitor-logo.png" alt="Moonitor logo"></span></span><h3>Moonitor</h3><p>Zero-latency fleet dashboard &amp; kiosk for Klipper and Moonraker.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://github.com/Kanrog/Moonitor"><span class="s">GitHub</span></a></div></div></div>
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><span class="wordmark"><span style="color:#00d2ff">M</span>acro<span style="color:#ff007f">B</span>ase</span></span></span><h3>MacroBase</h3><p>Klipper macro library and configurator that builds custom bundles.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/MacroBase"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/MacroBase"><span class="s">GitHub</span></a></div></div></div>
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><i class="fa-solid fa-border-all" style="color:#5cc8ec"></i></span></span><h3>BedMapper</h3><p>Interactive 3D bed mesh visualizer for Klipper probe output.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/BedMapper"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/BedMapper"><span class="s">GitHub</span></a></div></div></div>
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="../image/filafinder-logo.svg" alt="FilaFinder logo"></span></span><h3>FilaFinder</h3><p>Pick the right filament and support interface.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/FilaFinder"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/FilaFinder"><span class="s">GitHub</span></a></div></div></div>
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><i class="fa-solid fa-cube" style="color:#45d9a0"></i></span></span><h3>3DPCR CAD Library</h3><p>Configurable Onshape parts for designing 3D printers.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/3dpcr"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/3DPCR"><span class="s">GitHub</span></a></div></div></div>
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="../image/fairline_logo.png" alt="Fairline logo"></span></span><h3>Fairline Config Generator</h3><p>Generate a clean base Klipper config in the browser.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/klipper-config-generator/"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/klipper-config-generator"><span class="s">GitHub</span></a></div></div></div>
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="../image/moonscout.svg" alt="MoonScout logo"></span></span><h3>MoonScout</h3><p>Find Moonraker printers on your local network.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/moonscout"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/moonscout"><span class="s">GitHub</span></a></div></div></div>
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="../image/termworm-logo.png" alt="TermWorm logo"></span></span><h3>TermWorm</h3><p>A Linux terminal inside your Mainsail or Fluidd sidebar.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://github.com/Kanrog/TermWorm"><span class="s">GitHub</span></a></div></div></div>
+</div>
+<h3 class="more-h">More tools, configs &amp; experiments</h3>
+<div class="more">
+ <a class="lt" href="https://github.com/Kanrog/ExtruTune"><span class="s"><span class="ic"><i class="fa-solid fa-gauge-high"></i></span><span><b>ExtruTune</b><small>Extruder rotation_distance calibration</small></span><span class="go">GitHub →</span></span></a>
+ <a class="lt" href="https://github.com/Kanrog/klipper-shaper-snap"><span class="s"><span class="ic"><i class="fa-solid fa-wave-square"></i></span><span><b>Klipper Shaper One-Click</b><small>Input shaper graphs in one click</small></span><span class="go">GitHub →</span></span></a>
+ <a class="lt" href="https://github.com/Kanrog/klipper-usb-copy"><span class="s"><span class="ic"><i class="fa-brands fa-usb"></i></span><span><b>Klipper USB Transfer</b><small>Auto-copy G-code from USB drives</small></span><span class="go">GitHub →</span></span></a>
+ <a class="lt" href="https://kanrog.com/3D-print-Price-calculator"><span class="s"><span class="ic"><i class="fa-solid fa-money-bill-1"></i></span><span><b>3D Print Cost Calculator</b><small>Filament, power &amp; batch pricing</small></span><span class="go">Open →</span></span></a>
+ <a class="lt" href="https://kanrog.com/macro-generator/"><span class="s"><span class="ic"><i class="fa-solid fa-cubes"></i></span><span><b>Klipper Macro Generator</b><small>Start, end &amp; utility macros</small></span><span class="go">Open →</span></span></a>
+ <a class="lt" href="https://kanrog.com/Delta-Flyer"><span class="s"><span class="ic"><i class="fas fa-rocket"></i></span><span><b>Delta Flyer Docs &amp; Configs</b><small>Build manual and Klipper configs</small></span><span class="go">Open →</span></span></a>
+ <a class="lt" href="https://github.com/Kanrog/Rook-Config-Repo"><span class="s"><span class="ic"><i class="fa-solid fa-chess-rook"></i></span><span><b>Rook Configs</b><small>Klipper configs for the Rook 2020</small></span><span class="go">GitHub →</span></span></a>
+ <a class="lt" href="https://github.com/Kanrog/Kobra-S1-config-and-macros"><span class="s"><span class="ic"><i class="fa-solid fa-cubes"></i></span><span><b>Kobra S1 Macros</b><small>Macros &amp; tweaks for the Kobra S1</small></span><span class="go">GitHub →</span></span></a>
+ <a class="lt" href="https://kanrog.com/ScriptScreen"><span class="s"><span class="ic"><img src="../image/ss-icon.png" alt=""></span><span><b>ScriptScreen</b><small>Offline high-contrast message board</small></span><span class="go">Open →</span></span></a>
+ <a class="lt" href="https://github.com/Kanrog/website_maker/"><span class="s"><span class="ic"><i class="fas fa-globe"></i></span><span><b>Website-Maker</b><small>Publish a simple site in minutes</small></span><span class="go">GitHub →</span></span></a>
+ <a class="lt" href="https://kanrog.com/F1-107-calc"><span class="s"><span class="ic"><i class="fa-solid fa-percent"></i></span><span><b>F1 107% Calculator</b><small>Qualifying cut-off calculator</small></span><span class="go">Open →</span></span></a>
+ <a class="lt" href="https://kanrog.com/shop-roulette"><span class="s"><span class="ic"><i class="fa-solid fa-shuffle"></i></span><span><b>Mystery Shop Roulette</b><small>Possibly the dumbest thing I've made</small></span><span class="go">Spin →</span></span></a>
+</div></section>
+
+<section id="guides"><div class="lt inline head"><div class="s"><h2>Guides</h2></div></div>
+<div class="thumbs">
+ <a class="lt thumb" href="https://kanrog.com/laptop-for-makers" title="Laptops for Makers"><span class="s"><img src="../image/laptopsformakers.jpg" alt="Laptops for Makers" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/klipper-laptop-install" title="Laptop Klipper Install Guide"><span class="s"><img src="../image/klipper-laptop-install.png" alt="Laptop Klipper Install Guide" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/klipper-soc-list" title="Klipper Host List"><span class="s"><img src="../image/klipper-soc.png" alt="Klipper Host List" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/printing_guide.html" title="Understanding Material Requirements"><span class="s"><img src="../image/printing_guide_image.png" alt="Understanding Material Requirements" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/morethanpla.html" title="Beyond the Basics: Why PLA is Just the Beginning"><span class="s"><img src="../image/morethanpla_image.png" alt="Beyond the Basics: Why PLA is Just the Beginning" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/printed_frame_material.html" title="Why PETG Isn't Good for 3D Printed Printer Frames"><span class="s"><img src="../image/printed_frame_material.png" alt="Why PETG Isn't Good for 3D Printed Printer Frames" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/3d_printing_food_safe_research.html" title="Making 3D Printed Objects Food Safe and Sterile"><span class="s"><img src="../image/3d_printing_food_safe_research.png" alt="Making 3D Printed Objects Food Safe and Sterile" loading="lazy"></span></a>
+ <a class="lt thumb" href="https://kanrog.com/learncad" title="Why Learning CAD Skills Will Transform Your 3D Printing"><span class="s"><img src="../image/learncad_image.png" alt="Why Learning CAD Skills Will Transform Your 3D Printing" loading="lazy"></span></a>
+</div></section>
+
+<section id="connect"><div class="lt inline head"><div class="s"><h2>Connect &amp; Support</h2></div></div>
+<div class="connect">
+ <a class="lt" href="https://youtube.com/@kanrogcreations"><span class="s c2" style="display:block">YouTube<small>Build videos</small></span></a>
+ <a class="lt" href="https://www.printables.com/@Kanrog"><span class="s c1" style="display:block">Printables<small>Free models</small></span></a>
+ <a class="lt" href="https://makerworld.com/en/@kanrog87"><span class="s c3" style="display:block">MakerWorld<small>More models</small></span></a>
+ <a class="lt" href="https://github.com/Kanrog"><span class="s c5" style="display:block">GitHub<small>Source code</small></span></a>
+ <a class="lt p" href="https://www.fiverr.com/s/Zm14A2l"><span class="s" style="display:block">Onshape Coaching<small>1-on-1 lessons</small></span></a>
+ <a class="lt" href="https://ko-fi.com/kanrog"><span class="s c4" style="display:block">Ko-fi<small>Buy me a coffee</small></span></a>
+ <a class="lt" href="https://www.patreon.com/c/KanrogCreations"><span class="s" style="display:block">Patreon<small>Support monthly</small></span></a>
+ <a class="lt" href="mailto:mail@kanrog.com"><span class="s" style="display:block">Email<small>mail@kanrog.com</small></span></a>
+</div></section>
+</div>
+<div class="wrap"><footer><span>© 2026 KANROG CREATIONS</span><span>PRINTED WITH ♥ IN NORWAY</span></footer></div>
+</body>
+</html>
