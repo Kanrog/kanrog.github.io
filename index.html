@@ -15,6 +15,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="filament.css">
+{%- assign t = site.data.theme %}
+{%- if t %}
+<style>/* Theme colours from _data/theme.yml (edit in Pages CMS → Theme colours) */
+:root{
+{%- assign pairs = "background:bg,box:card,image_tint:tint,ink:ink,purple:purple,yellow:yel,green:grn,pink:pink" | split: "," -%}
+{%- for p in pairs -%}{%- assign kv = p | split: ":" -%}{%- assign key = kv[0] -%}{%- assign v = t[key] | strip -%}
+{%- if v.size == 7 and v contains "#" %}--{{ kv[1] }}:{{ v }};{% endif -%}
+{%- endfor -%}
+}</style>
+{%- endif %}
 </head>
 <body>
 <div class="ticker"><div>★ NEW: MOONITOR FLEET DASHBOARD ★ FREE MODELS ON PRINTABLES ★ 1-ON-1 ONSHAPE COACHING ★ 20+ OPEN-SOURCE KLIPPER TOOLS ★ NEW: MOONITOR FLEET DASHBOARD ★ FREE MODELS ON PRINTABLES ★ 1-ON-1 ONSHAPE COACHING ★ 20+ OPEN-SOURCE KLIPPER TOOLS ★&nbsp;</div></div>

@@ -125,3 +125,82 @@ content:
           - name: highlight
             label: Highlight in purple
             type: boolean
+
+  - name: theme
+    label: Theme colours
+    type: file
+    path: _data/theme.yml
+    description: Type six-digit hex colour codes (e.g. #9734ff). Find a colour with any colour picker and paste its code here. Each colour's description shows its original value, so you can always switch back.
+    fields:
+      - name: background
+        label: Page background
+        description: "The colour behind everything, also used inside the small link chips. Original: #615c8d"
+        type: string
+        required: true
+        default: '#615c8d'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
+      - name: box
+        label: Box colour
+        description: "Fill of the cards, buttons and link tiles. Original: #f1f1f3"
+        type: string
+        required: true
+        default: '#f1f1f3'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
+      - name: image_tint
+        label: Image backdrop
+        description: "Behind the hero picture, hardware pictures and article thumbnails. Original: #e6e6ea"
+        type: string
+        required: true
+        default: '#e6e6ea'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
+      - name: ink
+        label: Ink / outlines
+        description: "Text, outlines, drop shadows and the top ticker bar. Original: #1d1726"
+        type: string
+        required: true
+        default: '#1d1726'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
+      - name: purple
+        label: Main purple
+        description: "Hero card, highlighted link and button hover (your lower-third colour). Original: #9734ff"
+        type: string
+        required: true
+        default: '#9734ff'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
+      - name: yellow
+        label: Yellow accent
+        description: "Ticker text, section headings, highlighted hero words, buttons and chip hover. Original: #ffd04d"
+        type: string
+        required: true
+        default: '#ffd04d'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
+      - name: green
+        label: Green accent
+        description: "The badge on the hero picture and the \"message sent\" notice. Original: #45d9a0"
+        type: string
+        required: true
+        default: '#45d9a0'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
+      - name: pink
+        label: Pink accent
+        description: "The contact form's error notice. Original: #ff9cb6"
+        type: string
+        required: true
+        default: '#ff9cb6'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'Use a six-digit hex colour, e.g. #9734ff'
