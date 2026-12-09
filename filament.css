@@ -92,7 +92,7 @@ section{margin-bottom:90px}
 .logo-t{--c:12px;--o:2px;--sx:-4px;--sy:4px;display:inline-block;margin-bottom:16px;align-self:flex-start}
 .logo-t>.s{background:var(--ink);height:68px;min-width:68px;padding:6px;display:flex!important;align-items:center;justify-content:center}
 .logo-t img{height:56px;width:auto;max-width:150px;display:block;object-fit:contain}
-.logo-t i{font-size:1.9rem;padding:0 12px}
+.logo-t i{font-size:1.9rem;padding:0 12px;color:#fff}
 .wordmark{font-weight:700;font-size:1.25rem;color:#fff;padding:0 12px;letter-spacing:.5px}
 .sw h3{font-size:1.2rem}
 .sw p{font-size:.92rem;margin-top:4px}

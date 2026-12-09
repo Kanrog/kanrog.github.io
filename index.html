@@ -1,5 +1,9 @@
+---
+# Built by Jekyll on GitHub Pages. Content comes from _data/home.yml.
+---
 <!DOCTYPE html>
 <html lang="en">
+{%- assign home = site.data.home %}
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,67 +43,41 @@
 
 <section id="hardware"><div class="lt inline head"><div class="s"><h2>Hardware</h2></div></div>
 <div class="hw">
- <div class="lt card"><div class="s"><div class="im"><img src="image/Delta_Flyer_Refit_Full_Assembly_11.png" alt=""></div><div class="bd"><h3>Delta Flyer Refit</h3><p>CAD cleanup, LDO kit adaptation, renders &amp; docs.</p><div class="chips"><a class="lt sm" href="https://youtu.be/1Zi_YIisRXk" target="_blank" rel="noopener"><span class="s">Video</span></a><a class="lt sm" href="https://www.printables.com/model/1327596-delta-flyer-refit-3d-printer" target="_blank" rel="noopener"><span class="s">Printables</span></a><a class="lt sm" href="https://kanrog.com/Delta-Flyer/" target="_blank" rel="noopener"><span class="s">Docs</span></a></div></div></div></div>
- <div class="lt card"><div class="s"><div class="im"><img src="image/rook-2020-mk2.png" alt=""></div><div class="bd"><h3>Rook 2020 MK2</h3><p>2020-extrusion Rook, Legacy → MK2 → Scalable.</p><div class="chips"><a class="lt sm" href="https://www.printables.com/model/798733-rook-2020-mk2" target="_blank" rel="noopener"><span class="s">Printables</span></a><a class="lt sm" href="https://www.printables.com/@Kanrog/collections/652555" target="_blank" rel="noopener"><span class="s">Mods</span></a></div></div></div></div>
- <div class="lt card"><div class="s"><div class="im"><img src="image/wrap.png" alt=""></div><div class="bd"><h3>WRAP</h3><p>Modular, swappable headband pieces.</p><div class="chips"><a class="lt sm" href="https://www.printables.com/model/1259287-wrap-wondrous-replaceable-and-adaptable-pieces" target="_blank" rel="noopener"><span class="s">Printables</span></a></div></div></div></div>
- <div class="lt card"><div class="s"><div class="im"><img src="image/rotary.png" alt=""></div><div class="bd"><h3>Rotary Table</h3><p>Sturdy mini display turntable, built in a day.</p><div class="chips"><a class="lt sm" href="https://www.printables.com/model/1452429-mini-rotary-display-table" target="_blank" rel="noopener"><span class="s">Printables</span></a></div></div></div></div>
+{%- for item in home.hardware %}
+ <div class="lt card"><div class="s"><div class="im"><img src="{{ item.image | relative_url }}" alt="{{ item.name | escape }}"></div><div class="bd"><h3>{{ item.name }}</h3><p>{{ item.description }}</p>{% include link-chips.html links=item.links %}</div></div></div>
+{%- endfor %}
 </div></section>
 
 <section id="software"><div class="lt inline head"><div class="s"><h2>Software &amp; Klipper</h2></div></div>
+{%- assign featured = home.featured_software | default: 8 %}
 <div class="sw">
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="image/moonitor-logo.png" alt="Moonitor logo"></span></span><h3>Moonitor</h3><p>Zero-latency fleet dashboard &amp; kiosk for Klipper and Moonraker.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://github.com/Kanrog/Moonitor" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><span class="wordmark"><span style="color:#00d2ff">M</span>acro<span style="color:#ff007f">B</span>ase</span></span></span><h3>MacroBase</h3><p>Klipper macro library and configurator that builds custom bundles.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/MacroBase" target="_blank" rel="noopener"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/MacroBase" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><i class="fa-solid fa-border-all" style="color:#5cc8ec"></i></span></span><h3>BedMapper</h3><p>Interactive 3D bed mesh visualizer for Klipper probe output.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/BedMapper" target="_blank" rel="noopener"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/BedMapper" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="image/filafinder-logo.svg" alt="FilaFinder logo"></span></span><h3>FilaFinder</h3><p>Pick the right filament and support interface.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/FilaFinder" target="_blank" rel="noopener"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/FilaFinder" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><i class="fa-solid fa-cube" style="color:#45d9a0"></i></span></span><h3>3DPCR CAD Library</h3><p>Configurable Onshape parts for designing 3D printers.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/3dpcr" target="_blank" rel="noopener"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/3DPCR" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="image/fairline_logo.png" alt="Fairline logo"></span></span><h3>Fairline Config Generator</h3><p>Generate a clean base Klipper config in the browser.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/klipper-config-generator/" target="_blank" rel="noopener"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/klipper-config-generator" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="image/moonscout.svg" alt="MoonScout logo"></span></span><h3>MoonScout</h3><p>Find Moonraker printers on your local network.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://kanrog.com/moonscout" target="_blank" rel="noopener"><span class="s">Open</span></a><a class="lt sm" href="https://github.com/Kanrog/moonscout" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s"><img src="image/termworm-logo.png" alt="TermWorm logo"></span></span><h3>TermWorm</h3><p>A Linux terminal inside your Mainsail or Fluidd sidebar.</p><div class="chips" style="padding-top:14px"><a class="lt sm" href="https://github.com/Kanrog/TermWorm" target="_blank" rel="noopener"><span class="s">GitHub</span></a></div></div></div>
+{%- for item in home.software limit: featured %}
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s">{% if item.logo %}<img src="{{ item.logo | relative_url }}" alt="{{ item.name | escape }} logo">{% else %}<i class="{{ item.icon | default: 'fa-solid fa-cube' }}"{% if item.icon_color %} style="color:{{ item.icon_color }}"{% endif %}></i>{% endif %}</span></span><h3>{{ item.name }}</h3><p>{{ item.description }}</p>{% include link-chips.html links=item.links %}</div></div>
+{%- endfor %}
 </div>
+{%- if home.software.size > featured %}
 <h3 class="more-h">More tools, configs &amp; experiments</h3>
 <div class="more">
- <a class="lt" href="https://github.com/Kanrog/ExtruTune" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-gauge-high"></i></span><span><b>ExtruTune</b><small>Extruder rotation_distance calibration</small></span><span class="go">GitHub →</span></span></a>
- <a class="lt" href="https://github.com/Kanrog/klipper-shaper-snap" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-wave-square"></i></span><span><b>Klipper Shaper One-Click</b><small>Input shaper graphs in one click</small></span><span class="go">GitHub →</span></span></a>
- <a class="lt" href="https://github.com/Kanrog/klipper-usb-copy" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-brands fa-usb"></i></span><span><b>Klipper USB Transfer</b><small>Auto-copy G-code from USB drives</small></span><span class="go">GitHub →</span></span></a>
- <a class="lt" href="https://kanrog.com/3D-print-Price-calculator" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-money-bill-1"></i></span><span><b>3D Print Cost Calculator</b><small>Filament, power &amp; batch pricing</small></span><span class="go">Open →</span></span></a>
- <a class="lt" href="https://kanrog.com/macro-generator/" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-cubes"></i></span><span><b>Klipper Macro Generator</b><small>Start, end &amp; utility macros</small></span><span class="go">Open →</span></span></a>
- <a class="lt" href="https://kanrog.com/Delta-Flyer" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fas fa-rocket"></i></span><span><b>Delta Flyer Docs &amp; Configs</b><small>Build manual and Klipper configs</small></span><span class="go">Open →</span></span></a>
- <a class="lt" href="https://github.com/Kanrog/Rook-Config-Repo" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-chess-rook"></i></span><span><b>Rook Configs</b><small>Klipper configs for the Rook 2020</small></span><span class="go">GitHub →</span></span></a>
- <a class="lt" href="https://github.com/Kanrog/Kobra-S1-config-and-macros" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-cubes"></i></span><span><b>Kobra S1 Macros</b><small>Macros &amp; tweaks for the Kobra S1</small></span><span class="go">GitHub →</span></span></a>
- <a class="lt" href="https://kanrog.com/ScriptScreen" target="_blank" rel="noopener"><span class="s"><span class="ic"><img src="image/ss-icon.png" alt=""></span><span><b>ScriptScreen</b><small>Offline high-contrast message board</small></span><span class="go">Open →</span></span></a>
- <a class="lt" href="https://github.com/Kanrog/website_maker/" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fas fa-globe"></i></span><span><b>Website-Maker</b><small>Publish a simple site in minutes</small></span><span class="go">GitHub →</span></span></a>
- <a class="lt" href="https://kanrog.com/F1-107-calc" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-percent"></i></span><span><b>F1 107% Calculator</b><small>Qualifying cut-off calculator</small></span><span class="go">Open →</span></span></a>
- <a class="lt" href="https://kanrog.com/shop-roulette" target="_blank" rel="noopener"><span class="s"><span class="ic"><i class="fa-solid fa-shuffle"></i></span><span><b>Mystery Shop Roulette</b><small>Possibly the dumbest thing I've made</small></span><span class="go">Spin →</span></span></a>
-</div></section>
+{%- for item in home.software offset: featured %}
+{%- assign link = item.links | first %}
+ <a class="lt" href="{{ link.url }}" target="_blank" rel="noopener"><span class="s"><span class="ic">{% if item.logo %}<img src="{{ item.logo | relative_url }}" alt="">{% else %}<i class="{{ item.icon | default: 'fa-solid fa-cube' }}"></i>{% endif %}</span><span><b>{{ item.name }}</b><small>{{ item.description }}</small></span><span class="go">{{ link.label }} →</span></span></a>
+{%- endfor %}
+</div>
+{%- endif %}
+</section>
 
 <section id="articles"><div class="lt inline head"><div class="s"><h2>Guides</h2></div></div>
 <div class="thumbs">
- <a class="lt thumb" href="https://kanrog.com/laptop-for-makers" target="_blank" rel="noopener" title="Laptops for Makers"><span class="s"><img src="image/laptopsformakers.jpg" alt="Laptops for Makers" loading="lazy"></span></a>
- <a class="lt thumb" href="https://kanrog.com/klipper-laptop-install" target="_blank" rel="noopener" title="Laptop Klipper Install Guide"><span class="s"><img src="image/klipper-laptop-install.png" alt="Laptop Klipper Install Guide" loading="lazy"></span></a>
- <a class="lt thumb" href="https://kanrog.com/klipper-soc-list" target="_blank" rel="noopener" title="Klipper Host List"><span class="s"><img src="image/klipper-soc.png" alt="Klipper Host List" loading="lazy"></span></a>
- <a class="lt thumb" href="https://kanrog.com/printing_guide.html" target="_blank" rel="noopener" title="Understanding Material Requirements"><span class="s"><img src="image/printing_guide_image.png" alt="Understanding Material Requirements" loading="lazy"></span></a>
- <a class="lt thumb" href="https://kanrog.com/morethanpla.html" target="_blank" rel="noopener" title="Beyond the Basics: Why PLA is Just the Beginning"><span class="s"><img src="image/morethanpla_image.png" alt="Beyond the Basics: Why PLA is Just the Beginning" loading="lazy"></span></a>
- <a class="lt thumb" href="https://kanrog.com/printed_frame_material.html" target="_blank" rel="noopener" title="Why PETG Isn't Good for 3D Printed Printer Frames"><span class="s"><img src="image/printed_frame_material.png" alt="Why PETG Isn't Good for 3D Printed Printer Frames" loading="lazy"></span></a>
- <a class="lt thumb" href="https://kanrog.com/3d_printing_food_safe_research.html" target="_blank" rel="noopener" title="Making 3D Printed Objects Food Safe and Sterile"><span class="s"><img src="image/3d_printing_food_safe_research.png" alt="Making 3D Printed Objects Food Safe and Sterile" loading="lazy"></span></a>
- <a class="lt thumb" href="https://kanrog.com/learncad" target="_blank" rel="noopener" title="Why Learning CAD Skills Will Transform Your 3D Printing"><span class="s"><img src="image/learncad_image.png" alt="Why Learning CAD Skills Will Transform Your 3D Printing" loading="lazy"></span></a>
+{%- for item in home.articles %}
+ <a class="lt thumb" href="{{ item.url }}" title="{{ item.title | escape }}" target="_blank" rel="noopener"><span class="s"><img src="{{ item.thumbnail | relative_url }}" alt="{{ item.title | escape }}" loading="lazy"></span></a>
+{%- endfor %}
 </div></section>
 
 <section id="connect"><div class="lt inline head"><div class="s"><h2>Connect &amp; Support</h2></div></div>
 <div class="connect">
- <a class="lt" href="https://youtube.com/@kanrogcreations" target="_blank" rel="noopener"><span class="s c2" style="display:block"><i class="fab fa-youtube"></i> YouTube<small>Build videos</small></span></a>
- <a class="lt" href="https://www.printables.com/@Kanrog" target="_blank" rel="noopener"><span class="s c1" style="display:block"><i class="fas fa-print"></i> Printables<small>Free models</small></span></a>
- <a class="lt" href="https://makerworld.com/en/@kanrog87" target="_blank" rel="noopener"><span class="s c3" style="display:block"><i class="fas fa-globe"></i> MakerWorld<small>More models</small></span></a>
- <a class="lt" href="https://github.com/Kanrog" target="_blank" rel="noopener"><span class="s c5" style="display:block"><i class="fab fa-github"></i> GitHub<small>Source code</small></span></a>
- <a class="lt" href="https://www.instagram.com/kanrogcreations/" target="_blank" rel="noopener"><span class="s" style="display:block"><i class="fab fa-instagram"></i> Instagram<small>Behind the scenes</small></span></a>
- <a class="lt" href="https://www.tiktok.com/@kanrog.creations/" target="_blank" rel="noopener"><span class="s" style="display:block"><i class="fa-brands fa-tiktok"></i> TikTok<small>Short clips</small></span></a>
- <a class="lt" href="https://x.com/KanrogCreations" target="_blank" rel="noopener"><span class="s" style="display:block"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg> Twitter/X<small>@KanrogCreations</small></span></a>
- <a class="lt" href="https://tinkeratlas.com/profile/kanrogcreations" target="_blank" rel="noopener"><span class="s" style="display:block"><i class="fas fa-atlas"></i> TinkerAtlas<small>Maker profile</small></span></a>
- <a class="lt p" href="https://www.fiverr.com/s/Zm14A2l" target="_blank" rel="noopener"><span class="s" style="display:block"><i class="fas fa-briefcase"></i> Onshape Coaching<small>1-on-1 lessons on Fiverr</small></span></a>
- <a class="lt" href="https://onshape.pro/KanrogCreations" target="_blank" rel="noopener"><span class="s c3" style="display:block"><i class="fa-solid fa-draw-polygon"></i> Try Onshape<small>The CAD I use</small></span></a>
- <a class="lt" href="https://ko-fi.com/kanrog" target="_blank" rel="noopener"><span class="s c4" style="display:block"><i class="fas fa-coffee"></i> Ko-fi<small>Buy me a coffee</small></span></a>
- <a class="lt" href="https://www.patreon.com/c/KanrogCreations" target="_blank" rel="noopener"><span class="s c2" style="display:block"><i class="fab fa-patreon"></i> Patreon<small>Support monthly</small></span></a>
- <a class="lt" href="https://kanrogcreations.creator-spring.com/" target="_blank" rel="noopener"><span class="s c5" style="display:block"><i class="fas fa-shopping-bag"></i> Merch Store<small>Shirts &amp; hoodies</small></span></a>
- <a class="lt" href="https://best.aliexpress.com/?aff_fcid=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&amp;tt=CPS_NORMAL&amp;aff_fsk=_DdX9LHz&amp;aff_platform=portals-tool&amp;sk=_DdX9LHz&amp;aff_trace_key=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&amp;terminal_id=d5904ca0458b4ea0b11f79c90c2d4d5d&amp;gatewayAdapt=vnm2glo&amp;browser_redirect=true" target="_blank" rel="noopener"><span class="s" style="display:block"><i class="fas fa-shopping-cart"></i> AliExpress<small>Affiliate link</small></span></a>
+{%- for item in home.links %}
+ <a class="lt{% if item.highlight %} p{% endif %}" href="{{ item.url }}"{% unless item.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}><span class="s" style="display:block">{% if item.icon == 'x-logo' %}<svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>{% elsif item.icon %}<i class="{{ item.icon }}"></i>{% endif %} {{ item.name }}<small>{{ item.subtitle }}</small></span></a>
+{%- endfor %}
 </div></section>
 
 <section id="contact" class="contact-section"><div class="lt inline head"><div class="s"><h2>Get in Touch</h2></div></div>
