@@ -150,3 +150,20 @@ footer{border-top:var(--o) solid var(--ink);padding:26px 0;font-weight:700;displ
 html{scroll-padding-top:20px}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
 .connect .x-icon{width:.95em;height:.95em;fill:currentColor;margin-right:6px;vertical-align:-1px}
+/* Connect & Support: per-link brand colours and effects (Pages CMS: Tile colour / Text colour / Special effect) */
+.connect>.brand>.s{background:var(--b,var(--card));color:#fff}
+.connect>.brand>.s small{opacity:.9}
+.connect>.brand.dk>.s{color:var(--ink)}
+.connect>.fx-instagram>.s{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)}
+.connect>.fx-tiktok i{color:#fff;text-shadow:-2px -1px 0 #25f4ee,2px 1px 0 #fe2c55}
+.connect>.fx-aurora i{color:#5ee0c0}
+.connect>.fx-aurora>.s{background:
+ radial-gradient(1px 1px at 18% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 14%,#fff 50%,transparent 51%),
+ radial-gradient(1px 1px at 82% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 48%,#fff 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 91% 12%,#fff 50%,transparent 51%),
+ linear-gradient(90deg,transparent 8%,rgba(170,140,255,.10) 12%,transparent 16%,transparent 34%,rgba(170,140,255,.12) 39%,transparent 45%,transparent 58%,rgba(190,160,255,.09) 61%,transparent 64%,transparent 80%,rgba(170,140,255,.11) 86%,transparent 92%),
+ radial-gradient(70% 55% at 55% 118%,rgba(120,210,170,.85),transparent 70%),
+ radial-gradient(60% 60% at 15% 110%,rgba(150,110,220,.55),transparent 70%),
+ radial-gradient(70% 70% at 90% 110%,rgba(160,110,220,.6),transparent 70%),
+ radial-gradient(60% 90% at 70% 40%,rgba(90,70,190,.55),transparent 70%),
+ linear-gradient(180deg,#24124a,#33206a 55%,#3d3a78)}

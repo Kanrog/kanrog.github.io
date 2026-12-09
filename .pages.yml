@@ -124,7 +124,41 @@ content:
             description: Font Awesome icon, e.g. `fab fa-youtube`. Use `x-logo` for the X/Twitter logo.
           - name: highlight
             label: Highlight in purple
+            description: Only used when the tile has no colour or effect below.
             type: boolean
+          - name: color
+            label: Tile colour
+            description: Optional six-digit hex colour for the tile, e.g. the colour of the site it links to (#ff0000 for YouTube). Leave empty for the normal light tile.
+            type: string
+            pattern:
+              regex: '^(#[0-9a-fA-F]{6})?$'
+              message: 'Use a six-digit hex colour, e.g. #ff0000, or leave empty'
+          - name: text
+            label: Text colour
+            description: Use light text on dark tile colours and dark text on light ones.
+            type: select
+            default: light
+            options:
+              values:
+                - value: light
+                  label: Light (white)
+                - value: dark
+                  label: Dark
+          - name: effect
+            label: Special effect
+            description: A built-in background that replaces the tile colour.
+            type: select
+            default: none
+            options:
+              values:
+                - value: none
+                  label: None
+                - value: instagram
+                  label: Instagram gradient
+                - value: aurora
+                  label: Aurora night sky (TinkerAtlas)
+                - value: tiktok
+                  label: TikTok icon glow
 
   - name: theme
     label: Theme colours

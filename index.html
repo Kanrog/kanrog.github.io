@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="filament.css?v=20261209">
+<link rel="stylesheet" href="filament.css?v=20261209b">
 <link rel="stylesheet" href="theme.css?v=20261209">
 </head>
 <body>
@@ -77,7 +77,8 @@
 <section id="connect"><div class="lt inline head"><div class="s"><h2>Connect &amp; Support</h2></div></div>
 <div class="connect">
 {%- for item in home.links %}
- <a class="lt{% if item.highlight %} p{% endif %}" href="{{ item.url }}"{% unless item.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}><span class="s" style="display:block">{% if item.icon == 'x-logo' %}<svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>{% elsif item.icon %}<i class="{{ item.icon }}"></i>{% endif %} {{ item.name }}<small>{{ item.subtitle }}</small></span></a>
+ {%- assign c = item.color | strip %}{% assign fx = item.effect | default: 'none' %}{% assign has_c = false %}{% if c.size == 7 and c contains '#' %}{% assign has_c = true %}{% endif %}
+ <a class="lt{% if has_c or fx != 'none' %} brand{% if fx != 'none' %} fx-{{ fx }}{% endif %}{% if item.text == 'dark' %} dk{% endif %}{% elsif item.highlight %} p{% endif %}"{% if has_c %} style="--b:{{ c }}"{% endif %} href="{{ item.url }}"{% unless item.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}><span class="s" style="display:block">{% if item.icon == 'x-logo' %}<svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>{% elsif item.icon %}<i class="{{ item.icon }}"></i>{% endif %} {{ item.name }}<small>{{ item.subtitle }}</small></span></a>
 {%- endfor %}
 </div></section>
 
