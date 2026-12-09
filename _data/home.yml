@@ -1,5 +1,3 @@
-# Homepage content. Edit this in Pages CMS (app.pagescms.org) or by hand.
-# The order of each list is the order on the page.
 featured_software: 8
 hardware:
   - name: Delta Flyer Refit
@@ -47,15 +45,6 @@ software:
         url: https://kanrog.com/MacroBase
       - label: GitHub
         url: https://github.com/Kanrog/MacroBase
-  - name: BedMapper
-    icon: fa-solid fa-border-all
-    icon_color: '#5cc8ec'
-    description: Interactive 3D bed mesh visualizer for Klipper probe output.
-    links:
-      - label: Open
-        url: https://kanrog.com/BedMapper
-      - label: GitHub
-        url: https://github.com/Kanrog/BedMapper
   - name: FilaFinder
     logo: /image/filafinder-logo.svg
     description: Pick the right filament and support interface.
@@ -64,9 +53,17 @@ software:
         url: https://kanrog.com/FilaFinder
       - label: GitHub
         url: https://github.com/Kanrog/FilaFinder
+  - name: ScriptScreen
+    logo: /image/ss-icon.png
+    description: Offline high-contrast message board
+    links:
+      - label: Open
+        url: https://kanrog.com/ScriptScreen
+      - label: GitHub
+        url: https://github.com/Kanrog/ScriptScreen
   - name: 3DPCR CAD Library
     icon: fa-solid fa-cube
-    icon_color: '#45d9a0'
+    icon_color: "#45d9a0"
     description: Configurable Onshape parts for designing 3D printers.
     links:
       - label: Open
@@ -107,6 +104,15 @@ software:
     links:
       - label: GitHub
         url: https://github.com/Kanrog/klipper-shaper-snap
+  - name: BedMapper
+    icon: fa-solid fa-border-all
+    icon_color: "#5cc8ec"
+    description: Interactive 3D bed mesh visualizer for Klipper probe output.
+    links:
+      - label: Open
+        url: https://kanrog.com/BedMapper
+      - label: GitHub
+        url: https://github.com/Kanrog/BedMapper
   - name: Klipper USB Transfer
     icon: fa-brands fa-usb
     description: Auto-copy G-code from USB drives
@@ -143,14 +149,6 @@ software:
     links:
       - label: GitHub
         url: https://github.com/Kanrog/Kobra-S1-config-and-macros
-  - name: ScriptScreen
-    logo: /image/ss-icon.png
-    description: Offline high-contrast message board
-    links:
-      - label: Open
-        url: https://kanrog.com/ScriptScreen
-      - label: GitHub
-        url: https://github.com/Kanrog/ScriptScreen
   - name: Website-Maker
     icon: fas fa-globe
     description: Publish a simple site in minutes
@@ -182,7 +180,7 @@ articles:
   - title: Understanding Material Requirements
     url: https://kanrog.com/printing_guide.html
     thumbnail: /image/printing_guide_image.png
-  - title: 'Beyond the Basics: Why PLA is Just the Beginning'
+  - title: "Beyond the Basics: Why PLA is Just the Beginning"
     url: https://kanrog.com/morethanpla.html
     thumbnail: /image/morethanpla_image.png
   - title: Why PETG Isn't Good for 3D Printed Printer Frames
@@ -199,34 +197,42 @@ links:
     subtitle: Build videos
     url: https://youtube.com/@kanrogcreations
     icon: fab fa-youtube
+    highlight: false
   - name: Printables
     subtitle: Free models
     url: https://www.printables.com/@Kanrog
     icon: fas fa-print
+    highlight: false
   - name: MakerWorld
     subtitle: More models
     url: https://makerworld.com/en/@kanrog87
     icon: fas fa-globe
+    highlight: false
   - name: GitHub
     subtitle: Source code
     url: https://github.com/Kanrog
     icon: fab fa-github
+    highlight: false
   - name: Instagram
     subtitle: Behind the scenes
     url: https://www.instagram.com/kanrogcreations/
     icon: fab fa-instagram
+    highlight: false
   - name: TikTok
     subtitle: Short clips
     url: https://www.tiktok.com/@kanrog.creations/
     icon: fa-brands fa-tiktok
+    highlight: false
   - name: Twitter/X
-    subtitle: '@KanrogCreations'
+    subtitle: "@KanrogCreations"
     url: https://x.com/KanrogCreations
     icon: x-logo
+    highlight: false
   - name: TinkerAtlas
     subtitle: Maker profile
     url: https://tinkeratlas.com/profile/kanrogcreations
     icon: fas fa-atlas
+    highlight: false
   - name: Onshape Coaching
     subtitle: 1-on-1 lessons on Fiverr
     url: https://www.fiverr.com/s/Zm14A2l
@@ -236,19 +242,24 @@ links:
     subtitle: The CAD I use
     url: https://onshape.pro/KanrogCreations
     icon: fa-solid fa-draw-polygon
+    highlight: false
   - name: Ko-fi
     subtitle: Buy me a coffee
     url: https://ko-fi.com/kanrog
     icon: fas fa-coffee
+    highlight: false
   - name: Patreon
     subtitle: Support monthly
     url: https://www.patreon.com/c/KanrogCreations
     icon: fab fa-patreon
+    highlight: false
   - name: Merch Store
     subtitle: Shirts & hoodies
     url: https://kanrogcreations.creator-spring.com/
     icon: fas fa-shopping-bag
+    highlight: false
   - name: AliExpress
     subtitle: Affiliate link
     url: https://best.aliexpress.com/?aff_fcid=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&tt=CPS_NORMAL&aff_fsk=_DdX9LHz&aff_platform=portals-tool&sk=_DdX9LHz&aff_trace_key=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&terminal_id=d5904ca0458b4ea0b11f79c90c2d4d5d&gatewayAdapt=vnm2glo&browser_redirect=true
     icon: fas fa-shopping-cart
+    highlight: false
