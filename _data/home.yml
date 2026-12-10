@@ -167,6 +167,20 @@ software:
     links:
       - label: Spin
         url: https://kanrog.com/shop-roulette
+  - name: Subscription Cleaner for YouTube
+    icon: fa-solid fa-broom
+    icon_color: "#ff0000"
+    description: Find inactive channels and unsubscribe in bulk
+    links:
+      - label: GitHub
+        url: https://github.com/Kanrog/yt-sub-cleaner
+  - name: Subscriptions, Sorted
+    icon: fa-solid fa-arrow-down-wide-short
+    icon_color: "#ff0000"
+    description: Every upload from your subscriptions, newest first
+    links:
+      - label: GitHub
+        url: https://github.com/Kanrog/yt-chrono-subs
 articles:
   - title: Laptops for Makers
     url: https://kanrog.com/laptop-for-makers
@@ -198,82 +212,107 @@ links:
     url: https://youtube.com/@kanrogcreations
     icon: fab fa-youtube
     highlight: false
-    color: '#ff0000'
+    color: "#ff0000"
+    text: light
+    effect: none
   - name: Printables
     subtitle: Free models
     url: https://www.printables.com/@Kanrog
     icon: fas fa-print
     highlight: false
-    color: '#fa6831'
+    color: "#fa6831"
+    text: light
+    effect: none
   - name: Ko-fi
     subtitle: Buy me a coffee
     url: https://ko-fi.com/kanrog
     icon: fas fa-coffee
     highlight: false
-    color: '#29abe0'
+    color: "#29abe0"
+    text: light
+    effect: none
   - name: AliExpress
     subtitle: Affiliate link
     url: https://best.aliexpress.com/?aff_fcid=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&tt=CPS_NORMAL&aff_fsk=_DdX9LHz&aff_platform=portals-tool&sk=_DdX9LHz&aff_trace_key=0919076d663542d4a29b9b8e07282dc4-1759613440745-08004-_DdX9LHz&terminal_id=d5904ca0458b4ea0b11f79c90c2d4d5d&gatewayAdapt=vnm2glo&browser_redirect=true
     icon: fas fa-shopping-cart
     highlight: false
-    color: '#e62e04'
+    color: "#e62e04"
+    text: light
+    effect: none
   - name: GitHub
     subtitle: Source code
     url: https://github.com/Kanrog
     icon: fab fa-github
     highlight: false
-    color: '#24292f'
+    color: "#24292f"
+    text: light
+    effect: none
   - name: MakerWorld
     subtitle: More models
     url: https://makerworld.com/en/@kanrog87
     icon: fas fa-globe
     highlight: false
-    color: '#00ae42'
+    color: "#00ae42"
+    text: light
+    effect: none
   - name: Instagram
     subtitle: Behind the scenes
     url: https://www.instagram.com/kanrogcreations/
     icon: fab fa-instagram
     highlight: false
+    text: light
     effect: instagram
   - name: TikTok
     subtitle: Short clips
     url: https://www.tiktok.com/@kanrog.creations/
     icon: fa-brands fa-tiktok
     highlight: false
-    color: '#010101'
+    color: "#010101"
+    text: light
     effect: tiktok
   - name: Twitter/X
     subtitle: "@KanrogCreations"
     url: https://x.com/KanrogCreations
     icon: x-logo
     highlight: false
-    color: '#000000'
+    color: "#000000"
+    text: light
+    effect: none
   - name: TinkerAtlas
     subtitle: Maker profile
     url: https://tinkeratlas.com/profile/kanrogcreations
     icon: fas fa-atlas
     highlight: false
+    text: light
     effect: aurora
   - name: Onshape Coaching
     subtitle: 1-on-1 lessons on Fiverr
     url: https://www.fiverr.com/s/Zm14A2l
     icon: fas fa-briefcase
     highlight: true
-    color: '#1dbf73'
+    color: "#1dbf73"
+    text: light
+    effect: none
   - name: Try Onshape
     subtitle: The CAD I use
     url: https://onshape.pro/KanrogCreations
     icon: fa-solid fa-draw-polygon
     highlight: false
-    color: '#0a84c1'
+    color: "#0a84c1"
+    text: light
+    effect: none
   - name: Patreon
     subtitle: Support monthly
     url: https://www.patreon.com/c/KanrogCreations
     icon: fab fa-patreon
     highlight: false
-    color: '#ff424d'
+    color: "#ff424d"
+    text: light
+    effect: none
   - name: Merch Store
     subtitle: Shirts & hoodies
     url: https://kanrogcreations.creator-spring.com/
     icon: fas fa-shopping-bag
     highlight: false
+    text: light
+    effect: none
