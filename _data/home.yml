@@ -170,6 +170,7 @@ other_software:
       - label: Spin
         url: https://kanrog.com/shop-roulette
   - name: Subscription Cleaner for YouTube
+    logo: /image/yt-sub-cleaner-logo.svg
     icon: fa-solid fa-broom
     icon_color: "#ff0000"
     description: Find inactive channels and unsubscribe in bulk
@@ -177,6 +178,7 @@ other_software:
       - label: GitHub
         url: https://github.com/Kanrog/yt-sub-cleaner
   - name: Subscriptions, Sorted
+    logo: /image/yt-chrono-subs-logo.svg
     icon: fa-solid fa-arrow-down-wide-short
     icon_color: "#ff0000"
     description: Every upload from your subscriptions, newest first
