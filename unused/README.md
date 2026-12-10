@@ -16,7 +16,6 @@ original location.
 | `articletemplate.html` | site root | Blank article template |
 | `portfolio.html`, `portfolio-styles.css` | site root | Old portfolio page, now part of the homepage |
 | `cad-master-repo-guide.html`, `cad-master-image/` | site root | Older copy of the 3DPCR guide (now kanrog.com/3dpcr) |
-| `price-calculator.html` | site root | Older price calculator (live one is `3D-print-Price-calculator.html`) |
 | `gcode-repeater.html` | site root | G-Code Farm Repeater, not linked anywhere |
 | `assets/css/tutorial.css` | `assets/css/` | Not loaded by any page |
 | `image/learncad.png` | `image/` | 24.5 MB, unused (`learncad_image.png` is the thumbnail) |
