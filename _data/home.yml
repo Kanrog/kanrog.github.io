@@ -186,28 +186,28 @@ other_software:
 articles:
   - title: Laptops for Makers
     url: https://kanrog.com/laptop-for-makers
-    thumbnail: /image/laptopsformakers.jpg
+    thumbnail: /image/thumbs/laptopsformakers.png
   - title: Laptop Klipper Install Guide
     url: https://kanrog.com/klipper-laptop-install
-    thumbnail: /image/klipper-laptop-install.png
+    thumbnail: /image/thumbs/klipper-laptop-install.png
   - title: Klipper Host List
     url: https://kanrog.com/klipper-soc-list
-    thumbnail: /image/klipper-soc.png
+    thumbnail: /image/thumbs/klipper-soc.png
   - title: Understanding Material Requirements
     url: https://kanrog.com/printing_guide.html
-    thumbnail: /image/printing_guide_image.png
+    thumbnail: /image/thumbs/printing_guide_image.png
   - title: "Beyond the Basics: Why PLA is Just the Beginning"
     url: https://kanrog.com/morethanpla.html
-    thumbnail: /image/morethanpla_image.png
+    thumbnail: /image/thumbs/morethanpla_image.png
   - title: Why PETG Isn't Good for 3D Printed Printer Frames
     url: https://kanrog.com/printed_frame_material.html
-    thumbnail: /image/printed_frame_material.png
+    thumbnail: /image/thumbs/printed_frame_material.png
   - title: Making 3D Printed Objects Food Safe and Sterile
     url: https://kanrog.com/3d_printing_food_safe_research.html
-    thumbnail: /image/3d_printing_food_safe_research.png
+    thumbnail: /image/thumbs/3d_printing_food_safe_research.png
   - title: Why Learning CAD Skills Will Transform Your 3D Printing
     url: https://kanrog.com/learncad
-    thumbnail: /image/learncad_image.png
+    thumbnail: /image/thumbs/learncad_image.png
 links:
   - name: YouTube
     subtitle: Build videos
