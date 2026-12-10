@@ -1,4 +1,5 @@
 featured_software: 8
+featured_other_software: 8
 hardware:
   - name: Delta Flyer Refit
     image: /image/Delta_Flyer_Refit_Full_Assembly_11.png
@@ -53,14 +54,6 @@ software:
         url: https://kanrog.com/Filafinder/
       - label: GitHub
         url: https://github.com/Kanrog/FilaFinder
-  - name: ScriptScreen
-    logo: /image/ss-icon.png
-    description: Offline high-contrast message board
-    links:
-      - label: Open
-        url: https://kanrog.com/ScriptScreen
-      - label: GitHub
-        url: https://github.com/Kanrog/ScriptScreen
   - name: WeightWatch
     icon: fa-solid fa-weight-hanging
     description: STL filament weight & length estimator
@@ -149,6 +142,15 @@ software:
     links:
       - label: GitHub
         url: https://github.com/Kanrog/Kobra-S1-config-and-macros
+other_software:
+  - name: ScriptScreen
+    logo: /image/ss-icon.png
+    description: Offline high-contrast message board
+    links:
+      - label: Open
+        url: https://kanrog.com/ScriptScreen
+      - label: GitHub
+        url: https://github.com/Kanrog/ScriptScreen
   - name: Website-Maker
     icon: fas fa-globe
     description: Publish a simple site in minutes

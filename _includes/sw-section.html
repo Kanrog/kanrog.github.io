@@ -1,0 +1,17 @@
+<section id="{{ include.id }}"><div class="lt inline head"><div class="s"><h2>{{ include.title }}</h2></div></div>
+{%- assign items = include.items | default: empty %}{% assign featured = include.featured | default: 8 %}
+<div class="sw">
+{%- for item in items limit: featured %}
+ <div class="lt"><div class="s"><span class="lt logo-t"><span class="s">{% if item.logo %}<img src="{{ item.logo | relative_url }}" alt="{{ item.name | escape }} logo">{% else %}<i class="{{ item.icon | default: 'fa-solid fa-cube' }}"{% if item.icon_color %} style="color:{{ item.icon_color }}"{% endif %}></i>{% endif %}</span></span><h3>{{ item.name }}</h3><p>{{ item.description }}</p>{% include link-chips.html links=item.links %}</div></div>
+{%- endfor %}
+</div>
+{%- if items.size > featured %}
+<h3 class="more-h">More tools, configs &amp; experiments</h3>
+<div class="more">
+{%- for item in items offset: featured %}
+{%- assign link = item.links | first %}
+ <a class="lt" href="{{ link.url }}" target="_blank" rel="noopener"><span class="s"><span class="ic">{% if item.logo %}<img src="{{ item.logo | relative_url }}" alt="">{% else %}<i class="{{ item.icon | default: 'fa-solid fa-cube' }}"></i>{% endif %}</span><span><b>{{ item.name }}</b><small>{{ item.description }}</small></span><span class="go">{{ link.label }} →</span></span></a>
+{%- endfor %}
+</div>
+{%- endif %}
+</section>

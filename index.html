@@ -23,7 +23,8 @@
 <nav><a class="brand" href="#"><img src="Kanrog%20LOGO%20wtext.png" height="42" alt="Kanrog Creations logo">KANROG CREATIONS</a>
 <div class="links">
  <a class="lt sm" href="#hardware"><span class="s">Hardware</span></a>
- <a class="lt sm" href="#software"><span class="s">Software</span></a>
+ <a class="lt sm" href="#software"><span class="s">3D Printer</span></a>
+ <a class="lt sm" href="#other-software"><span class="s">Software</span></a>
  <a class="lt sm" href="#articles"><span class="s">Guides</span></a>
  <a class="lt sm" href="#contact"><span class="s" style="background:var(--yel)">Say hi</span></a>
 </div></nav>
@@ -49,23 +50,9 @@
 {%- endfor %}
 </div></section>
 
-<section id="software"><div class="lt inline head"><div class="s"><h2>Software &amp; Klipper</h2></div></div>
-{%- assign featured = home.featured_software | default: 8 %}
-<div class="sw">
-{%- for item in home.software limit: featured %}
- <div class="lt"><div class="s"><span class="lt logo-t"><span class="s">{% if item.logo %}<img src="{{ item.logo | relative_url }}" alt="{{ item.name | escape }} logo">{% else %}<i class="{{ item.icon | default: 'fa-solid fa-cube' }}"{% if item.icon_color %} style="color:{{ item.icon_color }}"{% endif %}></i>{% endif %}</span></span><h3>{{ item.name }}</h3><p>{{ item.description }}</p>{% include link-chips.html links=item.links %}</div></div>
-{%- endfor %}
-</div>
-{%- if home.software.size > featured %}
-<h3 class="more-h">More tools, configs &amp; experiments</h3>
-<div class="more">
-{%- for item in home.software offset: featured %}
-{%- assign link = item.links | first %}
- <a class="lt" href="{{ link.url }}" target="_blank" rel="noopener"><span class="s"><span class="ic">{% if item.logo %}<img src="{{ item.logo | relative_url }}" alt="">{% else %}<i class="{{ item.icon | default: 'fa-solid fa-cube' }}"></i>{% endif %}</span><span><b>{{ item.name }}</b><small>{{ item.description }}</small></span><span class="go">{{ link.label }} →</span></span></a>
-{%- endfor %}
-</div>
-{%- endif %}
-</section>
+{% include sw-section.html id="software" title="3D Printer" items=home.software featured=home.featured_software %}
+
+{% include sw-section.html id="other-software" title="Other Software" items=home.other_software featured=home.featured_other_software %}
 
 <section id="articles"><div class="lt inline head"><div class="s"><h2>Guides</h2></div></div>
 <div class="thumbs">

@@ -11,8 +11,13 @@ content:
     path: _data/home.yml
     fields:
       - name: featured_software
-        label: Number of big software cards
-        description: The first this many items in **Software** get big cards; the rest become compact rows under "More tools".
+        label: Number of big 3D printer cards
+        description: The first this many items in **3D Printer** get big cards; the rest become compact rows under "More tools".
+        type: number
+        default: 8
+      - name: featured_other_software
+        label: Number of big other-software cards
+        description: The first this many items in **Other Software** get big cards; the rest become compact rows.
         type: number
         default: 8
 
@@ -47,8 +52,46 @@ content:
                 type: string
 
       - name: software
-        label: Software & Klipper
-        description: Drag to reorder. The first items (see "Number of big software cards") are shown as big cards. Compact rows only show the **first** button.
+        label: 3D Printer
+        description: Drag to reorder. The first items (see "Number of big 3D printer cards") are shown as big cards. Compact rows only show the **first** button.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {name}'
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: logo
+            type: image
+            description: Project logo. Leave empty to use the icon below instead.
+          - name: icon
+            type: string
+            description: Font Awesome icon used when there is no logo, e.g. `fa-solid fa-cube`. Browse icons at https://fontawesome.com/v6/search?ic=free
+          - name: icon_color
+            label: Icon colour
+            type: string
+            description: Optional colour for the icon on big cards, e.g. `#5cc8ec`.
+          - name: description
+            type: text
+          - name: links
+            label: Buttons
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                type: string
+              - name: url
+                label: URL
+                type: string
+
+      - name: other_software
+        label: Other Software
+        description: Drag to reorder. The first items (see "Number of big other-software cards") are shown as big cards. Compact rows only show the **first** button.
         type: object
         list:
           collapsible:
