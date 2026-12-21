@@ -20,13 +20,13 @@ hardware:
       - label: Mods
         url: https://www.printables.com/@Kanrog/collections/652555
   - name: WRAP
-    image: /image/wrap.png
+    image: /image/wrap.webp
     description: Modular, swappable headband pieces.
     links:
       - label: Printables
         url: https://www.printables.com/model/1259287-wrap-wondrous-replaceable-and-adaptable-pieces
   - name: Rotary Table
-    image: /image/rotary.png
+    image: /image/rotary.webp
     description: Sturdy mini display turntable, built in a day.
     links:
       - label: Printables
