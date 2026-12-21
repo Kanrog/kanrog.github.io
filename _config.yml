@@ -1,5 +1,10 @@
 # GitHub Pages build settings.
-# Keep the archived files and the design kit in the repo, but don't publish them on kanrog.com.
+# Keep the archived files, the design kit and the repo's own notes in the repo,
+# but don't publish them on kanrog.com. (Files and folders starting with a dot,
+# like .claude and .pages.yml, are never published.)
 exclude:
   - unused
   - design
+  - old site
+  - README.md
+  - LICENSE

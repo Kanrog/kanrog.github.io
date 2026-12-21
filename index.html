@@ -23,8 +23,8 @@
 <nav><a class="brand" href="#"><img src="Kanrog%20LOGO%20wtext.png" height="42" alt="Kanrog Creations logo">KANROG CREATIONS</a>
 <div class="links">
  <a class="lt sm" href="#hardware"><span class="s">Hardware</span></a>
- <a class="lt sm" href="#software"><span class="s">3D Printer</span></a>
- <a class="lt sm" href="#other-software"><span class="s">Software</span></a>
+ <a class="lt sm" href="#3d-printer"><span class="s">3D Printer</span></a>
+ <a class="lt sm" href="#other-software"><span class="s">Other Software</span></a>
  <a class="lt sm" href="#articles"><span class="s">Guides</span></a>
  <a class="lt sm" href="#contact"><span class="s" style="background:var(--yel)">Say hi</span></a>
 </div></nav>
@@ -50,7 +50,7 @@
 {%- endfor %}
 </div></section>
 
-{% include sw-section.html id="software" title="3D Printer" items=home.software featured=home.featured_software %}
+{% include sw-section.html id="3d-printer" alias="software" title="3D Printer" items=home.software featured=home.featured_software %}
 
 {% include sw-section.html id="other-software" title="Other Software" items=home.other_software featured=home.featured_other_software %}
 

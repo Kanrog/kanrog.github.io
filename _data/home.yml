@@ -32,6 +32,14 @@ hardware:
       - label: Printables
         url: https://www.printables.com/model/1452429-mini-rotary-display-table
 software:
+  - name: PrintMatrix
+    logo: /image/printmatrix.svg
+    description: Wi-Fi LED matrix that shows the progress of up to 32 Klipper printers.
+    links:
+      - label: Open
+        url: https://kanrog.com/printmatrix/
+      - label: Releases
+        url: https://github.com/Kanrog/printmatrix/releases
   - name: Moonitor
     logo: /image/moonitor-logo.png
     description: Zero-latency fleet dashboard & kiosk for Klipper and Moonraker.

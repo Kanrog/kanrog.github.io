@@ -1,4 +1,4 @@
-<section id="{{ include.id }}"><div class="lt inline head"><div class="s"><h2>{{ include.title }}</h2></div></div>
+<section id="{{ include.id }}">{% if include.alias %}<span id="{{ include.alias }}"></span>{% endif %}<div class="lt inline head"><div class="s"><h2>{{ include.title }}</h2></div></div>
 {%- assign items = include.items | default: empty %}{% assign featured = include.featured | default: 8 %}
 <div class="sw">
 {%- for item in items limit: featured %}
