@@ -40,6 +40,14 @@ software:
         url: https://kanrog.com/printmatrix/
       - label: Releases
         url: https://github.com/Kanrog/printmatrix/releases
+  - name: PrintPalm
+    logo: /image/printpalm.svg
+    description: Touch-screen firmware for the BTT K-Touch and PandaTouch.
+    links:
+      - label: Open
+        url: https://kanrog.com/printpalm/
+      - label: Releases
+        url: https://github.com/Kanrog/printpalm/releases
   - name: Moonitor
     logo: /image/moonitor-logo.png
     description: Zero-latency fleet dashboard & kiosk for Klipper and Moonraker.
