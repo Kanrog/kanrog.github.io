@@ -12,7 +12,7 @@ content:
     fields:
       - name: featured_software
         label: Number of big 3D printer cards
-        description: The first this many items in **3D Printer** get big cards; the rest become compact rows under "More tools".
+        description: The first this many items in **3D Printer Software** get big cards; the rest become compact rows under "More tools".
         type: number
         default: 8
       - name: featured_other_software
@@ -22,7 +22,7 @@ content:
         default: 8
 
       - name: hardware
-        label: Hardware
+        label: Projects
         description: Drag to reorder. Shown as cards with a picture.
         type: object
         list:
@@ -52,7 +52,7 @@ content:
                 type: string
 
       - name: software
-        label: 3D Printer
+        label: 3D Printer Software
         description: Drag to reorder. The first items (see "Number of big 3D printer cards") are shown as big cards. Compact rows only show the **first** button.
         type: object
         list:

@@ -22,8 +22,8 @@
 <div class="wrap">
 <nav><a class="brand" href="#"><img src="Kanrog%20LOGO%20wtext.png" height="42" alt="Kanrog Creations logo">KANROG CREATIONS</a>
 <div class="links">
- <a class="lt sm" href="#hardware"><span class="s">Hardware</span></a>
- <a class="lt sm" href="#3d-printer"><span class="s">3D Printer</span></a>
+ <a class="lt sm" href="#hardware"><span class="s">Projects</span></a>
+ <a class="lt sm" href="#3d-printer"><span class="s">3D Printer Software</span></a>
  <a class="lt sm" href="#other-software"><span class="s">Other Software</span></a>
  <a class="lt sm" href="#articles"><span class="s">Guides</span></a>
  <a class="lt sm" href="#contact"><span class="s" style="background:var(--yel)">Say hi</span></a>
@@ -43,14 +43,14 @@
   <span class="lt sm badge"><span class="s">ROOK 2020 MK2</span></span></div>
 </div>
 
-<section id="hardware"><div class="lt inline head"><div class="s"><h2>Hardware</h2></div></div>
+<section id="hardware"><div class="lt inline head"><div class="s"><h2>Projects</h2></div></div>
 <div class="hw">
 {%- for item in home.hardware %}
  <div class="lt card"><div class="s"><div class="im"><img src="{{ item.image | relative_url }}" alt="{{ item.name | escape }}"></div><div class="bd"><h3>{{ item.name }}</h3><p>{{ item.description }}</p>{% include link-chips.html links=item.links %}</div></div></div>
 {%- endfor %}
 </div></section>
 
-{% include sw-section.html id="3d-printer" alias="software" title="3D Printer" items=home.software featured=home.featured_software %}
+{% include sw-section.html id="3d-printer" alias="software" title="3D Printer Software" items=home.software featured=home.featured_software %}
 
 {% include sw-section.html id="other-software" title="Other Software" items=home.other_software featured=home.featured_other_software %}
 
