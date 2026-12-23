@@ -25,7 +25,7 @@
  <a class="lt sm" href="#hardware"><span class="s">Projects</span></a>
  <a class="lt sm" href="#3d-printer"><span class="s">3D Printer Software</span></a>
  <a class="lt sm" href="#other-software"><span class="s">Other Software</span></a>
- <a class="lt sm" href="#articles"><span class="s">Guides</span></a>
+ <a class="lt sm" href="#articles"><span class="s">Articles &amp; Guides</span></a>
  <a class="lt sm" href="#contact"><span class="s" style="background:var(--yel)">Say hi</span></a>
 </div></nav>
 
@@ -54,7 +54,7 @@
 
 {% include sw-section.html id="other-software" title="Other Software" items=home.other_software featured=home.featured_other_software %}
 
-<section id="articles"><div class="lt inline head"><div class="s"><h2>Guides</h2></div></div>
+<section id="articles"><div class="lt inline head"><div class="s"><h2>Articles &amp; Guides</h2></div></div>
 <div class="thumbs">
 {%- for item in home.articles %}
  <a class="lt thumb" href="{{ item.url }}" title="{{ item.title | escape }}" target="_blank" rel="noopener"><span class="s"><img src="{{ item.thumbnail | relative_url }}" alt="{{ item.title | escape }}" loading="lazy"></span></a>

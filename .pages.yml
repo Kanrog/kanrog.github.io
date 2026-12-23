@@ -128,7 +128,7 @@ content:
                 type: string
 
       - name: articles
-        label: Guides
+        label: Articles & Guides
         description: Drag to reorder. Shown as thumbnails only; the title is used for accessibility and the hover tooltip.
         type: object
         list:
