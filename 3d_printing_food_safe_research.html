@@ -30,7 +30,7 @@
         <section class="content-section">
             <div class="info-block">
                 <h4>📋 Abstract</h4>
-                <p>This document summarizes published scientific research on sterilization and food safety methods for 3D printed objects, particularly those made with common FDM (Fused Deposition Modeling) materials like PLA, PETG, and ABS. The research demonstrates that 3D printed objects can be made food safe and even sterile for medical use with proper material selection, printing parameters, and sanitization protocols.</p>
+                <p>This document summarizes published scientific research on sterilization and food safety methods for 3D printed objects, particularly those made with common FDM (Fused Deposition Modeling) materials like PLA, PETG, and ABS. Early studies suggest careful material choice and cleaning can reduce the risk, but no cleaning routine here has been proven to make a home-printed item food safe. Brief contact with dry food is lower risk than repeated or wet use. For medical use, most of these studies measured how much parts deform during sterilization, not whether they end up sterile.</p>
             </div>
         </section>
 
@@ -84,22 +84,23 @@
                             <li><strong>PA (Polyamide):</strong> Changed state, surface became greasy</li>
                             <li><strong>PC (Polycarbonate):</strong> Moderate to severe surface deformations</li>
                         </ul>
-                    </div>
 
-                    <div class="success-block">
-                        <h4>✅ Materials That Succeeded</h4>
-                        <p><strong>PLA:</strong> Demonstrated fewer morphological deviations but still showed some changes:</p>
+                        <p><strong>PLA:</strong> Exceeded the 1% limit at 30% infill (about 3% shrinkage):</p>
                         <ul>
                             <li>30% infill: Length reduced by -3.19%, width by -3.15%</li>
                             <li>100% infill: Length reduced by -0.52%, width by -0.42%</li>
                             <li>Better performance with higher infill percentage</li>
                         </ul>
+                    </div>
 
+                    <div class="success-block">
+                        <h4>✅ Materials That Succeeded</h4>
                         <p><strong>GreenTEC Pro® (100% infill):</strong> Best performer overall</p>
                         <ul>
-                            <li>Deviation below 1% limit after autoclaving</li>
+                            <li>The only one of the five materials tested that stayed within the 1% limit after autoclaving</li>
                             <li>Length: -0.1%, Width: -0.1%, Depth: -0.1%</li>
                             <li>Maintained dimensional stability suitable for clinical use</li>
+                            <li>Sterility was not tested: the authors call for microbiological and mechanical testing before surgical use</li>
                         </ul>
                     </div>
 
@@ -115,7 +116,7 @@
 
                     <div class="success-block">
                         <h4>💡 Key Conclusion</h4>
-                        <p>GreenTEC Pro® with 100% infill is the most suitable material for steam sterilization, fulfilling requirements of autoclavability, biocompatibility, and economic viability for clinical use.</p>
+                        <p>GreenTEC Pro® with 100% infill is the most suitable material for steam sterilization, fulfilling requirements of autoclavability, biocompatibility, and economic viability for clinical use. Sterility was not tested; the authors call for microbiological and mechanical testing before surgical use.</p>
                     </div>
                 </div>
             </div>
@@ -192,7 +193,7 @@
                     <div class="success-block">
                         <h4>💡 Critical Recommendations</h4>
                         <ol>
-                            <li><strong>For PLA objects:</strong> Use 100% infill (solid) printing - MANDATORY</li>
+                            <li><strong>For PLA objects:</strong> 100% infill (solid) printing is strongly recommended, based on the ethylene oxide results. With 10 objects per group and no control group, the evidence is limited, and in the autoclave test solid parts did worse than hollow (5/10 vs 3/10 contaminated)</li>
                             <li><strong>Sterilization method:</strong> Ethylene oxide is superior to autoclave for PLA</li>
                             <li><strong>Hollow objects:</strong> Neither method was fully effective - AVOID for critical applications</li>
                             <li><strong>Autoclave:</strong> NOT RECOMMENDED for PLA sterilization</li>
@@ -232,7 +233,7 @@
                     <p>Comprehensive panel of common food and medical pathogens:</p>
                     <ul>
                         <li><em>Klebsiella pneumoniae</em></li>
-                        <li><em>Acinetobacter baumanii</em></li>
+                        <li><em>Acinetobacter baumannii</em></li>
                         <li><em>Pseudomonas aeruginosa</em></li>
                         <li><em>Escherichia coli</em></li>
                         <li><em>Shigella sonnei</em></li>
@@ -250,8 +251,9 @@
                         <p><strong>3D Print Imperfections:</strong></p>
                         <ul>
                             <li>Smallest dimple: 0.5 microns (only 1-2% of imperfections)</li>
-                            <li>Average imperfection: 1 micron</li>
+                            <li>Average surface flaw: 1 micron</li>
                             <li>98-99% of flaws are larger than 0.5 microns</li>
+                            <li>These are surface flaws, not layer lines: the study did not measure layer lines. Its prints used 0.16-0.24 mm layers (160-240 microns)</li>
                         </ul>
 
                         <p><strong>Bacterial Dimensions:</strong></p>
@@ -260,7 +262,7 @@
                             <li>Average diameter: 0.5-1.5 microns</li>
                         </ul>
 
-                        <p><strong>Conclusion:</strong> Layer lines are NOT the primary concern. Bacteria are generally larger than imperfections and need room to grow.</p>
+                        <p><strong>Conclusion:</strong> Bacteria are 0.5-1.5 microns wide, so many fit in a 1 micron flaw. Grooves between layers can also hold bacteria and need careful cleaning (<a href="https://real.mtak.hu/247468/1/446-article-p135.pdf" target="_blank">Kailo et al., 2025</a>).</p>
                     </div>
 
                     <div class="info-block">
@@ -269,9 +271,9 @@
                         <ul>
                             <li>Standard 0.4mm brass nozzle: 1.5% lead (0.045g total)</li>
                             <li>Only 0.007g potentially contacts filament</li>
-                            <li>No measurable loss after 1000 hours of printing</li>
-                            <li><strong>Conclusion:</strong> Lead contamination is negligible</li>
-                            <li><strong>Note:</strong> Brass keys expose users to 19× more lead than 3D printing</li>
+                            <li>No measurable nozzle mass loss after 1000 hours, though the scale's precision is not stated</li>
+                            <li>Lead matters in microgram amounts</li>
+                            <li><strong>Note:</strong> The paper cites research that brass key users get 19 times the safe amount of lead. It makes no comparison with 3D printing.</li>
                         </ul>
                     </div>
 
@@ -285,7 +287,7 @@
                             <li>Non-concentrated dish soap</li>
                             <li>30 seconds washing</li>
                         </ul>
-                        <p><strong>Results:</strong> 90% reduction in Colony Forming Units (CFU)</p>
+                        <p><strong>Results:</strong> 90% reduction in Colony Forming Units (CFU), so 1 in 10 bacteria remain. The paper reports no sample sizes or statistics, and this does not prove food safety.</p>
                     </div>
 
                     <div class="success-block">
@@ -293,13 +295,13 @@
                         <p><strong>Protocol:</strong></p>
                         <ul>
                             <li>Warm soapy water</li>
-                            <li>2g (1/8 teaspoon) baking soda</li>
+                            <li>About 1/8 teaspoon baking soda (the paper gives both 2 g and 1/8 teaspoon, but they don't match: 1/8 teaspoon is about 0.6 g)</li>
                             <li>Scrubbed with fingertips</li>
                             <li>30 seconds washing</li>
                         </ul>
                         <p><strong>Results:</strong></p>
                         <ul>
-                            <li>Eliminates biofilms through chemical and physical action</li>
+                            <li>The Utah authors report it helps remove biofilm</li>
                             <li>Passed protein residue testing</li>
                             <li>No re-contamination after 48 hours</li>
                         </ul>
@@ -310,8 +312,8 @@
                         <p><strong>Protocol:</strong></p>
                         <ul>
                             <li>First: Wash with soapy water</li>
-                            <li>Then: 2-minute soak in 200ppm bleach water</li>
-                            <li>Concentration: 1 tablespoon per gallon of water</li>
+                            <li>Then: 2-minute soak in 200ppm bleach water (200 ppm is the maximum)</li>
+                            <li>Concentration: 1 tablespoon per gallon of water, assuming 5.25% bleach; check your bottle's strength</li>
                             <li>Room temperature (warm water deactivates bleach)</li>
                         </ul>
                         <p><strong>Results:</strong></p>
@@ -329,7 +331,7 @@
                         <p><strong>Results:</strong></p>
                         <ul>
                             <li>Only effective with physical agitation (rubbing)</li>
-                            <li><strong>WARNING:</strong> May increase biofilm formation with Staphylococcus</li>
+                            <li><strong>WARNING:</strong> May increase biofilm formation with Staphylococcus (the study behind this used 24-hour exposure, not a quick wipe)</li>
                             <li>Should be used AFTER cleaning as precautionary step</li>
                             <li>NOT recommended as primary cleaning method</li>
                         </ul>
@@ -369,7 +371,7 @@
 
                     <div class="success-block">
                         <h4>💡 Key Conclusion</h4>
-                        <p>Properly cleaned 3D printed parts perform comparably to or better than standard kitchen equipment.</p>
+                        <p>Cleaning cut bacteria on 3D printed parts by about 90%, so 1 in 10 bacteria remain. The paper reports no sample sizes or statistics, and this does not prove food safety.</p>
                     </div>
 
                     <h3>FDA Compliance</h3>
@@ -379,7 +381,7 @@
                         <ul>
                             <li>Pigments may not be food safe unless certified</li>
                             <li>Companies often don't list pigments (trade secret)</li>
-                            <li><strong>Solution:</strong> Coating in resin is FDA-approved (Title 21, Volume 3)</li>
+                            <li><strong>Solution:</strong> Coating in resin sold as FDA-compliant for food contact (Title 21, Volume 3)</li>
                             <li>Same regulations as resinous counters and tables</li>
                         </ul>
                     </div>
@@ -405,7 +407,7 @@
                     </div>
 
                     <h3>Study Overview</h3>
-                    <p>This groundbreaking study investigated morphological effects of hydrogen peroxide low-temperature sterilization on surgical objects 3D-printed in PLA and PETG. <strong>This is the first study regarding morphologic deformation of 3D-printed objects in PLA and PETG after sterilization for medical use.</strong></p>
+                    <p>This groundbreaking study investigated morphological effects of hydrogen peroxide low-temperature sterilization on surgical objects 3D-printed in PLA and PETG. <strong>This is the first study regarding morphologic deformation of 3D-printed objects in PLA and PETG after sterilization for medical use.</strong> Note that it measured deformation, not sterility: it did not test whether the guides were sterile afterwards.</p>
 
                     <h3>Why Other Methods Were Excluded</h3>
                     <ul>
@@ -467,7 +469,7 @@
                         <p><strong>T0 vs T2 (Design vs Sterilized):</strong></p>
                         <ul>
                             <li>20 out of 21 guides showed significant difference</li>
-                            <li>Largest difference: 0.1887mm</li>
+                            <li>Largest difference: 0.1887mm in the paper's text, 0.1980mm in its table</li>
                         </ul>
 
                         <p><strong>T1 vs T2 (Printed vs Sterilized):</strong></p>
@@ -492,16 +494,15 @@
                     <div class="success-block">
                         <h4>✅ Why PETG is Preferred for Medical Use</h4>
                         <ul>
-                            <li>Proven biocompatibility with industrial standards</li>
-                            <li>European ISO10993 certification</li>
-                            <li>American FDA-approval</li>
+                            <li>Some PETG filaments are FDA-compliant for food contact; check the specific filament</li>
+                            <li>Biocompatibility (ISO 10993) is assessed on the finished, sterilized device, not on the filament</li>
                             <li>First study on PETG sterilization in literature</li>
                         </ul>
                     </div>
 
                     <div class="success-block">
                         <h4>💡 Final Recommendation</h4>
-                        <p>Hydrogen peroxide low-temperature sterilization is <strong>strongly recommended</strong> for sterilization of 3D printed objects in PLA and PETG for medical and surgical use. This technique can be extrapolated to any 3D printed medical object.</p>
+                        <p>Hydrogen peroxide low-temperature sterilization is <strong>strongly recommended</strong> for sterilization of 3D printed objects in PLA and PETG for medical and surgical use. This recommendation is based on deformation, not sterility. For sterility, a 2024 study found printed devices sterile only within a specific design window (<a href="https://doi.org/10.1186/s41205-024-00206-1" target="_blank">10.1186/s41205-024-00206-1</a>).</p>
                     </div>
                 </div>
             </div>
@@ -521,19 +522,19 @@
                     <div class="success-block">
                         <h4>✅ Material Selection</h4>
                         <ol>
-                            <li><strong>PETG (Preferred):</strong> FDA-approved, ISO10993 certified, best for repeated food contact</li>
+                            <li><strong>PETG (Preferred):</strong> Some PETG filaments are FDA-compliant for food contact; check the specific filament</li>
                             <li><strong>PLA/PLA+:</strong> Generally safe, verify manufacturer certification, good for single-use</li>
-                            <li><strong>GreenTEC Pro®:</strong> Food safe, biodegradable, excellent for sterilization applications</li>
+                            <li><strong>GreenTEC Pro®:</strong> Food safe, biodegradable, the only one of the five materials tested that stayed within the 1% limit after autoclaving (sterility not tested)</li>
                         </ol>
                     </div>
 
                     <div class="warning-block">
-                        <h4>⚠️ CRITICAL REQUIREMENT: 100% Infill</h4>
+                        <h4>⚠️ Strongly Recommended: 100% Infill</h4>
                         <ul>
                             <li>Hollow objects with internal voids CANNOT be reliably sanitized</li>
                             <li>Partial infill creates "dead spaces" that harbor bacteria and biofilms</li>
-                            <li>100% infill is MANDATORY for food-contact applications</li>
-                            <li>No exceptions - this is essential for safety</li>
+                            <li>100% infill is strongly recommended for food-contact applications</li>
+                            <li>The evidence is a PLA sterilization study with 10 objects per group and no control group, not a food study. In its autoclave test, solid parts did worse than hollow (5/10 vs 3/10 contaminated)</li>
                         </ul>
                     </div>
 
@@ -544,7 +545,7 @@
                         <ul>
                             <li>Warm water (120°F / 49°C)</li>
                             <li>Non-concentrated dish soap</li>
-                            <li>Add 1/8 teaspoon baking soda</li>
+                            <li>Add about 1/8 teaspoon baking soda</li>
                         </ul>
 
                         <p><strong>Step 2: Scrub</strong></p>
@@ -561,8 +562,8 @@
 
                         <p><strong>Step 4: Sanitize</strong></p>
                         <ul>
-                            <li>2-minute soak in 200ppm bleach water</li>
-                            <li>Concentration: 1 tablespoon per gallon of water</li>
+                            <li>2-minute soak in 200ppm bleach water (200 ppm is the maximum)</li>
+                            <li>Concentration: 1 tablespoon per gallon of water, assuming 5.25% bleach; check your bottle's strength</li>
                             <li>Use room temperature water</li>
                             <li>FDA requirement: minimum 1 minute, 2 minutes recommended</li>
                         </ul>
@@ -583,8 +584,9 @@
                         <ul>
                             <li>Temperature: <55°C (safe for thermoplastics)</li>
                             <li>Duration: 50 minutes (standard cycle)</li>
-                            <li>Suitable for: PLA, PETG, and most thermoplastics</li>
+                            <li>Tested for deformation on: PLA and PETG</li>
                         </ul>
+                        <p><strong>Note:</strong> The Oth study measured deformation, not sterility. A 2024 study found printed devices sterile only within a specific design window (<a href="https://doi.org/10.1186/s41205-024-00206-1" target="_blank">10.1186/s41205-024-00206-1</a>).</p>
                         <p><strong>Advantages:</strong></p>
                         <ul>
                             <li>No thermal damage to materials</li>
@@ -603,12 +605,13 @@
 
                     <div class="success-block">
                         <h4>✅ Special Case: GreenTEC Pro® with Autoclave</h4>
-                        <p><strong>Unique Capability:</strong> ONLY common FDM material that can withstand steam autoclave</p>
+                        <p><strong>Result:</strong> The only one of the five materials tested that stayed within the 1% limit after steam autoclaving</p>
                         <p><strong>Requirements:</strong></p>
                         <ul>
-                            <li>MUST use 100% infill</li>
+                            <li>100% infill (as tested)</li>
                             <li>Standard autoclave: 121°C, 2-3 bar, 20 minutes</li>
                             <li>Deformation <1% (clinically acceptable)</li>
+                            <li>Sterility was not tested: the authors call for microbiological and mechanical testing before surgical use</li>
                         </ul>
                     </div>
 
@@ -657,14 +660,14 @@
                             <li>Strong and durable</li>
                             <li>Chemical resistant</li>
                             <li>Good layer adhesion</li>
-                            <li><strong>FDA-approved for food contact</strong></li>
-                            <li><strong>ISO10993 certified for biocompatibility</strong></li>
+                            <li><strong>Some PETG filaments are FDA-compliant for food contact; check the specific filament</strong></li>
+                            <li><strong>Biocompatibility is assessed on the finished, sterilized device</strong></li>
                         </ul>
 
-                        <p><strong>Food Safety:</strong> Preferred material - FDA-approved, ISO10993 certified</p>
+                        <p><strong>Food Safety:</strong> Preferred material - some PETG filaments are FDA-compliant for food contact; check the specific filament</p>
                         <p><strong>Sterilization:</strong> Hydrogen peroxide gas plasma (best method)</p>
                         <p><strong>NOT Suitable:</strong> Steam autoclave</p>
-                        <p><strong>Best For:</strong> Repeated food contact, medical devices, professional applications</p>
+                        <p><strong>Best For:</strong> Food contact (with a filament sold as FDA-compliant), medical devices, professional applications</p>
                     </div>
 
                     <h3>GreenTEC Pro®</h3>
@@ -675,11 +678,11 @@
                             <li>Made from renewable raw materials</li>
                             <li>Completely biodegradable and compostable</li>
                             <li>Food safe and odorless</li>
-                            <li><strong>Unique: Can withstand autoclave temperatures</strong></li>
+                            <li><strong>The only one of the five materials tested that stayed within the 1% limit after autoclaving</strong></li>
                         </ul>
 
                         <p><strong>Food Safety:</strong> Food safe, biodegradable, environmentally friendly</p>
-                        <p><strong>Sterilization:</strong> Can withstand steam autoclave (121°C) - UNIQUE capability</p>
+                        <p><strong>Sterilization:</strong> Stayed within the 1% limit after steam autoclave (121°C). Sterility was not tested; the authors call for microbiological and mechanical testing before surgical use</p>
                         <p><strong>Also Compatible:</strong> Hydrogen peroxide gas plasma</p>
                         <p><strong>Best For:</strong> Medical devices requiring repeated sterilization, professional food service</p>
                     </div>
@@ -691,7 +694,7 @@
                             <li><strong>NOT food-safe certified</strong></li>
                             <li>May contain harmful additives</li>
                             <li>NOT suitable for steam sterilization (severe warping)</li>
-                            <li>Cannot be sterilized effectively</li>
+                            <li>Hydrogen peroxide gas plasma: possible, based on a <a href="https://www.nature.com/articles/s41598-020-79752-7" target="_blank">small preliminary study</a></li>
                         </ul>
 
                         <p><strong>Use Only For:</strong> Non-food, non-medical applications</p>
@@ -711,15 +714,15 @@
                         <tbody>
                             <tr>
                                 <td><strong>PETG</strong></td>
-                                <td>✓ FDA-approved</td>
+                                <td>✓ Some filaments FDA-compliant; check yours</td>
                                 <td>✗ No</td>
                                 <td>✓ Yes</td>
-                                <td>Repeated food contact, medical</td>
+                                <td>Food contact (compliant filament), medical</td>
                             </tr>
                             <tr>
                                 <td><strong>GreenTEC Pro®</strong></td>
                                 <td>✓ Yes</td>
-                                <td>✓ Yes (unique)</td>
+                                <td>✓ Within 1% limit (sterility not tested)</td>
                                 <td>✓ Yes</td>
                                 <td>Medical, repeated sterilization</td>
                             </tr>
@@ -734,7 +737,7 @@
                                 <td><strong>ABS</strong></td>
                                 <td>✗ No</td>
                                 <td>✗ No</td>
-                                <td>✗ No</td>
+                                <td>✓ Yes (small preliminary study)</td>
                                 <td>Non-food, non-medical only</td>
                             </tr>
                         </tbody>
@@ -752,16 +755,16 @@
                     <div class="step-subtitle">Critical factors for success</div>
                 </div>
                 <div class="step-content">
-                    <h3>Infill Percentage: The Critical Factor</h3>
+                    <h3>Infill Percentage</h3>
                     <div class="warning-block">
-                        <h4>⚠️ 100% Infill is MANDATORY</h4>
-                        <p>This is the single most critical factor for food safety and sterilization:</p>
+                        <h4>⚠️ 100% Infill is Strongly Recommended</h4>
+                        <p>Why it is recommended, and how strong the evidence is:</p>
                         <ul>
                             <li>Hollow objects or partial infill create "dead spaces"</li>
                             <li>Dead spaces harbor bacteria and biofilms that cannot be reached</li>
                             <li>Neither autoclave nor ethylene oxide effectively sterilizes hollow objects</li>
                             <li>Research shows 20-30% contamination rates persist in hollow objects</li>
-                            <li><strong>NO EXCEPTIONS:</strong> Always use 100% infill for food or medical applications</li>
+                            <li><strong>Limited evidence:</strong> This comes from a PLA sterilization study with 10 objects per group and no control group, not a food study. In its autoclave test, solid parts did worse than hollow (5/10 vs 3/10 contaminated)</li>
                         </ul>
                     </div>
 
@@ -772,7 +775,7 @@
 
                         <p><strong>How to Break Down Biofilms:</strong></p>
                         <ul>
-                            <li><strong>Baking Soda:</strong> Chemically disrupts biofilm structure, inhibits bacterial growth</li>
+                            <li><strong>Baking Soda:</strong> The Utah authors report it helps remove biofilm. The Dobay study only showed that bicarbonate slows bacterial growth and helps prevent biofilm forming</li>
                             <li><strong>Bleach Water:</strong> Dissolves biofilms chemically, kills bacteria within biofilms</li>
                         </ul>
                     </div>
@@ -782,6 +785,7 @@
                         <p>Research shows that ethanol and isopropyl alcohol can <strong>INCREASE biofilm formation</strong> in Staphylococcus species:</p>
                         <ul>
                             <li>Alcohol exposure triggers biofilm production as stress response</li>
+                            <li>The study used 24-hour exposure, not a quick wipe</li>
                             <li>IPA should only be used AFTER proper cleaning with soap and water</li>
                             <li>Use as final precautionary step, not primary cleaning method</li>
                             <li>Always requires physical agitation (rubbing) to be effective</li>
@@ -800,27 +804,24 @@
 
                         <h4>✅ The Solution</h4>
                         <ul>
-                            <li>Coat 3D-printed items with food-safe resin (FDA-approved, Title 21, Volume 3)</li>
+                            <li>Coat 3D-printed items with food-safe resin (sold as FDA-compliant for food contact, Title 21, Volume 3)</li>
                             <li>Use natural/white filament when possible for food contact</li>
                             <li>If using colored filament, always coat with food-safe resin</li>
                             <li>Verify filament manufacturer certifications</li>
                         </ul>
                     </div>
 
-                    <h3>Layer Lines: Debunking the Myth</h3>
-                    <div class="success-block">
-                        <h4>💡 Scientific Reality</h4>
-                        <p><strong>Common Misconception:</strong> Layer lines are the biggest threat to food safety.</p>
-                        
-                        <p><strong>The Truth:</strong></p>
+                    <h3>Layer Lines and Surface Flaws</h3>
+                    <div class="warning-block">
+                        <h4>💡 What the Research Shows</h4>
                         <ul>
-                            <li>Average 3D print imperfection: 1 micron</li>
-                            <li>Average bacteria size: 2-5 microns length</li>
+                            <li>The Utah study's 1 micron figure is the average size of surface flaws. It did not measure layer lines; its prints used 0.16-0.24 mm layers (160-240 microns)</li>
+                            <li>Bacteria are 0.5-1.5 microns wide (2-5 microns long), so many fit in a 1 micron flaw</li>
                             <li>Soapy water can penetrate 0.1 micron spaces</li>
-                            <li>Bacteria need room to grow and reproduce</li>
+                            <li>Grooves between layers can hold bacteria and need careful cleaning (<a href="https://real.mtak.hu/247468/1/446-article-p135.pdf" target="_blank">Kailo et al., 2025</a>)</li>
                         </ul>
 
-                        <p><strong>Conclusion:</strong> Layer lines are NOT the primary concern. The real concerns are:</p>
+                        <p><strong>Other concerns:</strong></p>
                         <ul>
                             <li>Internal voids (hollow printing)</li>
                             <li>Biofilm formation</li>
@@ -834,7 +835,7 @@
                         <h4>🔬 Testing Methods</h4>
                         <p><strong>1. Protein Residue Testing (Most Accurate):</strong></p>
                         <ul>
-                            <li>PRO-Clean Hygenia swabs or similar</li>
+                            <li>PRO-Clean Hygiena swabs or similar</li>
                             <li>Directly measures organic/microbial contamination</li>
                             <li>Clear pass/fail indicator</li>
                             <li>Not affected by disinfectants</li>
@@ -873,13 +874,13 @@
                 </div>
                 <div class="step-content">
                     <div class="success-block">
-                        <h4>✅ Yes, 3D Printed Objects CAN Be Made Food Safe and Sterile</h4>
-                        <p>Based on comprehensive published research from multiple institutions, 3D printed objects can be made food safe and even sterile for medical use with proper:</p>
+                        <h4>✅ What the Research Suggests</h4>
+                        <p>Early studies suggest careful material choice and cleaning can reduce the risk, but no cleaning routine here has been proven to make a home-printed item food safe. Brief contact with dry food is lower risk than repeated or wet use. The factors the studies point to:</p>
                         <ul>
                             <li>Material selection (PETG, GreenTEC Pro®, or food-safe PLA)</li>
-                            <li>Printing parameters (100% infill is mandatory)</li>
+                            <li>Printing parameters (100% infill is strongly recommended)</li>
                             <li>Cleaning protocols (soap + baking soda + bleach water)</li>
-                            <li>Sterilization methods (hydrogen peroxide gas plasma for medical use)</li>
+                            <li>Sterilization methods (hydrogen peroxide gas plasma for medical use, with sterility checked for the specific design)</li>
                         </ul>
                     </div>
 
@@ -888,27 +889,27 @@
                     <div class="info-block">
                         <h4>1️⃣ Material Selection is Paramount</h4>
                         <ul>
-                            <li><strong>For Food Contact:</strong> PETG (FDA-approved) is the gold standard</li>
+                            <li><strong>For Food Contact:</strong> PETG; some PETG filaments are FDA-compliant for food contact, so check the specific filament</li>
                             <li><strong>For Medical Use:</strong> PETG or GreenTEC Pro® with appropriate sterilization</li>
                             <li><strong>Avoid:</strong> ABS for any food or medical application</li>
                         </ul>
                     </div>
 
                     <div class="info-block">
-                        <h4>2️⃣ 100% Infill is Non-Negotiable</h4>
+                        <h4>2️⃣ 100% Infill is Strongly Recommended</h4>
                         <ul>
-                            <li>This is the single most important factor</li>
                             <li>Hollow objects cannot be reliably sanitized or sterilized</li>
-                            <li>No exceptions for food or medical applications</li>
+                            <li>The evidence is a PLA sterilization study with 10 objects per group and no control group, not a food study</li>
+                            <li>In its autoclave test, solid parts did worse than hollow (5/10 vs 3/10 contaminated)</li>
                         </ul>
                     </div>
 
                     <div class="info-block">
-                        <h4>3️⃣ Proper Cleaning Protocols Work</h4>
+                        <h4>3️⃣ Cleaning Reduces Bacteria, With Limits</h4>
                         <ul>
-                            <li>Layer lines are NOT the primary concern</li>
-                            <li>Warm soapy water + baking soda + bleach water achieves 90%+ reduction</li>
-                            <li>Properly cleaned 3D prints perform comparably to standard kitchen equipment</li>
+                            <li>Grooves between layers can hold bacteria and need careful cleaning</li>
+                            <li>Washing cut bacteria by about 90%, so 1 in 10 remain; the paper reports no sample sizes or statistics</li>
+                            <li>This does not prove food safety</li>
                             <li>Verification testing is essential</li>
                         </ul>
                     </div>
@@ -916,8 +917,9 @@
                     <div class="info-block">
                         <h4>4️⃣ Sterilization Technology Exists</h4>
                         <ul>
-                            <li>Hydrogen peroxide gas plasma is the gold standard for PLA/PETG</li>
-                            <li>GreenTEC Pro® uniquely withstands autoclave sterilization</li>
+                            <li>Hydrogen peroxide gas plasma deformed PLA/PETG guides by less than 0.2mm; that study did not test sterility</li>
+                            <li>A 2024 study found printed devices sterile only within a specific design window</li>
+                            <li>GreenTEC Pro® was the only one of the five materials tested that stayed within the 1% limit after autoclaving (sterility not tested)</li>
                             <li>Sub-millimeter deformations are clinically acceptable</li>
                         </ul>
                     </div>
@@ -925,18 +927,8 @@
                     <h3>Debunked Myths</h3>
 
                     <div class="warning-block">
-                        <h4>❌ Myth: Layer lines make 3D prints unsafe</h4>
-                        <p><strong>Fact:</strong> Layer lines (1 micron average) are smaller than bacteria (2-5 microns). Cleaning solutions can penetrate 0.1 micron spaces.</p>
-                    </div>
-
-                    <div class="warning-block">
-                        <h4>❌ Myth: Lead from brass nozzles contaminates prints</h4>
-                        <p><strong>Fact:</strong> Lead transfer is negligible (0.007g potential contact). No measurable loss after 1000 hours of printing.</p>
-                    </div>
-
-                    <div class="warning-block">
                         <h4>❌ Myth: 3D printed objects can't be sterilized</h4>
-                        <p><strong>Fact:</strong> Hydrogen peroxide gas plasma achieves effective sterilization with <0.2mm deformation.</p>
+                        <p><strong>Fact:</strong> They can, within limits: a 2024 study found printed devices sterile only within a specific design window (<a href="https://doi.org/10.1186/s41205-024-00206-1" target="_blank">10.1186/s41205-024-00206-1</a>). Hydrogen peroxide gas plasma caused less than 0.2mm deformation, but that study did not test sterility.</p>
                     </div>
 
                     <h3>Practical Implementation</h3>
@@ -944,10 +936,11 @@
                     <div class="info-block">
                         <h4>🏠 For Home/Hobbyist Use</h4>
                         <ol>
-                            <li>Use PETG or food-safe PLA</li>
-                            <li>Print with 100% infill (mandatory)</li>
+                            <li>Use PETG or food-safe PLA; check the specific filament</li>
+                            <li>Print with 100% infill (strongly recommended)</li>
                             <li>Clean with soap + baking soda + bleach water</li>
                             <li>Consider coating colored prints with food-safe resin</li>
+                            <li>Prefer brief contact with dry food; repeated or wet use is higher risk</li>
                             <li>Replace items regularly</li>
                         </ol>
                     </div>
@@ -955,7 +948,8 @@
                     <div class="info-block">
                         <h4>🏢 For Professional/Commercial Use</h4>
                         <ol>
-                            <li>Use certified materials (PETG with FDA approval)</li>
+                            <li>Use filaments sold as FDA-compliant for food contact (some PETG filaments are; check the specific filament)</li>
+                            <li>Don't rely on a cleaning routine alone: none here has been proven to make a printed item food safe</li>
                             <li>Implement documented cleaning protocols</li>
                             <li>Use protein residue testing for verification</li>
                             <li>Follow local health department regulations</li>
@@ -966,10 +960,10 @@
                     <div class="info-block">
                         <h4>🏥 For Medical/Surgical Use</h4>
                         <ol>
-                            <li>Use biocompatible materials (PETG, GreenTEC Pro®)</li>
-                            <li>Mandatory 100% infill</li>
-                            <li>Sterilize with hydrogen peroxide gas plasma</li>
-                            <li>Alternative: GreenTEC Pro® with autoclave</li>
+                            <li>Use the studied materials (PETG, GreenTEC Pro®); biocompatibility is assessed on the finished, sterilized device</li>
+                            <li>100% infill strongly recommended</li>
+                            <li>Sterilize with hydrogen peroxide gas plasma, and verify sterility for your design</li>
+                            <li>Alternative: GreenTEC Pro® with autoclave, after the microbiological and mechanical testing its authors call for</li>
                             <li>Follow institutional protocols</li>
                             <li>Document all processes</li>
                         </ol>
@@ -977,7 +971,7 @@
 
                     <div class="success-block">
                         <h4>💡 The Bottom Line</h4>
-                        <p>3D printed objects CAN be food safe and sterile. Success requires proper material selection, 100% infill, and appropriate protocols. Research-backed methods exist and are proven effective. <strong>Always use 100% infill and follow verified cleaning/sterilization protocols - this is not optional, it's essential for safety.</strong></p>
+                        <p>Early studies suggest careful material choice and cleaning can reduce the risk, but no cleaning routine here has been proven to make a home-printed item food safe. Brief contact with dry food is lower risk than repeated or wet use. <strong>Use 100% infill, clean carefully, and for medical use verify sterility for the specific design and material.</strong></p>
                     </div>
 
                     <h3>Acknowledgment of Research</h3>
@@ -1069,6 +1063,23 @@
                         <p>DOI: <a href="https://doi.org/10.3390/ijerph2005010164" target="_blank">10.3390/ijerph2005010164</a></p>
                     </div>
 
+                    <div class="info-block">
+                        <h4>8. Layer Lines and Bacteria</h4>
+                        <p><strong>Kailo et al. (2025).</strong></p>
+                        <p>Available at: <a href="https://real.mtak.hu/247468/1/446-article-p135.pdf" target="_blank">https://real.mtak.hu/247468/1/446-article-p135.pdf</a></p>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>9. Sterility of 3D Printed Devices</h4>
+                        <p><strong>(2024).</strong> Found printed devices sterile only within a specific design window.</p>
+                        <p>DOI: <a href="https://doi.org/10.1186/s41205-024-00206-1" target="_blank">10.1186/s41205-024-00206-1</a></p>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>10. ABS and Hydrogen Peroxide Gas Plasma (preliminary)</h4>
+                        <p>Available at: <a href="https://www.nature.com/articles/s41598-020-79752-7" target="_blank">https://www.nature.com/articles/s41598-020-79752-7</a></p>
+                    </div>
+
                     <h3>Regulatory Documents</h3>
 
                     <div class="info-block">
@@ -1081,8 +1092,8 @@
                     <div class="info-block">
                         <h4>ISO Standards</h4>
                         <p><strong>International Organization for Standardization.</strong></p>
-                        <p>"ISO 10993 - Biological evaluation of medical devices."</p>
-                        <p>Available at: <a href="https://www.iso.org/standard/68936.html" target="_blank">ISO Website</a></p>
+                        <p>"ISO 10993-1:2025 - Biological evaluation of medical devices." The 2018 edition linked below was withdrawn in November 2025 and replaced by ISO 10993-1:2025.</p>
+                        <p>Available at: <a href="https://www.iso.org/standard/68936.html" target="_blank">ISO 10993-1:2018 (withdrawn edition)</a></p>
                     </div>
 
                     <h3>Material Specifications</h3>
@@ -1090,18 +1101,13 @@
                     <div class="info-block">
                         <h4>GreenTEC Pro®</h4>
                         <p><strong>Extrudr GmbH.</strong> "Material Data Sheet: GreenTEC Pro."</p>
+                        <!-- TODO (Marius): this Extrudr page shows no specifications. Find the real GreenTEC Pro data sheet URL and link it here. -->
                         <p>Available at: <a href="https://www.extrudr.com/en/products/catalogue/greentec-pro_1753/" target="_blank">Extrudr Website</a></p>
-                    </div>
-
-                    <div class="info-block">
-                        <h4>PETG guidel!ne®</h4>
-                        <p><strong>Taulman3D.</strong> "guidel!ne Material Specifications - ISO10993 and FDA Approved."</p>
-                        <p>Available at: <a href="http://taulman3d.com/guidelne-spec.html" target="_blank">Taulman3D Website</a></p>
                     </div>
 
                     <div class="success-block">
                         <h4>📖 Access to Full Articles</h4>
-                        <p>All primary research articles cited in this review are published in open-access journals and are freely available online. Links to full-text versions are provided in the citations above.</p>
+                        <p>The Utah study is an IEEE conference paper, available via ResearchGate. The other primary research articles are published in open-access journals and are freely available online. Links to full-text versions are provided in the citations above.</p>
                     </div>
                 </div>
             </div>
@@ -1113,7 +1119,7 @@
         <div class="container">
             <p><strong>Document Information</strong></p>
             <p>Research Compiled: 2024 | Based on Peer-Reviewed Published Research</p>
-            <p>Last Updated: 2024</p>
+            <p>Last Updated: December 2026</p>
             <p><em>This document is intended for informational and educational purposes. Always consult with qualified professionals and follow applicable regulations for commercial or medical applications.</em></p>
         </div>
     </footer>
